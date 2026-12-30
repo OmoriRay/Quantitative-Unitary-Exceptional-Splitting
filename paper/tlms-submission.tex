@@ -68,8 +68,10 @@ restricted line-bundle degree at unramified primes. In the non-CM
 case almost every integer in a suitable dyadic interval of scale $Y$
 coprime to the field discriminant occurs up to a factor dividing that
 discriminant. The proof uses a finite family of integral Hom lattices
-to control kernels pointwise. In the CM case we give a Chebotarev
-asymptotic with an unconditional error term and obtain
+to control kernels pointwise. A projective
+Frobenius estimate quantifies the exceptional set. In the CM case
+we give Chebotarev asymptotics with unconditional errors, sharpen
+both errors under a fixed Dedekind zeta hypothesis, and obtain
 $\gg\sqrt x/\log x$ pairs with distinct primes and distinct degrees
 of order $\sqrt x$, squarefree outside the prescribed set.
 \end{abstract}
@@ -179,7 +181,10 @@ of Theorem~\ref{thm:B}.
 \end{align*}
 The positive rational constants in \eqref{eq:cheb} are independent
 of the fixed prescriptions. All sufficiently good supporting rational
-primes are inert in $E$.
+primes are inert in $E$ and all corresponding residue degrees
+are even. Under GRH for $\zeta_L$ of the single fixed Galois
+field $L$ in Section~\ref{sec:mono}, both errors may be replaced by
+$O_{A,K,S_q,\bk,L}(x^{1/4}\log x)$.
 
 \smallskip
 \noindent\textup{(ii)} The height estimates \eqref{eq:h1}--\eqref{eq:h2}
@@ -199,9 +204,24 @@ subvariety $C\subset A_{\bar v}$ with
  p_v&>\max\{2Y,\psi(Y)Y\log Y\},&\log Nv&\ll_{A,K}Y^r\log Y,\\
  a(C)&=um,& u&\mid\gcd(h^2,D_E).
 \end{align*}
-The same holds within every fixed family $v_q(m)=k_q\ge0$
-as in Theorem~\ref{thm:B}. No squarefreeness is required.
-For any fixed $0<\delta<1$ we may take $p_v>Y(\log Y)^{1-\delta}$.
+More precisely, fix a rational prime $\ell$ and let $\alpha=1/D_\Gamma$ for
+the projective induced image of Section~\ref{sec:mono}. Write
+$z=\max\{2/\log Y,\psi(Y)\}$. The number of exceptions is
+\begin{equation}\tag{E}\label{eq:Ecount}
+ \ll_{A,F,\ell}Y\left(\eta(Y)+z\log(2/z)\right),
+\end{equation}
+where
+\[
+ \eta(Y)=
+ \begin{cases}
+ \displaystyle\left(\frac{(\log\log Y)^2\log\log\log Y}{\log Y}
+              \right)^\alpha &\text{unconditionally},\\
+ 1/\log Y &\text{under tower GRH}.
+ \end{cases}
+\]
+The same absolute bound holds within every fixed family
+$v_q(m)=k_q\ge0$ as in Theorem~\ref{thm:B}. No squarefreeness is
+required. For any fixed $0<\delta<1$ we may take $p_v>Y(\log Y)^{1-\delta}$.
 With $Y=c_0\LL(x)$ this gives $Nv\le x$ and
 \[
  p_v\gg_{A,K,\delta}
@@ -1342,111 +1362,195 @@ varieties. Here a place of norm $p^f$ for any $f$ affects the
 sum already at $p$. We give the induction argument over $\Q$
 to include every residue degree.
 Write $\Sigma$ for rational primes outside $S$ with $t_w=n$ for
-some $w\mid p$. We show
+some $w\mid p$. Fix a rational prime $\ell$ and write
+$G_F=\Gal(\bar\Q/F)$, similarly for $\Q$. In
+$\operatorname{Ind}_{G_F}^{G_\Q}V_\ell A$, choose coset representatives
+and projectivize each transition between blocks separately. Write
+\[
+ \Gamma\subset \operatorname{PGL}_{2n}(\Q_\ell)^{d_F}
+                \rtimes\mathfrak S_{d_F},
+ \qquad D_\Gamma=\dim_{\Q_\ell}\Lie\Gamma
+\]
+for the compact image and its analytic dimension. The permutation
+of the embeddings of $F$ is retained. For large $T$ put
+\[
+ e(T)=\frac{\log T}{(\log\log T)^2\log\log\log T},
+ \qquad e_R(T)=\frac{\sqrt T}{(\log T)^2}.
+\]
+The tower hypothesis below is GRH for the Dedekind zeta functions
+of the finite Galois fields cut out by the open normal subgroups
+of $\Gamma$. With $\alpha=1/D_\Gamma$ we have
 \begin{equation}\tag{SS}\label{eq:ss}
- \#\{p\le T:p\in\Sigma\}=o(T/\log T),\qquad
- \sum_{\substack{p\le T\\p\in\Sigma}}\frac{\log p}p=o(\log T).
+ \pi_\Sigma(T):=\#\{p\le T:p\in\Sigma\}
+ \ll_{A,F,\ell}
+ \begin{cases}
+ \operatorname{Li}(T)/e(T)^\alpha &\text{unconditionally},\\
+ \operatorname{Li}(T)/e_R(T)^\alpha &\text{under tower GRH}.
+ \end{cases}
 \end{equation}
 
 \begin{proof}[Proof of \eqref{eq:ss}]
-Fix $\ell$ and consider the representation
-$\operatorname{Ind}_{G_F}^{G_\Q} V_\ell A$, where
-$G_F=\Gal(\bar\Q/F)$. Its summands are indexed by embeddings of
-$F$ and permuted by $G_\Q$. Let $G$ be the Zariski closure of
-the image, $N=G^\circ$, working geometrically. The block
-permutation condition is closed and $N$ preserves every block.
-On a finite-index normal subgroup fixing the blocks the
-representation is a sum of conjugate semisimple representations
-by Faltings \cite{Faltings,Zywina}, also after any finite extension.
-Thus $N$ is reductive. More explicitly the unipotent radical acts
-trivially on each irreducible constituent by normality and the
-existence of unipotent fixed vectors, and the representation is
-faithful.
+First consider the linear image before projectivizing. On the
+kernel of the permutation it is a sum of conjugate semisimple
+representations by Faltings \cite{Faltings,Zywina}, also after
+any finite extension. Its connected algebraic monodromy is
+reductive, since the unipotent radical fixes vectors in each
+irreducible summand and by normality acts trivially. Projection
+onto a block gives the connected monodromy of the corresponding
+conjugate of $A$. Indeed passage to a finite-index subgroup
+preserves the identity component of the Zariski closure, and
+algebraic group images are closed.
+
+No such projection is a torus. After realizing connected
+monodromy and all endomorphisms over a finite extension,
+Faltings' commutant theorem \cite{Faltings}, cf.
+\cite[Proposition 2.2]{Zywina}, identifies the geometric
+commutant on this block with $D_A\otimes\overline{\Q}_\ell$.
+For a torus this is the product of matrix algebras on the weight
+spaces. Commutativity forces multiplicity one and then
+$[D_A:\Q]=2n$, contrary to non-CM. Thus each block retains a
+nontrivial derived group even after dividing out scalars.
 
 For a supersingular fiber over a finite field of order $P_w$,
-each Frobenius eigenvalue $\alpha$ satisfies that $\alpha^2/P_w$
+each Frobenius eigenvalue $\xi$ satisfies that $\xi^2/P_w$
 is a root of unity. Indeed it has valuation zero at the primes
 over $p$ by the slopes, is a unit elsewhere by integrality of
-$\alpha$ and $P_w/\alpha$, and has absolute value one at every
+$\xi$ and $P_w/\xi$, and has absolute value one at every
 infinite place by Weil's theorem. Apply Kronecker's theorem.
 Thus every quotient of two eigenvalues is a root of unity. Its
 degree is at most $(2n)^2$ since the two eigenvalues each have
 degree at most $2n$ by the integral Frobenius polynomial. If its
 order is $k$, then $\phi(k)\le(2n)^2$. The set of such $k$ is
 finite since $q^{a-1}(q-1)\mid\phi(k)$ for $q^a\Vert k$.
-Take $D$ to be $d_F!$ times the least common multiple of these
-orders. Frobenius is semisimple over finite fields, so the
-corresponding power on a supersingular block is scalar.
+Let $M_0$ be the least common multiple of those orders.
+Semisimplicity of finite-field Frobenius makes its $M_0$-th
+power projectively trivial on a supersingular block.
 
-Indeed an unramified rational Frobenius permutes embeddings in
-cycles of lengths $f_w=[k_w:\F_p]$. On a block in the cycle the
-return map after $f_w$ steps is conjugate to Frobenius at $w$,
-by multiplying the coset transition maps in the induced
-representation. Since $D/f_w$ is divisible by all the indicated
-orders, primes in $\Sigma$ away from $\ell$ land in the closed
-conjugation-invariant union
+Fix a permutation $\sigma$ occurring in $\Gamma$ and one cycle
+$J$ of length $f$ in $\sigma$. On the open subgroup preserving
+$J$ setwise let $\pi_J$ be restriction to those blocks, with
+permutation, and let $H_J$ be its compact image. For $g$ above
+$\sigma$, put $x=\pi_J(g)$. If $b_i$ is the transition from
+$i\in J$ to $\sigma i$, then
 \[
- Z_*=\bigcup_i Z_i,\qquad Z_i=\{g\in G:(g^D)_i
-                      \text{ is scalar on block }i\}.
+ (x^f)_i=\prod_{j=f-1,\ldots,0} b_{\sigma^j i},\qquad
+ (x^f)_{\sigma i}=b_i(x^f)_i b_i^{-1}.
 \]
-The exponent kills every block permutation, including on $G$.
+The product is written from left to right in decreasing order
+of $j$. In particular $(x^f)_i^{M_0}=1$ for one $i$ if and only if
+$x^{fM_0}=1$ on the whole cycle. For an unramified rational
+Frobenius the cycles correspond to $w\mid p$, with $f=[k_w:\F_p]$.
+Multiplying the coset transitions gives the projective Frobenius
+at $w$ up to conjugacy. By Section~\ref{sec:local}, outside
+finitely many primes $\Sigma$ therefore maps into the union $Z$
+of these power loci over $\sigma,J$. This finite union is closed
+and conjugation invariant, since conjugation transports cycles.
 
-Suppose a geometric component lies in this union. By irreducibility
-it lies in some $Z_i$. Multiply a representative $g$ on the left
-by an element of $N$ to normalize a Borel pair of $N$. One may
-also normalize a pinning of $N^{\rm der}$ by a torus element.
-After the permutation of simple roots, this amounts to prescribing
-the values of the simple roots to cancel the nonzero scalars on
-simple root vectors. Their independence over an algebraically
-closed field makes this possible.
-The cocharacter
+We compute the rank on the actual image. The homomorphism
+$\pi_J$ is an analytic submersion onto $H_J$. Indeed its
+differential has constant rank by translations, and the image
+of every open subgroup is closed by compactness and open by
+finite index. A rank deficiency would put the image of a
+sufficiently small open subgroup inside a lower-dimensional
+submanifold by the constant rank theorem, a contradiction.
+Restriction to the open permutation coset preserves surjectivity
+of the differential.
+At a solution $x^a=1$, $a=fM_0$, differentiation using
+$\exp(tX)x$ gives on $\mathfrak h_J=\Lie H_J$
+\begin{equation}\tag{SS.1}\label{eq:average}
+ d(x\mapsto x^a)_x(X)=\sum_{j=0}^{a-1}\operatorname{Ad}(x)^j X,
+ \qquad
+ \rk d=\dim\mathfrak h_J^{\operatorname{Ad}(x)} .
+\end{equation}
+Indeed division by $a$ gives the averaging projector in
+characteristic zero. Precomposition with $\pi_J$ preserves this
+rank. We need no independence of the blocks.
+
+Here is a lower bound valid even on disconnected components.
+Work over $\overline{\Q}_\ell$ and let $N$ be the identity
+component of the Zariski closure of $H_J$. It is reductive
+with nontrivial derived group by the block projections above.
+The scalar extension of $\mathfrak h_J$ lies in $\Lie N$ and
+is invariant under $N$, since its stabilizer is Zariski closed
+and contains $H_J$. Thus it is an ideal in $\Lie N$.
+It cannot be central, since then a small
+open subgroup obtained by exponentiation would be abelian and
+its Zariski closure would contain $N$. Hence $\mathfrak h_J$
+contains a simple ideal after scalar extension and $D_\Gamma\ge3$.
+
+If the rank in \eqref{eq:average} vanished, conjugation
+$u\mapsto uxu^{-1}$ from $H_J$ would have invertible differential
+$1-\operatorname{Ad}(x)$ at the identity. An open neighborhood
+of $x$ would consist of solutions. Its Zariski closure contains
+$xN$ by the finite-index argument, so $y^a=1$ throughout $xN$.
+By conjugacy of Borel pairs we can choose $y\in xN$ normalizing
+a Borel pair of $N$. It permutes the corresponding positive
+coroots, fixing their sum $\lambda$. This cocharacter is nonzero
+since the derived group is nontrivial and positive coroots are
+nonnegative sums of simple coroots. But then
 \[
- \lambda=\sum_{\alpha>0}\alpha^\vee
+ 1=(y\lambda(t))^a=y^a\lambda(t)^a=\lambda(t)^a
 \]
-is fixed. For a simple root $\beta$ the simple reflection permutes
-the other positive coroots and negates $\beta^\vee$, giving
-$\langle\beta,\lambda\rangle=2$. Consequently
-\[
- \lambda(t)g=g\lambda(t),\qquad
- (\lambda(t)g)^D=\lambda(t)^D g^D .
-\]
-If the derived projection on block $i$ is nontrivial, some simple
-factor survives the projection up to central isogeny. A simple
-root on that factor descends to the image (roots are trivial on
-the center), and $\beta(\lambda_i(t)^D)=t^{2D}$ is not identically
-one. But both $g^D$ and $(\lambda(t)g)^D$ are scalar on the block,
-forcing $\lambda_i(t)^D$ central for every $t$. This contradiction
-makes the derived projection trivial.
+for all $t$, a contradiction. This proves rank at least one
+without any assumption that $D_A=E$.
 
-The projection of $N$ is the connected monodromy of the conjugate
-abelian variety, since the image of the finite-index subgroup
-in $N$ is dense in $N$ and algebraic group images are closed. Thus it
-would be a torus. After a finite extension realizing connected
-monodromy and all endomorphisms, Faltings' commutant theorem
-\cite{Faltings}, cf. \cite[Proposition 2.2]{Zywina}, identifies
-its commutant with $D_A\otimes\overline{\Q}_\ell$ after scalar
-extension and conjugation. For a torus the commutant is a product
-of full matrix algebras on the weight spaces. Since $D_A$ is a
-field, each weight has multiplicity one and $[D_A:\Q]=2n$,
-contrary to non-CM. No component is contained in $Z_*$.
-
-For the density passage use Serre's $\ell$-adic Chebotarev
-argument \cite{Serre}. In the compact image $\Gamma$ every open
-subgroup has closure in the Zariski topology containing $N$,
-since finitely many translates cover $G$. Thus no open coset
-is contained in $Z_*$. On each sufficiently small analytic chart
-some defining polynomial restricts to a nonzero convergent series.
-Its zero set has Haar measure zero by the one-variable zero theorem
-and induction using a nonzero coefficient function and Fubini.
-In dimension zero the intersection is empty. The images of the
-closed set $\Gamma\cap Z_*$ in the finite congruence quotients
-therefore have proportions tending to zero by continuity from
-above. Finite Chebotarev bounds the upper natural density by every
-such proportion. This proves the first part of \eqref{eq:ss} for
-rational primes. Partial summation with $(\log t)/t$ gives the
-second, since beyond any sufficiently large threshold the integral
-is bounded by $\epsilon\int^T dt/t$ for arbitrary $\epsilon>0$.
+More precisely, let $b_*$ be the minimum of the fixed dimensions
+in \eqref{eq:average} over the indicated solutions and cycles
+(the identity supplies solutions). Around each solution,
+$b_*$ independent scalar equations cut out a smooth analytic
+submanifold of codimension $b_*$ containing the local power
+locus, by the implicit function theorem. Compactness gives a
+finite cover by such charts on compact balls small enough
+that each parametrization is Lipschitz. At radius
+$\ell^{-j}$ we need $O(\ell^{j(D_\Gamma-b_*)})$ balls, with
+bounded changes of scale between charts. Thus in Serre's sense
+\cite[\S\S3.1--3.2, (54) and Theorem 8]{Serre}
+the $M$-dimension of $Z$ is at most $D_\Gamma-b_*$.
+The extension defined by $\Gamma$ is unramified outside
+finitely many primes by good reduction and induction.
+Apply \cite[\S4.1, Theorem 10, pp.~150--151]{Serre} with
+ambient dimension $D_\Gamma$ and dimension bound $D_\Gamma-b_*$.
+This gives both estimates for any
+$0<\alpha\le b_*/D_\Gamma$, in particular for $1/D_\Gamma$.
+We use no larger uniform lower bound for $b_*$ than one.
 \end{proof}
+
+For use in the deletion estimate define
+\[
+ \eta(T)=e(T)^{-\alpha}\quad\text{unconditionally},\qquad
+ \eta(T)=1/\log T\quad\text{under tower GRH}.
+\]
+Then
+\begin{equation}\tag{SS.2}\label{eq:sssum}
+ \sum_{\substack{p\le T\\p\in\Sigma}}\frac{\log p}p
+ =\pi_\Sigma(T)\frac{\log T}{T}
+  +\int_2^T\pi_\Sigma(t)\frac{\log t-1}{t^2}\,dt
+ \ll_{A,F,\ell}(\log T)\eta(T).
+\end{equation}
+Indeed beyond a fixed threshold the unconditional integral is
+bounded by a constant times
+\[
+ ((\log\log T)^2\log\log\log T)^\alpha
+ \int_1^{\log T} u^{-\alpha}\,du
+ \ll (\log T)e(T)^{-\alpha}
+\]
+since $\alpha<1$. Under tower GRH the integrand is
+$O(t^{-1-\alpha/2}(\log t)^{2\alpha})$, integrable at infinity.
+The boundary term satisfies the same bounds. In particular
+the weighted sum is $o(\log T)$ unconditionally and bounded
+under the tower hypothesis.
+
+\begin{remark}
+If one keeps the actual minimum $b_*$, the same calculation
+works with $\alpha=b_*/D_\Gamma<1$. At the endpoint
+$b_*=D_\Gamma$ the integral in $u$ is $\log\log T$, so the
+unconditional choice is then
+$\eta(T)=e(T)^{-1}\log\log T$. The conditional choice is
+unchanged. These alternatives in \eqref{eq:sssum} also suffice
+in \eqref{eq:Ecount}, since the deletion argument uses only
+that estimate, $\eta(Y)\gg1/\log Y$ and comparability of
+$\eta(Y)$ and $\eta(CY^{r+1})$ for fixed $C>0$.
+\end{remark}
 
 \subsection{CM reductions}
 We recall the orbit formula of Blake \cite[Theorem 1.2]{Blake}. Work after defining
@@ -1518,7 +1622,12 @@ generate the same field. Thus the given $E\subset M$ is precisely
 the scalar center. The dimensions of its split divisible parts
 on $C^n$ are $n,0$ in some order, contradicting $r,1$.
 Consequently all but finitely many supporting primes are inert,
-so $Nv\ge p^2$ since $E\subset K$. At an inert prime the curve
+and the residue tower for $v$ over $\mathfrak p=v|_E$ gives
+\[
+ [k_v:\F_p]=[k_v:k_{\mathfrak p}][k_{\mathfrak p}:\F_p]
+            =2[k_v:k_{\mathfrak p}]
+\]
+since $E\subset K$. At an inert prime the curve
 is supersingular, since an ordinary elliptic curve with $E$-action
 would have endomorphism field $E$ split at $p$ (its two rational
 slope lines give embeddings into $\Q_p$). Thus the entire isotypic
@@ -1580,11 +1689,24 @@ should retain it unless the gap $1-\beta$ is bounded explicitly.
 
 Take $U=\sqrt x$ and sum over classes with the two weights
 $\mathbf1_{\mathcal C}$ and $d_2$. The main terms are as in
-Theorem~\ref{thm:D}(i) by \eqref{eq:cheb}. Even counting repeated
-primes, the additional places of degree at least three cost at
-most $[K:\Q]\pi(x^{1/3})$. This and the $O(1)$ exclusions are
-$o(\sqrt x\exp(-c\sqrt{\log x}))$ for any fixed $c>0$.
-Taking $0<c<c_L/\sqrt2$ proves both formulas. In particular
+Theorem~\ref{thm:D}(i) by \eqref{eq:cheb}. By parity the omitted
+supporting places outside the exclusions have degree at least
+four. Their number, hence also the number of additional rational
+primes, is at most $[K:\Q]\pi(x^{1/4})$. This and the $O(1)$
+exclusions are $o(\sqrt x\exp(-c\sqrt{\log x}))$ for fixed $c>0$.
+Taking $0<c<c_L/\sqrt2$ proves both unconditional formulas.
+
+Under GRH for $\zeta_L$, Serre \cite[Theorem 4]{Serre} gives
+\[
+ \pi_{\mathcal D}(U)=\frac{|\mathcal D|}{|G|}\operatorname{Li}(U)
+                  +O_L(\sqrt U\log U)
+\]
+for this fixed extension. Summing with each of the same bounded
+class weights and adding the degree-four and higher tail gives
+$O_{A,K,S_q,\bk,L}(x^{1/4}\log x)$ in both formulas. This uses
+only the fixed field, independently of the tower in \eqref{eq:ss}.
+
+In particular
 $\operatorname{Li}(\sqrt x)\sim2\sqrt x/\log x$, and discarding
 $p\le c'Y\log Y$ for fixed $c'>0$, $Y=c_0\LL(x)$, costs only
 $O(Y)$ primes. This proves Theorems~\ref{thm:A} and \ref{thm:B}
@@ -1642,18 +1764,22 @@ indexed by the depth. We may exclude any fixed finite set of
 places containing those over $S$.
 
 \subsection{The cost of deletions}
-Put $W_Y=Y^{r+1}\log Y$. For fixed $B_0\ge2$ delete the fixed
-places, full-span layers, layers of least norm at most $Y/B_0$
-and finally all remaining places above $p\le P_0$. The cost is
+Put $W_Y=Y^{r+1}\log Y$. Denote the fixed finite set of places
+by $S'$. For any real $B_0\ge2$ delete the fixed places,
+full-span layers, layers of least norm at most $Y/B_0$
+and finally all remaining places above $p\le P_0$. Uniformly
+in $B_0,P_0$ and the subcollection, the deleted weight divided
+by $W_Y$ is
 \begin{equation}\label{eq:loss}
- o_F(W_Y)+O_F(B_0^{-1}W_Y)
-          +O_F(B_0^r\pi(P_0)Y^r\log Y),
+ \ll_{A,F,\ell,S'}\frac1{\log Y}+\eta(Y)+\frac1{B_0}
+           +\frac{\pi(P_0)}Y\log(2B_0).
 \end{equation}
-where the first error may depend on the fixed exclusions.
-Every retained rational prime carries $O_F(B_0^rY^r\log Y)$ weight.
+Every retained rational prime carries
+$O_F(\log(2B_0)Y^r\log Y)$ weight.
 
 \begin{proof}
-The fixed places cost $o(Y^{r+1}\log Y)$ by Lemma~\ref{lem:fixed}.
+By Lemma~\ref{lem:fixed} the normalized cost of $S'$ is
+$O_{S'}((\log Y)/Y+1/\log Y)=O_{S'}(1/\log Y)$.
 Classify layers as in the proof of Lemma~\ref{lem:ball}, using
 the entire Hom ball. The full case costs at most
 \begin{align*}
@@ -1662,9 +1788,11 @@ the entire Hom ball. The full case costs at most
            \log p\sum_{s\ge1}p^{1-2s}\\
  &\ll_F Y^{r+1}\!
    \sum_{\substack{p\ll_F Y^{r+1}\\p\in\Sigma}}\frac{\log p}{p}
-    =o_F(Y^{r+1}\log Y).
+    \ll_{A,F,\ell} W_Y\eta(Y).
 \end{align*}
-Here $\sum_{w\mid p}\log Nw\le d_F\log p$, and \eqref{eq:ss}
+Here $\sum_{w\mid p}\log Nw\le d_F\log p$, and we used
+\eqref{eq:sssum} with $T=C_F Y^{r+1}$, so $\log T\asymp\log Y$
+and $\eta(T)\asymp\eta(Y)$. The estimate \eqref{eq:ss}
 counts rational primes even when the relevant place has higher
 degree. Discard these layers.
 
@@ -1676,7 +1804,7 @@ vectors are selected. Hence
 \[
  2\sum_w k_w(a)\log Nw\le I(a).
 \]
-For fixed $B_0\ge2$ the layers with $a\le Y/B_0$ therefore cost
+The layers with $a\le Y/B_0$ therefore cost
 \begin{align*}
  \ll_F\sum_{a\le Y/B_0}(Y/a)^r I(a)
  &\ll_F Y^r\sum_{a\le Y/B_0}\log(2a)\\
@@ -1685,17 +1813,23 @@ For fixed $B_0\ge2$ the layers with $a\le Y/B_0$ therefore cost
 This applies the height estimate once for each minimum across
 all places. Delete these layers.
 
-Each remaining layer has $O_F(B_0^r)$ vectors. At the deepest
-active layer $s_w$ both signs of a shortest vector occur in
-every earlier layer of the original lattice chain. Thus
+Every remaining layer contains $O_F(B_0^r)$ vectors. For a
+sharper uniform estimate partition
+$(Y/B_0,2Y]$ into at most $\lceil\log_2(2B_0)\rceil$ intervals
+$(U,2U]$, truncating the last. At a place $w$ take the deepest
+active layer $s_w(U)$ in each nonempty group. Both signs of a
+shortest vector occur in every preceding layer of the original
+chain. By \eqref{eq:h1},
 \[
- 2s_w\log Nw\le I(A_{w,s_w})\ll_F Y^r\log Y
+ 2s_w(U)\log Nw\le I(A_{w,s_w(U)})\ll_F U^r\log(2Y).
 \]
-since $A_{w,s_w}\le2Y$. Existence of a last layer follows already
-from finiteness in \eqref{eq:I}. Thus the remaining weight at $w$
-is $O_F(B_0^rY^r\log Y)$. At most $d_F$ places lie above a given
-prime, proving the last term of \eqref{eq:loss}. Independently
-of the deletions, \eqref{eq:h1} bounds the weight at each norm
+Existence of a last layer follows from finiteness in \eqref{eq:I}.
+Each layer in this group contains $O_F((Y/U)^r)$ vectors by
+Lemma~\ref{lem:ball}. Thus each interval costs
+$O_F(Y^r\log Y)$ at $w$, uniformly even for growing $B_0$.
+Summing and using at most $d_F$ places per prime proves the
+last term of \eqref{eq:loss} and the retained weight bound.
+Independently of the deletions, \eqref{eq:h1} bounds the weight at each norm
 by $O_F(Y^r\log Y)$, and one occurrence already contributes
 $\log Nw$. In particular every occurring place satisfies
 $\log Nw\ll_{A,K}Y^r\log Y$.
@@ -1709,25 +1843,37 @@ $p>cY\log Y$ for some $c=c(A,K,\gamma)>0$, with incident weight
 $O_{F,\gamma}(Y^r\log Y)$ at each prime and each norm.
 \end{lemma}
 \begin{proof}
-Choose $B_0$ to make the second term of \eqref{eq:loss} at most
-$\gamma W_Y/8$. For fixed $c>0$, $\pi(cY\log Y)\sim cY$.
+In the normalized estimate \eqref{eq:loss} the constants on
+the last two terms depend only on the original data, by the
+grouping argument. Choose $B_0$ to make the $1/B_0$ contribution
+at most $\gamma/8$. For fixed $c>0$, $\pi(cY\log Y)\sim cY$.
 Choose $c$ so small in terms of this $B_0$ and $\gamma$ that
-the last term is at most $\gamma W_Y/4$ for large $Y$.
-The first term is then at most $\gamma W_Y/8$.
+the last term contributes at most $\gamma/4$ for large $Y$.
+The first two terms together then contribute at most $\gamma/8$,
+with the threshold allowed to depend on $S'$.
 \end{proof}
 
 \begin{lemma}[Density one]\label{lem:density}
 For any $\psi(Y)>0$ tending to zero, occurrences at fixed places
-or above $p\le P(Y)=\max\{2Y,\psi(Y)Y\log Y\}$ cost $o(W_Y)$.
+or above $p\le P(Y)=\max\{2Y,\psi(Y)Y\log Y\}$ cost at most
+\[
+ O_{A,F,\ell,S'}\big(W_Y(\eta(Y)+z\log(2/z))\big)=o(W_Y)
+\]
+with $z=P(Y)/(Y\log Y)$ as in Theorem~\ref{thm:E}.
 \end{lemma}
 \begin{proof}
-The prime number theorem gives $\pi(P(Y))\ll P(Y)/\log Y=o(Y)$.
-The stated loss is bounded by \eqref{eq:loss} for every fixed
-$B_0$. Divide by $W_Y$, take the limsup in $Y$ and then let
-$B_0\to\infty$. With $P_0=cY\log Y$ the last normalized bound
-would instead be $O_F(B_0^r c)$, allowing $c$ to depend on a
-desired exceptional proportion. Appendix~\ref{sec:model} explains
-why the order of these quantifiers matters.
+Uniformly for $2/\log Y\le z\le1/2$ the prime number theorem gives
+$\pi(P(Y))/Y\asymp z$ since $\log P(Y)\asymp\log Y$.
+The coarser per-layer estimate would give
+$B_0^{-1}+zB_0^r$ (use the deepest layer once with minimum
+at most $2Y$), balanced at $B_0\asymp z^{-1/(r+1)}$
+with cost $O(z^{1/(r+1)})$. In \eqref{eq:loss} instead minimize
+$B_0^{-1}+z\log(2B_0)$ by taking $B_0=1/z$.
+Since $\eta(Y)\gg1/\log Y$, this proves the claim.
+No monotonicity of $\psi$ is needed. At a fixed small positive
+$z=c$ the optimized bound still contains $c\log(2/c)$.
+Appendix~\ref{sec:model} shows why a fixed positive cutoff
+constant for density one cannot follow from these inputs alone.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:A} and the inert case $k_q=1$
@@ -1982,9 +2128,15 @@ This argument does not require squarefreeness.
 
 \begin{proof}[Proof of Theorem~\ref{thm:E}]
 Write $R_Y(m)$ for the loss at fixed places or $p\le P(Y)$ in
-Lemma~\ref{lem:density}. For any fixed $\varepsilon>0$ at most
-$o(Y)$ indices have $R_Y(m)>\varepsilon Y^r\log Y$, by summing
-over the interval. Remove these and $\mathcal E$. By
+Lemma~\ref{lem:density}, taking just the original fixed places
+above $S$. For fixed $\varepsilon>0$,
+\begin{align*}
+ \#\{Y<m\le2Y:R_Y(m)>\varepsilon Y^r\log Y\}
+ &\le\frac{\sum_{Y<m\le2Y}R_Y(m)}{\varepsilon Y^r\log Y}\\
+ &\ll_{A,F,\ell,\varepsilon}Y(\eta(Y)+z\log(2/z)).
+\end{align*}
+Remove these indices and $\mathcal E$, whose $Y^{o(1)}$ elements
+are absorbed by $Y/\log Y$. By
 \eqref{eq:h2} and \eqref{eq:bad} the remaining primitive weight
 at each admissible $m$ is at least
 \[
@@ -1993,17 +2145,27 @@ at each admissible $m$ is at least
 \]
 By \eqref{eq:coeff} this is $\gg Y^r\log Y$ on choosing
 $\varepsilon$ smaller than half the uniform main-term lower
-constant times $1-\rho$. Select an occurrence and use
+constant times $1-\rho$.
+The two qualitative errors in \eqref{eq:h2} and \eqref{eq:bad}
+need only fall below a fixed fraction of this gap. In particular
+the auxiliary cutoff $T$ in \eqref{eq:tail} can be fixed first,
+independently of $B_0$ and $\psi$. No effective threshold is
+asserted. Select an occurrence and use
 \eqref{eq:actual}. Descent to $v=w|_K$ as in Section~\ref{sec:count}
 preserves the geometric image and gives $\log Nv\le\log Nw
-\ll_{A,K}Y^r\log Y$. The fixed family contains
+\ll_{A,K}Y^r\log Y$. This proves \eqref{eq:Ecount}.
+For example, at the cutoff $2Y$ the exception count is
+$O(Y e(Y)^{-\alpha})$ unconditionally and
+$O(Y\log\log Y/\log Y)$ under tower GRH. The fixed family contains
 \[
  Y\prod_{\ell\mid D_E}(1-\ell^{-1})
    \prod_{q\in S_q}(1-q^{-1})q^{-k_q}+O_{D_E,S_q,\bk}(1)
 \]
 indices by counting residue classes modulo the product of the
 ramified primes and the $q^{k_q+1}$. Thus the exceptional set
-has relative density zero there too. Take
+has relative density zero there too. Restriction only decreases
+the absolute count. Relative constants can depend on the fixed
+prescriptions. Take
 $\psi(Y)=(\log Y)^{-\delta}$ and then $Y=c_0\LL(x)$.
 The norm bound follows as before, and $\log Y\sim(\log\log x)/r$
 gives the claimed prime bound.
@@ -2336,11 +2498,17 @@ those of Theorem~\ref{thm:F}, completing its proof.
 
 \subsection*{Software Verification}
 In version 2.0.0 the 22 Python suites pass 12805 assertions and
-detect all 31 mutations. The script \texttt{scripts/verify\_certificates.py}
-uses only the standard library. It checks finite examples of lattice
+detect all 31 mutations. In this working draft the 25 Python
+suites pass 15151 assertions and detect all 44 mutations.
+The script \texttt{scripts/verify\_certificates.py} uses only
+the standard library. It checks finite examples of lattice
 transport, local densities, Frobenius identities, sieve bounds and
 degree matching. It also tests the Green function normalization and
-the two abstract models. These arithmetic checks and numerical examples
+the two abstract models. The additional suites test projective
+cycle powers and averaging on both product and diagonal Lie
+algebras, even residue degrees and the two CM weights, partial
+summation, fixed-place normalization and dyadic deletion costs.
+These arithmetic checks and numerical examples
 do not establish the geometric comparisons or asymptotic estimates.
 
 \appendix

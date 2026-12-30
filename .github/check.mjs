@@ -100,15 +100,22 @@ const summary = run(python, ['-B', 'scripts/verify_certificates.py']);
 process.stdout.write(summary);
 const [, checks, mutations, suites] =
   /PASS: (\d+) assertions, (\d+) mutations caught, (\d+) suites/.exec(summary);
-assert.equal(Number(checks), 12805);
-assert.equal(Number(mutations), 31);
-assert.equal(Number(suites), 22);
+assert.equal(Number(checks), 15151);
+assert.equal(Number(mutations), 44);
+assert.equal(Number(suites), 25);
 assert.deepEqual([...summary.matchAll(/^Rejected mutation (\d+):/gm)].map(m => Number(m[1])),
   Array.from({ length: Number(mutations) }, (_, i) => i + 1));
-for (const path of [...bases.map(b => b + '.tex'), 'README.md', '.zenodo.json', 'CITATION.cff'])
-  assert(read(path).replace(/\s+/g, ' ').includes(suites + (path.endsWith('.tex') ? ' Python' : ' verification') +
-    ' suites pass ' + checks + ' assertions and detect all ' + mutations + ' mutations'),
-    'Stale software verification counts in ' + path);
+// The citation files record the released v2 results. Check the draft separately.
+const draft = [...bases.map(b => b + '.tex'), 'README.md'];
+for (const path of [...draft, '.zenodo.json', 'CITATION.cff']) {
+  const doc = read(path).replace(/\s+/g, ' ');
+  const kind = path.endsWith('.tex') ? 'Python' : 'verification';
+  const counts = (n, a, m) => n + ' ' + kind + ' suites pass ' + a +
+    ' assertions and detect all ' + m + ' mutations';
+  assert(doc.includes(counts(22, 12805, 31)), 'Missing v2 verification counts in ' + path);
+  if (draft.includes(path))
+    assert(doc.includes(counts(suites, checks, mutations)), 'Stale draft counts in ' + path);
+}
 
 const version = run('tectonic', ['--version']).trim();
 console.log(version);

@@ -4,6 +4,9 @@
 
 Preprint by omoriray, version 2.0.0, December 30, 2026.
 
+The linked files are a local working draft extending the released
+version. The DOI and citation metadata describe the release.
+
 [Main PDF](paper/main.pdf) | [TLMS submission](paper/tlms-submission.pdf) | [Citation](CITATION.cff)
 
 ## Results
@@ -31,7 +34,12 @@ elliptic curve C. Write L(x) = (log x / log log x)^(1/r).
 - **Theorem D** gives CM prime and place counts with main terms equal
   to positive rational multiples of Li(sqrt(x)) and errors bounded by
   O(sqrt(x) exp(-c sqrt(log x))) for some c > 0. The constants are
-  independent of the prescriptions. Two abstract Hermitian models show
+  independent of the prescriptions. Outside finitely many primes,
+  supporting places have even residue degree because E lies in K
+  and the primes are inert. Degrees above two contribute at most
+  [K:Q] pi(x^(1/4)) places. Under GRH for the Dedekind zeta function
+  of the fixed Galois field L of the CM test, both errors become
+  O(x^(1/4) log x). Two abstract Hermitian models show
   what the height and lifting estimates alone allow. One attains prime
   count asymptotic to r^(1/r) L(x). In the other, no fixed positive
   constant can replace the vanishing factor in Theorem E.
@@ -39,11 +47,34 @@ elliptic curve C. Write L(x) = (log x / log log x)^(1/r).
   D_E for non-CM A, including within fixed valuation families. The
   degree is u m with u as in Theorem C. No squarefreeness is required.
   For any positive psi(Y) tending to zero, p exceeds both 2Y and
-  psi(Y) Y log Y, with log Nv = O(Y^r log Y).
+  psi(Y) Y log Y, with log Nv = O(Y^r log Y). For
+  z = max(2/log Y, psi(Y)), the exception count is
+  O(Y (eta(Y) + z log(2/z))). The bound applies to the full interval
+  and hence to each fixed valuation family.
 - **Theorem F** matches at least a constant times sqrt(x)/log x distinct
   CM supporting primes with distinct exact degrees a(C) = m, squarefree
   outside the prescribed set even at 2. With Y = sqrt(x)/4 the intervals
   are 3Y < p <= 4Y and Y < m <= 2Y.
+
+### Rational primes and the loss in Theorem E
+
+For non-CM A, (SS) counts rational primes with a full-rank place of
+any residue degree. Let D be the analytic dimension of the compact
+image obtained by inducing from F and projectivizing each block.
+Put alpha = 1/D, e(T) = log T / ((log log T)^2 log log log T) and
+e_R(T) = sqrt(T) / (log T)^2. The upper bound is O(Li(T)/e(T)^alpha).
+Under Dedekind zeta GRH throughout the finite Galois tower of this
+image, it is O(Li(T)/e_R(T)^alpha). The proof restricts to the actual
+cycle image. Averaging gives the differential rank as a fixed-space
+dimension, at least one even on disconnected components. No block
+independence or minimal endomorphism field is assumed.
+
+Partial summation gives eta(Y) = e(Y)^(-alpha) unconditionally and
+eta(Y) = 1/log Y under tower GRH. Each dyadic interval of surviving
+minima costs O(Y^r log Y) per prime. Taking B = 1/z yields the
+z log(2/z) term. At the cutoff 2Y the conditional exception count is
+O(Y log log Y / log Y). The plateau model still prevents deducing
+a fixed positive cutoff constant for density one from these inputs.
 
 ## Reproduction
 
@@ -55,7 +86,12 @@ python -B scripts/verify_certificates.py
 node .github/check.mjs
 ```
 
-The 22 verification suites pass 12805 assertions and detect all 31 mutations.
+In version 2.0.0 the 22 verification suites pass 12805 assertions and detect all 31 mutations.
+In this draft the 25 verification suites pass 15151 assertions and detect all 44 mutations.
+The new checks compare ordered cycle products with block powers,
+test averaging on product and diagonal Lie algebras, distinguish CM
+prime and place weights at the fourth-power boundary, and test
+partial summation, fixed-place normalization and dyadic loss bounds.
 The Python script uses only the standard library. Counts include one
 assertion per tested case or grouped identity, excluding mutation reruns.
 The squarefree samples isolate prescriptions at 3 and 7, including

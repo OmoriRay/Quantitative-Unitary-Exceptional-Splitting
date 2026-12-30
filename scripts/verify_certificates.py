@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction as F
-from itertools import combinations, combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import gcd, isqrt, log, prod
 from time import perf_counter
 
@@ -987,18 +987,197 @@ def green_branch_normalization():
               and kappa == F(1, 4), k)
 
 
+def matrix_rank(rows):
+    basis = {}
+    for row in rows:
+        v = list(map(F, row))
+        for i in range(len(v)):
+            if v[i]:
+                if i not in basis:
+                    basis[i] = [x/v[i] for x in v]
+                    break
+                v = [x-v[i]*y for x, y in zip(v, basis[i])]
+    return len(basis)
+
+
+def projective_cycles():
+    # U^3=-I, S U S=U^-1. Use the full block matrix as an independent
+    # check on the ordered return and its projective exponent.
+    unit = diag([1, 1])
+    u, s = [[0, -1], [1, 1]], [[0, 1], [1, 0]]
+
+    def cyclic(blocks):
+        d, f = len(blocks[0]), len(blocks)
+        return [[blocks[j//d][i % d][j % d] if i//d == (j//d+1) % f else 0
+                 for j in range(d*f)] for i in range(d*f)]
+
+    def power(a, k):
+        b = diag([1]*len(a))
+        for _ in range(k):
+            b = multiply(a, b)
+        return b
+
+    def scalar(a):
+        return a == diag([a[0][0]]*len(a))
+
+    def adjoint(g):
+        (a, b), (c, d) = g
+        sign = det(g)  # All transitions are unimodular.
+        inverse = [[d*sign, -b*sign], [-c*sign, a*sign]]
+        columns = []
+        for v in ([[0, 1], [0, 0]], [[0, 0], [1, 0]], diag([1, -1])):
+            (h, e), (t, _) = multiply(multiply(g, v), inverse)
+            columns.append((e, t, h))
+        return list(zip(*columns))
+
+    def averaging(action, exponent, expected):
+        n = len(action)
+        identity = diag([1]*n)
+        total, term = diag([0]*n), identity
+        for _ in range(exponent - (mutant == 35)):
+            total = [[x+y for x, y in zip(a, b)] for a, b in zip(total, term)]
+            term = multiply(action, term)
+        difference = [[x-y for x, y in zip(a, b)] for a, b in zip(action, identity)]
+        check(term == identity and multiply(total, total) ==
+              [[exponent*x for x in row] for row in total] and
+              matrix_rank(total) == n-matrix_rank(difference) == expected >= 1,
+              "averaging", n, exponent, expected)
+
+    for f in range(1, 4):
+        for blocks in product((unit, u, s), repeat=f):
+            g = cyclic(blocks)
+            step = power(g, f)
+            ret = unit
+            for b in blocks:
+                ret = multiply(ret, b) if mutant == 32 else multiply(b, ret)
+            check(ret == [row[:2] for row in step[:2]], "cycle order", f)
+            order = next(k for k in (1, 2, 3) if scalar(power(ret, k)))
+            exponent = order if mutant == 33 else f*order
+            result = power(g, exponent)
+            check(result == diag([1]*(2*f)) if mutant == 34 else scalar(result),
+                  "projective power", f, order)
+            # A fixed tuple is determined by one vector centralizing ret.
+            rank = 3 if scalar(ret) else 1
+            averaging(cyclic(list(map(adjoint, blocks))), exponent, rank)
+            if all(b == blocks[0] for b in blocks):
+                # Diagonal Lie image with permutation of identical blocks.
+                # Its fixed space can be smaller than for independent blocks.
+                expected = rank if mutant == 36 else (3 if blocks[0] == unit else 1)
+                averaging(adjoint(blocks[0]), exponent, expected)
+
+
+def cm_residue_tail():
+    # Regular X for S3 x C2. Frobenius swaps 0 and 1 and flips the
+    # sign. Each two-cycle has one positive representative (a, 0).
+    # Its transported minority embedding must be fixed by the swap.
+    swap = (1, 0, 2)
+    orbits = [{(i, 0), (swap[i], 1)} for i in range(3)]
+    good = []
+    for a in permutations(range(3)):
+        phi = {(a[i], int(i == 2)) for i in range(3)}
+        if mutant == 44 or all(len(o & phi) == 1 for o in orbits):
+            good.append(a)
+    check(good == [(0, 1, 2), (1, 0, 2)] and
+          (int(bool(good)), len(good)) == (1, 2), "transported CM weights", good)
+
+    # Inert Frobenius exchanges the two fibers over E. Relabel the
+    # second fiber so the first transition is the identity.
+    for n in range(1, 6):
+        for perm in permutations(range(n)):
+            action = list(range(n, 2*n))+list(perm)
+            unseen, degrees = set(range(2*n)), []
+            while unseen:
+                j = min(unseen)
+                f = 0
+                while j in unseen:
+                    unseen.remove(j)
+                    j = action[j]
+                    f += 1
+                degrees.append(f//2 if mutant == 37 else f)
+            d2 = sum(i == j for i, j in enumerate(perm))
+            check(sum(degrees) == 2*n and all(f % 2 == 0 for f in degrees)
+                  and degrees.count(2) == d2, "residue tower", perm)
+            for p in (2, 5):
+                for x in (p**2-1, p**2, p**4-1, p**4, p**6):
+                    places = sum(p**f <= x for f in degrees)
+                    leading = (int(bool(d2)) if mutant == 38 else d2)*(p*p <= x)
+                    tail = sum(p**f <= x for f in degrees if f > 2)
+                    allowed = p**4 < x if mutant == 39 else p**4 <= x
+                    check(0 <= int(places > 0)-int(leading > 0) <=
+                          places-leading == tail <= 2*n*allowed, "CM weights", perm, p, x)
+
+
+def deletion_losses():
+    # Discrete Abel summation with dyadic log weights, including the
+    # upper boundary and jumps in both the weight and the prime count.
+    primes = {p for p in range(2, 130) if chi(p) == -1 and
+              all(p % d for d in range(2, isqrt(p)+1))}
+
+    def weight(t):
+        return F(t.bit_length(), t)
+
+    direct = integral = count = 0
+    for t in range(2, 130):
+        count += t in primes
+        if t in primes:
+            direct += weight(t)
+        boundary = 0 if mutant == 40 else count*weight(t)
+        check(direct == boundary+integral, "partial summation", t)
+        integral += count*(weight(t)-weight(t+1))
+
+    # Fixed-place normalization at Y=2^j, with logarithms to base two.
+    for j, r in product(range(2, 22), (2, 3, 5)):
+        y = 2**j
+        fixed = y**r*(j+1)**2+y**(r+1)
+        total = y**(r+1)*(1 if mutant == 43 else j)
+        check(F(fixed, total) == F((j+1)**2, y*j)+F(1, j), "fixed loss", j, r)
+
+    # Saturate the depth budget s(a)=a^r in units of log(2Y).
+    # A new minimum contributes only the increment in depth.
+    for r, y in product((2, 3, 5), (32, 81, 256)):
+        for b in (2, 3, 5, 8, 17, y):
+            lower = F(y, b)
+            depth = int(lower)**r
+            cost = groups = 0
+            while lower < 2*y:
+                upper = min(2*lower, 2*y)
+                subtotal = 0
+                for a in range(int(lower)+1, int(upper)+1):
+                    subtotal += (a**r-depth)*F(y, a)**r
+                    depth = a**r
+                check(subtotal <= (2*y)**r, "depth budget", r, y, b, lower)
+                cost += subtotal
+                lower, groups = upper, groups+1
+            cap = (2*b-1).bit_length() - (mutant == 41)
+            check(groups <= cap and cost <= cap*(2*y)**r, "dyadic cover", b)
+            # On dyadic B the objective is 1/B + z log_2(2B).
+            z = F(1, b)
+            chosen = 2 if mutant == 42 else 1 << (b.bit_length()-1)
+
+            def loss(k):
+                return F(1, 2**k)+z*(k+1)
+
+            check(loss(chosen.bit_length()-1) == min(map(loss, range(1, 12))),
+                  "dyadic optimum", b)
+
+
 NEW_SUITES = (auxiliary_ideal_powers, auxiliary_ramified_gluing, primitive_union_bound,
               cm_dieudonne_blocks, cm_trace_covolume, ramified_two, medium_square_sieve,
               crt_tail_balance, cm_matching, long_plateau_barrier, green_branch_normalization)
 SUITES = (hermitian_density, clifford_extraction, inert_crystal,
           split_crystal, gram_trace, ideal_sieve, degree_normalization, cm_types,
-          height_barrier, weighted_matching, divided_powers) + NEW_SUITES
+          height_barrier, weighted_matching, divided_powers) + NEW_SUITES + (
+          projective_cycles, cm_residue_tail, deletion_losses)
 MUTATIONS = (inert_crystal, clifford_extraction, gram_trace,
              degree_normalization, degree_normalization, ideal_sieve, gram_trace,
              divided_powers, height_barrier, gram_trace, cm_types,
              split_crystal, height_barrier, height_barrier) + NEW_SUITES + (
              long_plateau_barrier, long_plateau_barrier, auxiliary_ideal_powers,
-             cm_dieudonne_blocks, medium_square_sieve, cm_dieudonne_blocks)
+             cm_dieudonne_blocks, medium_square_sieve, cm_dieudonne_blocks,
+             projective_cycles, projective_cycles, projective_cycles,
+             projective_cycles, projective_cycles, cm_residue_tail,
+             cm_residue_tail, cm_residue_tail, deletion_losses,
+             deletion_losses, deletion_losses, deletion_losses, cm_residue_tail)
 
 if __name__ == "__main__":
     start = perf_counter()
