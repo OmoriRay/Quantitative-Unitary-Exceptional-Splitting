@@ -1,5 +1,7 @@
 # Quantitative exceptional elliptic factors and prescribed polarization degrees on unitary Shimura varieties
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)
+
 Preprint by omoriray, version 1.0.0, December 30, 2026.
 
 [Main PDF](paper/main.pdf) | [TLMS submission](paper/tlms-submission.pdf) | [Citation](CITATION.cff)
