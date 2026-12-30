@@ -1,0 +1,12 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+__pycache__/
+*.pyc
+fontconfig-cache/
+LOCAL_APPDATA_FONTCONFIG_CACHE/

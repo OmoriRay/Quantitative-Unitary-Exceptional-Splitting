@@ -1,0 +1,2263 @@
+% Version 1.0.0
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\textwidth}{5.85in}
+\setlength{\textheight}{8.85in}
+\calclayout
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\GSpin}{GSpin}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\KS}{KS}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\OrderE}{\cO_E}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\LL}{\mathcal L_r}
+\newcommand{\bk}{\vec k}
+\newcommand{\papertitle}{Quantitative exceptional elliptic factors and prescribed polarization degrees on unitary Shimura varieties}
+\hypersetup{pdftitle={\papertitle},pdfauthor={omoriray}}
+\title[Exceptional elliptic factors and polarization degrees]{\papertitle}
+\author{omoriray}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 11G10, 11G18; Secondary 11F27, 14G35, 14K22}
+\keywords{Exceptional splitting, unitary Shimura varieties, special
+divisors, Hermitian lattices, polarizations, complex multiplication}
+\begin{document}
+\begin{abstract}
+\normalsize
+Let $A/K$ be a geometrically simple principally polarized abelian
+variety over a number field with everywhere potentially good reduction
+and an imaginary quadratic action of signature $(r,1)$, $r\ge2$,
+by the full ring of integers, compatible with the polarization.
+At least a constant times $(\log x/\log\log x)^{1/r}$ distinct rational
+primes support a good place of norm at most $x$ where the geometric
+reduction contains a stable elliptic curve. We prescribe nonnegative
+valuations of the restricted line-bundle degree at finitely many good
+inert or split primes. The polarization morphism has the square of
+this degree. Outside the CM case we obtain as many distinct degrees
+comparable to the lower bound. Outside the prescribed set they
+are squarefree at every odd prime, and also at two for odd field
+discriminant. In the CM case the count is asymptotic to
+$2\delta_{A,K}\sqrt{x}/\log x$ for a positive rational density.
+The proof compares
+lifting lattices integrally and sieves by prime ideals on scaled
+quadratic spaces.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+Let $E$ be an imaginary quadratic field of absolute discriminant $D_E$.
+Fix a number field $K\subset\C$ and a principally polarized abelian
+variety $(A,\lambda_A)/K$ with an action of $\OrderE$ over $K$. Assume
+throughout that Rosati acts on $\OrderE$ by conjugation, that $A$ is
+geometrically simple with everywhere potentially good reduction, and
+that the multiplicities on $\Lie A_\C$ are $(r,1)$ for
+$(\varphi,\bar\varphi)$, where $r\ge2$. Put $n=r+1=\dim A$.
+Constants indexed by $A$ include these fixed polarized data.
+
+At a good finite place $v$ write $Nv=|k_v|$ and $A_{\bar v}$ for the
+geometric reduction. An elliptic subvariety $i_C:C\hookrightarrow
+A_{\bar v}$ will always be stable under $\OrderE$. It supplies an
+$E$-CM isogeny factor in the sense that $E$ acts on the elliptic
+factor, including when its geometric endomorphism algebra is
+quaternionic. For a line bundle representing the reduced polarization put
+\[
+ a(C)=\deg i_C^*\mathcal L_A,\qquad
+ \deg(i_C^\vee\lambda_A i_C)=a(C)^2.
+\]
+Write $N_A(x)$ for the number of distinct rational primes $p$ admitting
+such a pair $(v,C)$ with $v\mid p$ and $Nv\le x$. All logarithms are
+natural. For large $x$ put
+\[
+ \LL(x)=\left(\frac{\log x}{\log\log x}\right)^{1/r}.
+\]
+
+\begin{theorem}[Quantitative exceptional splitting]\label{thm:A}
+We have $N_A(x)\gg_{A,K}\LL(x)$. The same bound holds for the number
+of places. In particular both counts are $\gg_{A,K,c}(\log x)^c$ for
+each fixed $0<c<1/r$.
+\end{theorem}
+
+Choose the field $F$ and the finite set $S$ of rational primes of
+Section~\ref{sec:spin} once for all the CM sources. The exclusions
+are the primes dividing $2D_Eh\,|\disc F|$, bad reduction primes,
+level primes and primes of the comparison denominators specified
+there. Let $S_q$ be any finite set of primes outside $S$, thus
+odd and unramified in $E$. We keep two in $S$ for a common
+exclusion convention, although the unramified local density
+calculation also works at two. Fix integers $k_q\ge0$ and write
+$\bk=(k_q)_{q\in S_q}$. A pair $(v,C)$ is admissible if
+\begin{equation}\label{eq:target}
+ v_q(a(C))=k_q\qquad\text{for every }q\in S_q .
+\end{equation}
+The degree identity above gives the equivalence
+\[
+ v_q(a(C))=k_q\quad\Longleftrightarrow\quad
+ v_q(\deg(i_C^\vee\lambda_A i_C))=2k_q.
+\]
+Let $N_{A,\bk}(x)$ count distinct rational primes $p$ with at
+least one admissible pair at a good $v\mid p$ with $Nv\le x$.
+Write $V_{A,\bk}(x)$ for the corresponding count of places $v$,
+each counted once regardless of the number of curves.
+We may require $p\notin S\cup S_q$ in all lower bounds.
+
+\begin{theorem}[Simultaneous valuations]\label{thm:B}
+Allowing both inert and split primes in $S_q$, we have
+$N_{A,\bk}(x)\gg_{A,K,S_q,\bk}\LL(x)$.
+\end{theorem}
+
+\begin{theorem}[Distinct degrees]\label{thm:C}
+If $A$ is non-CM, there are $\gg_{A,K,S_q,\bk}\LL(x)$ pairs
+$(v,C_v)$ satisfying \eqref{eq:target} with $Nv\le x$, distinct
+supporting rational primes and pairwise distinct degrees
+\[
+ a(C_v)\asymp_{A,K,S_q,\bk}\LL(x).
+\]
+More precisely, with $h$ as in \eqref{eq:index}, these degrees have
+the form
+\[
+ a(C_v)=uP_{\bk}t,\quad P_{\bk}=\prod_{q\in S_q}q^{k_q},\quad
+ u\mid\gcd(h^2,D_E),\quad t\text{ squarefree},\quad
+ (t,D_E\!\prod_{q\in S_q}q)=1.
+\]
+They are squarefree outside $S_q$ for odd $D_E$. For even $D_E$
+the only possible additional exception is two, with
+$v_2(a(C_v))\le v_2(D_E)\le3$.
+\end{theorem}
+
+\begin{theorem}[CM asymptotics and scope of the estimates]\label{thm:D}
+\textup{(i)} If $A$ has CM, then
+\[
+ N_{A,\bk}(x)\sim 2\delta_{A,K}\frac{\sqrt{x}}{\log x},
+ \qquad V_{A,\bk}(x)\sim 2\bar\delta_{A,K}\frac{\sqrt{x}}{\log x}.
+\]
+The positive rational constants in \eqref{eq:cheb} are independent
+of the fixed prescriptions.
+All sufficiently good supporting rational primes are inert in $E$.
+
+\smallskip
+\noindent\textup{(ii)} The height estimates \eqref{eq:h1}--\eqref{eq:h2}
+and the lifting determinant inequalities alone admit abstract
+Hermitian lattices with supporting prime count
+$\sim r^{1/r}\LL(x)$.
+\end{theorem}
+
+The main results are Theorem~\ref{thm:C} for non-CM varieties and
+Theorem~\ref{thm:D}(i) for CM varieties. Together they imply
+Theorem~\ref{thm:B}, which gives Theorem~\ref{thm:A} with the empty
+list. Section~\ref{sec:count} also gives a direct non-CM proof of
+Theorem~\ref{thm:A} and the inert valuation-one case.
+Theorem~\ref{thm:D}(ii) concerns a logical limitation of the estimates. It makes
+no prediction of an upper bound for actual non-CM reductions.
+
+Shankar and Tang \cite{ST} studied exceptional splitting of abelian
+surfaces. Shankar, Shankar, Tang and Tayou
+\cite[\S9.3]{SSTT} obtain elliptic factors by realizing a unitary
+point on an orthogonal Shimura variety. A rational Tate class suffices
+for that purpose. To control the degree of an embedded elliptic curve
+one must keep track of the integral map, its kernel and the number of
+times it occurs in an intersection length. We use the orthogonal
+arithmetic modularity theorem of Howard and Madapusi Pera \cite{HMP}.
+The unitary constructions of \cite{BHKRY1,BHKRY2} explain the
+geometry of the divisors. We need no odd-discriminant restriction.
+
+There are two separate counting steps. First, a minimum shared by
+many lifting lattices costs only one global height bound. This yields
+Theorem~\ref{thm:A} and the inert valuation-one case without a
+primitive sieve. Second, rescaling the quadratic form cancels the
+index of an ideal lattice in the discriminant. This lets us remove
+both possible kernels at a split prime. Removing the remaining large
+kernels costs a convergent tail because only finitely many CM sources
+can occur. A matching argument then retains distinct actual degrees.
+
+\subsection{Notation and conventions}
+\begin{center}
+\normalsize
+\begin{tabular}{@{}ll@{}}
+\hline
+$F,\ d_F$ & common auxiliary field and $[F:\Q]$\\
+$w\mid v\mid p,\ e_w$ & places of $F,K$, residue prime and index of ramification\\
+$R_w,\ \varpi_w$ & completed strict henselian ring and uniformizer\\
+$n,\ b,\ N,\ k$ & $r+1,\ 2r,\ 2n,\ r+1$ (last is modular weight)\\
+$A_0,\ C_j$ & fixed CM elliptic source and class representatives\\
+$L_B,\ L,\ h$ & Betti Hom lattice, maximal enlargement and index\\
+$H,\ Q,\ B$ & Hermitian form, norm and trace pairing $B(x,x)=2Q(x)$\\
+$a(C),\ a(C)^2$ & line-bundle and polarization morphism degrees\\
+$D_{w,s},\ \Lambda_{w,s}$ & Hom and special endomorphism lattices at depth $s$\\
+$I_w(m),\ I(m)$ & weighted local length and sum over finite places\\
+$A_{w,s},\ \Delta_j$ & least positive norm and product of first $j$ minima\\
+$\fa,\ d,\ \mu_E$ & integral ideal, absolute norm and ideal M\"obius function\\
+$P,\ P_{\bk}$ & $\prod_{q\in S_q}q$ and $\prod_{q\in S_q}q^{k_q}$\\
+\hline
+\end{tabular}
+\end{center}
+
+% BEGIN_DISCLOSURE
+\subsection*{Methodology and AI assistance disclosure}
+The sole human author, omoriray, used AI assistance for literature
+searches, development and critical review of the arguments, drafting
+and verification of intermediate calculations. The author is solely
+responsible for the proofs, attribution and final text.
+The author acknowledges assistance from OpenAI Codex and Google Gemini.
+% END_DISCLOSURE
+
+\section{The Hermitian lattice and the degree of an image}
+\label{sec:herm}
+
+\subsection{Sources and adjoints}
+Take $A_0(\C)=\C/\varphi(\OrderE)$ with its canonical principal
+polarization $\lambda_0$. Fix also representatives $C_1=A_0,\ldots,
+C_{h_E}$ for the ideal classes, with their $\OrderE$-actions of type
+$\varphi$. Complex multiplication gives models over number fields
+and potentially good reduction everywhere. Indeed the complex
+lattices are fractional ideals up to homothety, the singular moduli
+are algebraic integers, and integral $j$ gives potential good
+reduction. All arguments with $A_0$ apply to each $C_j$.
+
+Use integral homology $P_0=H_1(A_0(\C),\Z)$ and $P_A=H_1(A(\C),\Z)$.
+They are torsion-free over the Dedekind ring $\OrderE$, hence projective
+of ranks one and $n$. Set
+\[
+ W_0=P_0\otimes\Q,\quad W_A=P_A\otimes\Q,\quad
+ L_B=\Hom_{\OrderE}(P_0,P_A),\quad V=\Hom_E(W_0,W_A).
+\]
+Let $\delta^2=-D_E$, so $\delta\OrderE$ is the different. With the
+sign giving positive form on $W_0$, the alternating forms are
+\[
+ \psi_i(u,v)=\Tr_{E/\Q}(\delta^{-1}h_i(u,v)),\qquad i=0,A,
+\]
+where $h_i$ is linear in the first argument. Indeed replacing $u$
+by $\alpha u$ for all $\alpha\in E$ determines $h_i$ uniquely by
+trace duality. The Rosati identity moves $\alpha$ to $\bar\alpha$
+in the second slot, and alternation together with
+$\bar\delta=-\delta$ gives Hermitian symmetry. The trace dual of
+$\OrderE$ is $\delta^{-1}\OrderE$. Testing against all integral multiples
+therefore identifies the symplectic and Hermitian dual lattices.
+Both $P_i$ are Hermitian self-dual by principality.
+
+Use the adjoint for these forms and set
+\[
+ H(x,y)=y^\dagger x\in E,\; Q(x)=H(x,x),\;
+ B(x,y)=Q(x+y)-Q(x)-Q(y)=\Tr_{E/\Q}H(x,y).
+\]
+These are the conventions of \cite[\S2.1]{BHKRY1}. Locally a
+generator of $P_0$ has unit norm. Evaluation at it identifies $H$
+with $h_A$ divided by that unit. Thus $L_B^\#=L_B$ for $H$, whereas
+\[
+ L_B^\vee=\delta^{-1}L_B\quad\text{for }B,\qquad
+ |\disc L_B|=D_E^n .
+\]
+In particular $Q$ is integral and $B$ is even. The Riemann
+positivity condition applied on the two eigenspaces gives opposite
+signs for $h_A$, since the complex structure is respectively $i$
+and $-i$ relative to $\varphi$. Thus $H$ has signature $(r,1)$
+and the quadratic signature is $(b,2)=(2r,2)$.
+
+Choose a maximal integral quadratic enlargement $L$ of $L_B$. It
+lies in $L_B^\vee$, so such a choice exists, and
+\begin{equation}\label{eq:index}
+ h=[L:L_B],\quad hL\subset L_B,\qquad h^2|\disc L|=D_E^n.
+\end{equation}
+Here maximality refers to integrality of $Q$. In particular
+$L_\ell=L_{B,\ell}$ for $\ell\nmid D_E$, with subscripts denoting
+completion. We do not assume $\OrderE L=L$.
+
+\subsection{The period and its divisors}
+The common-similitude subgroup of the product of the two unitary
+similitude groups acts by $x\mapsto gxg_0^{-1}$. The equal
+multipliers cancel in $H$, and the rational determinant is the
+norm of a unitary determinant, hence one. This gives a map into
+$\SO(V,Q)$. A negative complex line defines an oriented negative
+real plane. Orthogonality to $e$ and $ie$ for $B$ is precisely
+$H(x,e)=0$. For $Q(x)>0$ the perpendicular has signature $(r-1,1)$,
+so this cuts a ball of dimension $r-1$. All of $Ex$ gives the
+same condition. This is the domain calculation underlying
+\cite[\S6.2]{BHKRY1}. Integral branches for $L$ can include
+denominators from \eqref{eq:index}.
+
+\subsection{Actual homomorphisms}
+On a geometric good fiber the centralizer of $E$ in
+$\End^0(A_0)$ is $E$ itself, also in the supersingular quaternion
+algebra by the double centralizer theorem. Its integral intersection
+is $\OrderE$ by maximality. Thus $H(f,g)=g^\dagger f$ is integral on
+$\OrderE$-linear homomorphisms, with
+$g^\dagger=\lambda_0^{-1}g^\vee\lambda_A$.
+For $f\ne0$ factor $f=i_C u$ through its image, with
+$d_f=\deg u$ counting the entire finite kernel scheme. The degree
+map identifies the N\'eron--Severi group of an elliptic curve with
+$\Z$, carrying a point to one. The associated map to the dual is
+additive on this group. Pullback multiplies degree by $d_f$, even
+for an inseparable map. Consequently
+\begin{align}
+ i_C^\vee\lambda_A i_C&=a(C)\lambda_C,&
+ \deg(i_C^\vee\lambda_A i_C)&=a(C)^2,\notag\\
+ f^\vee\lambda_A f&=d_f a(C)\lambda_0,&
+ Q(f)&=d_f a(C).\label{eq:degree}
+\end{align}
+This proves positivity and rules out valuation one for the degree
+of the polarization morphism at every prime.
+
+\begin{lemma}[Two tests for a kernel]\label{lem:kernel}
+If $q\ne p$ is inert, $v_q(d_f)\in2\Z_{\ge0}$. For any unramified
+$q\ne p$, the degree $d_f$ is prime to $q$ exactly when the map on
+$T_q$ is primitive in every factor above $q$.
+\end{lemma}
+\begin{proof}
+The $q$-primary kernel is \'etale and $\OrderE$-stable. In the inert case
+all its composition factors have order $q^2$. In general a nonzero
+primary kernel contains $A_0[\fq]$ for some $\fq\mid q$, since the
+source Tate module is free of rank one over $\OrderE\otimes\Z_q$.
+Reduction on that component vanishes precisely when the corresponding
+column belongs to $\fq$ times the local Hom module. At split $q$
+one must test the two columns separately.
+\end{proof}
+
+\section{Clifford extraction and integral comparison}\label{sec:spin}
+
+\subsection{The regular representation}
+Write $C=C(V,Q)$ with relation $x^2=Q(x)$ and parity pieces
+$C^+,C^-$. Temporarily $C$ denotes an algebra. In the negative
+line take $H(e,e)=-1$ and orient by $(e_1,e_2)=(ie,e)$, where
+$i$ acts through $E_\R$ via $\varphi$. On the left regular module
+take the complex structure $J=e_1e_2$. It squares to $-1$.
+The spin homomorphism on $\C^\times$ sends $a+bi$ to $a+bJ$,
+acting on the left, so $h_{\rm sp}(i)=J$. The homology lattice
+$C(L)$ with this complex structure gives the complex torus
+$\KS(V,Q)$, denoted by $\mathcal B_\C$. We use the spin
+polarization up to isogeny \cite{MPSpin}. To recall its
+existence, let $*$ reverse products and take the scalar trace
+(normalized regular trace) of $u^*v\alpha$ with $\alpha^*=-\alpha$.
+At a fixed plane take $\alpha=-J$. In an orthogonal unit
+monomial basis, conjugation by $J$ changes the signs of the two
+negative generators and fixes the others. For the form evaluated
+on $(u,Ju)$ this replaces each negative square in the diagonal
+trace by its negative. Distinct monomials are orthogonal, so the
+resulting symmetric form is positive definite. Left $J$ preserves
+the alternating form since $J^*J=1$.
+Rational skew elements close to this real choice retain positivity,
+and clearing denominators gives a Riemann form.
+
+Right multiplication by the full algebra commutes with $J$.
+Evaluation at $1$ gives
+\[
+ \End_{C}(C_C)=C\quad\text{by left multiplication},\qquad
+ \End_{C^+}(C^+_{C^+})=C^+ .
+\]
+For the full module restricted on the right to $C^+$ the commutant
+is a two-by-two matrix algebra over $C^+$, since right multiplication
+by any invertible vector identifies the parity pieces as Hodge
+structures, and left multiplication by such a vector identifies
+them as right modules. A vector acts on the left, interchanging
+parities. It commutes with $J$ precisely when perpendicular to the
+plane, since its perpendicular part commutes with their product
+and its plane part anticommutes with $J$. Thus type
+$(0,0)$ gives a Hodge endomorphism of the full variety.
+
+\subsection{A block that remembers the map}
+On the rational space
+\[
+ \mathcal S=\bigoplus_{j=0}^n(\textstyle\bigwedge_E^j V)
+                    \otimes_E W_0
+\]
+let $c(x)=\varepsilon_x+\iota_{H(-,x)}$, acting on the exterior
+factor. Contraction on a decomposable wedge deletes the $j$th
+entry with coefficient $(-1)^{j-1}H(v_j,x)$, summed over $j$.
+The two squares vanish and the anticommutator is $H(x,x)$.
+This is a rational left $C$-module. Its first two pieces are
+$W_0$ and $V\otimes_E W_0=W_A$ by evaluation, and
+\begin{equation}\label{eq:block}
+ \operatorname{pr}_1 c(x)|_{\mathcal S_0}=x.
+\end{equation}
+
+Here is the sign check on all degrees. On the $\varphi$ component
+put $U=\varepsilon_e$, $D=\iota_{H(-,e)}$. Then $UD+DU=-1$,
+$c(ie)=i(U-D)$ and
+\[
+ c(ie)c(e)=i(UD-DU).
+\]
+On wedges in $e^\perp$ this gives $i$, and on $e$ wedged with such
+wedges it gives $-i$. On the conjugate component the signs reverse.
+Indeed the Hom structure on $V_\varphi$ has type $(0,0)$ off the
+negative line and $(1,-1)$ on it, since $W_{0,\varphi}$ has
+homology type $(-1,0)$ and the minority target has type $(0,-1)$.
+Thus tensoring the wedges with $W_0$ gives the following types.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{homology}}&
+   \multicolumn{2}{c}{\text{dual cohomology}}\\
+ & e\text{ absent}&e\text{ present}&e\text{ absent}&e\text{ present}\\ \hline
+ \varphi&(-1,0)&(0,-1)&(1,0)&(0,1)\\
+ \bar\varphi&(0,-1)&(-1,0)&(0,1)&(1,0)
+\end{array}
+\]
+This also checks the orientation on degree one. Compare the
+half twists in \cite[Theorem 3.10]{vG}.
+
+The nondegenerate Clifford algebra in even dimension is central
+simple over $\Q$ (over an algebraic closure the exterior spin
+representation gives the full matrix algebra). Hence $\mathcal S$
+is a summand of $C^t$ for some $t$, by left module maps $j,\pi$
+with $\pi j=1$. These maps respect $J$. Compose $j$ with degree-zero
+inclusion and $\pi$ with degree-one projection. By the equivalence
+between rational polarizable Hodge structures of abelian homology
+type and complex abelian varieties up to isogeny the resulting
+maps are quasi-homomorphisms
+\[
+ j_0:A_0\longrightarrow\mathcal B_\C^t,\qquad
+ \pi_1:\mathcal B_\C^t\longrightarrow A,\qquad
+ \mathcal T(u)=\pi_1u^{\oplus t}j_0 .
+\]
+On the standard subspace of endomorphisms $\mathcal T$ is
+\eqref{eq:block}, an isometry onto $V$.
+
+\subsection{Field, levels and good reduction}
+We detail descent to avoid assuming a field of definition for a
+complex Hodge summand. Start with the unitary moduli point for
+$(A_0,A)$ with common multiplier and rational homology marking.
+It is algebraic after a finite extension by the PEL moduli
+description. The map of Shimura data of Section~\ref{sec:herm}
+takes it to an algebraic orthogonal point by functoriality of
+canonical models, as in \cite[\S9.3]{SSTT}. For the orthogonal
+level use one containing the image of the chosen spin level and
+shrink the unitary level to map into it. Equivalently one can use
+the stabilizer of the lattice on the orthogonal side. Choose the
+spin point with this plane and finite adelic coordinate $1$ in
+the marking of $L$. The spin cover has finite fibers at fixed
+compact open levels. Indeed the domains agree and the central
+kernel $\mathbb G_m$ has finite double quotient of finite ideles
+by rational scalars and an open compact subgroup. Refinement of
+level also has finite fibers. Hence this complex lift
+is algebraic. Take a neat level $K_L$ inside the stabilizing units
+of $C^+(L\otimes\widehat\Z)$ in $\GSpin(V)$, hyperspecial at odd
+self-dual primes outside a finite set. The spin representation
+gives the indicated abelian variety over a number field. Rigidity
+of Hom under extension of algebraically closed fields descends the
+two quasi-homomorphisms after finite extension.
+
+Use the standard realization inside the endomorphisms of the spin
+homology of \cite[\S\S2.4--2.5]{SSTT}, \cite{MPSpin,AGHMP}.
+In particular it is a subrepresentation, with Betti, \'etale and
+filtered de Rham realizations compatible under comparison. In a
+Betti marking its lattice in \'etale homology is left multiplication
+by $L_\ell$ inside $\End(C(L_\ell))$, with saturation following
+by evaluation at $1$. The
+extraction uses actual algebraic maps up to denominators. Betti
+comparison therefore identifies the standard $\ell$-adic space
+Galois-equivariantly with
+\begin{equation}\label{eq:ell}
+ \Hom_{E\otimes\Q_\ell}(V_\ell A_0,V_\ell A),
+ \qquad V_\ell A=T_\ell A\otimes\Q_\ell .
+\end{equation}
+In particular this assertion uses the whole standard space, even
+if the point has extra Hodge tensors. Similarly algebraic de Rham
+comparison over $\C$ identifies the two filtered quadratic spaces
+over the field of definition, since containment, equality of forms
+and equality of filtered subspaces descend by faithful flatness.
+At any conjugate embedding the same filtered identities hold.
+The comparison on Betti spaces there is again induced by the
+conjugate algebraic maps on the rational standard summand.
+A nonzero rational Hodge vector there would give a nonzero
+quasi-homomorphism from the conjugate elliptic curve, impossible
+by geometric simplicity.
+This verifies the avoidance of all positive special divisors
+required in \cite{SSTT}.
+
+For good reduction pass first to a field where $A,A_0$ have good
+reduction everywhere. The finitely many local extensions can be
+realized simultaneously by approximation of defining polynomials
+and Krasner's lemma, followed by normal closure. At a place of
+residue characteristic $p$ use $\ell\ne p$. Inertia acts trivially
+on \eqref{eq:ell} by N\'eron--Ogg--Shafarevich. Its spin action
+commutes with left multiplication by vectors, hence by all of $C$.
+It also commutes with all right multiplications after defining a
+basis of these endomorphisms. The common commutant is the center
+$\Q_\ell$. The scalar has square one by the Weil pairing since
+the $\ell$-adic cyclotomic character is unramified here. Semistable
+reduction makes this finite unipotent action trivial. Applying
+N\'eron--Ogg--Shafarevich again and the same finite globalization
+gives everywhere good reduction of $\mathcal B$. Use neat level for descent,
+realizations and comparisons. Before taking any integral section
+or degree, push the point down to the full Clifford stabilizer
+\[
+ K^{\rm max}(L)=\GSpin(V)(\mathbb A_f)\cap
+                     C(L\otimes\widehat\Z)^\times .
+\]
+We do this for every source and every scaled lattice below, using
+its own maximal lattice and form. At this level maximality gives
+the model of \cite{HMP} over $\Z$, whereas smaller levels can
+require localization. Apply the interior extension and abelian
+scheme of \cite[Proposition 2.1]{SSTT} there to obtain
+$\cY=\operatorname{Spec}\cO_F$ mapping to the model, with spin
+abelian scheme $\cB$. The generic spin family pulls back under
+level change, and its good extension is unique.
+
+Do this simultaneously for all $C_j$, taking a common Galois
+extension $F/\Q$ containing $K$. For each $j$ choose a finite
+set of additive generators of
+$\Hom_{\OrderE}(A_0,C_j)$ and include their fields of definition in
+$F$. Then every such isogeny is defined
+over $F$. Write $\cA_0,\cA$ for the abelian schemes, and use
+$\mathcal C_j$ for the other sources. Take $S$ to contain the
+prime divisors of
+\[
+ 2D_E\,|\disc F|\,\prod_j h_j
+\]
+and all primes of bad reduction of the original data, auxiliary
+level, and denominators of the comparison maps for all $j$.
+Here $h_1=h$. More precisely, include the denominators of $j_{0,j}$,
+$\pi_{1,j}$ and of the filtered de Rham isomorphisms and their
+inverses on integral bundles. Only finitely many primes occur,
+since the bundles and their filtration steps are locally free on
+the good model. Clear the matrices and their inverses on a finite
+trivializing cover. No auxiliary prime has yet
+been selected.
+
+\subsection{Comparison on a geometric fiber}
+Let $R_w$ be the completion of the strict henselization at $w$.
+Define, with all maps viewed by rigidity on the geometric fiber,
+\begin{align*}
+ D_{w,s}&=\Hom_{\OrderE}(\cA_0,\cA)_{R_w/(\varpi_w^s)},\\
+ \Lambda_{w,s}&=\{\text{special endomorphisms of }
+                      \cB_{R_w/(\varpi_w^s)}\}.
+\end{align*}
+Special means the standard summand in the realizations of the
+spin construction, with zero discriminant coset. The first layer
+is the special fiber. The special lattices are positive definite
+with $u^2=Q(u)\id$ by \cite[Proposition 4.5.4]{AGHMP}.
+For $p\notin S$ we have $R_w=W(\overline{\F}_p)$ and
+$\varpi_w=p$.
+
+\begin{proposition}[Integral extraction]\label{prop:comparison}
+At $p\notin S$ the map $\mathcal T$ identifies the rational
+first layers isometrically. In this identification, for $s\ge1$,
+\begin{equation}\label{eq:sandwich}
+ D_{w,s}\subseteq\Lambda_{w,s}\subseteq h^{-1}D_{w,s}.
+\end{equation}
+For $f\in\Lambda_{w,1}$ one has
+$f\in\Lambda_{w,s}\Longleftrightarrow hf\in D_{w,s}$.
+For $f\in D_{w,1}$ the two tests at depth $s$ agree on $f$ itself.
+\end{proposition}
+
+\begin{proof}
+Specialize the quasi-homomorphisms by extending integral multiples
+over the good trait. Smooth proper base change for $\ell\ne p$
+identifies their action on the standard summand with \eqref{eq:ell},
+including the pairings. The target is $E$-linear by faithfulness
+of the Tate realization. At $p$, evaluate the crystalline realization
+on the given smooth lift over $R_w$. Crystalline--de Rham comparison
+for a smooth proper lift identifies evaluation with its de Rham
+module and identifies the standard tensors by the spin integral
+model at hyperspecial level. Functoriality identifies extraction
+with the filtered map just constructed. It is integral with integral
+inverse by the choice of $S$. It commutes with crystalline Frobenius
+on isocrystals because it is induced by specialized morphisms and
+the standard subcrystal is Frobenius stable. These arguments compare
+maps on the ambient modules before taking any fixed vectors.
+
+For clarity we give the surjectivity argument. Over a sufficiently
+large finite residue extension all geometric homomorphisms, including
+the endomorphisms of the spin fiber, are defined, since their
+groups are finitely generated. Tate's theorem \cite{Tate} identifies
+the fixed vectors in \eqref{eq:ell} with $D_{w,1}\otimes\Q_\ell$
+by imposing the linear commutation equations for $\OrderE$. This also
+shows independence of $\ell$ of the dimension of the eventual
+fixed space. For the crystalline version one can check the same
+dimension directly. The characteristic polynomials of finite-field
+Frobenius on each $E$-component agree under the comparison of
+coefficient fields. Indeed the traces of Frobenius powers composed
+with $1$ and an integral generator of $E$ on first cohomology are
+independent of realization by the characteristic polynomial theorem
+for abelian endomorphisms (equivalently use the degree polynomial
+of integer translates). The two traces separate the embeddings.
+Frobenius over the finite field is semisimple, since it lies in
+the center of its semisimple rational endomorphism algebra. Thus
+the multiplicities of matching eigenvalues on each pair of
+components compute the same fixed dimension, also for every further
+power. More explicitly, over $\F_{p^a}$ first take invariants of the
+linear operator $F^a$ on the Hom isocrystal over
+$\operatorname{Frac}W(\F_{p^a})$. On these invariants the
+semilinear $F$ satisfies $F^a=1$. Cyclic Galois descent identifies
+their dimension over this unramified field with the dimension of
+the $F$-fixed part over $\Q_p$. Taking divisible multiples of
+$a$ gives precisely the eventual crystalline dimension.
+
+The special-endomorphism Tate theorem of Madapusi Pera
+\cite[arXiv v3, Assumption 5.2 and Theorem 5.4, published
+Assumption 6.2 and Theorem 6.4]{MPK3}, in the form
+of \cite[\S2.5]{SSTT}, identifies
+the eventual Frobenius invariants of the standard space with
+$\Lambda_{w,1}\otimes\Q_\ell$. Global maximality gives the maximal
+alternative of \cite[arXiv v3, \S3.5]{MPK3} at every odd prime
+by patching local enlargements. Here $p>2$, the lattice is self-dual
+at $p$, the level is hyperspecial there, and the independence
+condition was checked above. One may pass to a further finite field
+to stabilize the invariants. The two identifications intertwine
+$\mathcal T$ by construction. Hence the rational injection is
+surjective by dimension, and equality of norms follows from the
+ambient isometry. This step supplies an actual rational special
+endomorphism for every geometric rational Hom vector.
+
+For either kind of map, integrality can now be tested on all Tate
+modules and the integral Dieudonn\'e module at $p$. In fact if
+$Nu$ is a morphism and $u$ preserves these lattices, $Nu$ kills
+the $\ell^{v_\ell(N)}$-torsion for each $\ell\mid N$. At $p$ this
+uses the faithful Dieudonn\'e functor over a perfect field applied
+modulo $p^{v_p(N)}$. Descent through the quotient by the full
+$N$-torsion divides the map by $N$. The commutation equations
+persist, and an integral multiple lying in the rational standard
+summand satisfies the special condition when its realizations are
+in the standard lattices. At $\ell\ne p$ these tests are exactly
+membership in $L_{B,\ell}$ and $L_\ell$ in the common marking,
+by evaluation at $1$ on the Clifford side. At $p$ the tests agree
+by the integral crystalline comparison and the direct summand
+property at the self-dual prime. This proves both inclusions
+at depth one by \eqref{eq:index}.
+
+Finally Grothendieck--Messing theory \cite{Messing} with the
+Serre--Tate equivalence tests lifting an existing homomorphism by
+preservation of the lifted Hodge filtration. For special
+endomorphisms the test on the standard crystal is membership in
+$\Fil^0$ modulo $p^s$ by \cite[Proposition 5.16]{MPSpin}.
+Indeed the filtration on endomorphisms uses differences of
+weights, so its step zero consists of filtration preservers. The
+standard representation has steps of weights $1,0,-1$ with
+$\Fil^0$ perpendicular to $\Fil^1$. Splitting the flag locally
+by the Hodge cocharacter gives this description integrally.
+The divided powers are justified in Section~\ref{sec:local}.
+Extraction identifies these tests, and $h$ is a $p$-unit.
+For an initial special endomorphism the first-layer inclusion
+ensures that $hf$ already exists as a homomorphism. For an initial
+homomorphism the reverse first-layer inclusion supplies the special
+endomorphism. Applying the tests in these two cases gives all the
+assertions. There is no lifting assertion for a bare rational vector.
+\end{proof}
+
+\section{Finite intersections and their leading term}\label{sec:mass}
+
+We work initially with $L$ and the source $A_0$. All statements
+in this section apply separately to the other sources and to
+each of the finitely many maximal lattices constructed in
+Section~\ref{sec:sieve}. We use the numbering of \cite{HMP} in
+version 2 and of \cite{SSTT} in version 3.
+
+\subsection{Branches and signs}
+For positive integers $m$ set
+\begin{equation}\label{eq:I}
+ I_w(m)=\log Nw\sum_{s\ge1}
+       \#\{u\in\Lambda_{w,s}:Q(u)=m\},\qquad I(m)=\sum_w I_w(m).
+\end{equation}
+The cycle is the zero-coset special divisor $\mathcal Z(0,m)$.
+By \cite[(3.2), (7.1), Lemma 7.2]{SSTT} its finite intersection
+with $\cY$ is \eqref{eq:I}. Indeed the representable fiber product
+over a fixed object records the endomorphism itself. A geometric
+branch of length $l$ occurs once for each $1\le s\le l$ by rigidity.
+Both signs count, and the strict henselian length uses $\varpi_w$
+at ramified places. Finiteness follows from avoidance on the generic
+fiber and finiteness of the cycle over the model.
+
+\subsection{The Eisenstein coefficient}
+For each prime $\ell$ use the density
+\[
+ \alpha_\ell(L,m)=\lim_{j\to\infty}\ell^{-j(2n-1)}
+ \#\{x\in L/\ell^jL:Q(x)\equiv m\bmod\ell^j\}.
+\]
+Let $c_L(m)$ be the coefficient of the zero component of the
+weight $k=1+b/2=n$ Eisenstein series with constant $2\mathbf e_0$.
+
+\begin{lemma}\label{lem:coeff}
+For every $m>0$ the divisor is nonempty and
+\begin{equation}\label{eq:coeff}
+ -c_L(m)=\frac{2(2\pi)^n m^r}{\Gamma(n)\sqrt{|\disc L|}}
+              \prod_\ell\alpha_\ell(L,m)\asymp_L m^r .
+\end{equation}
+At an unramified prime with the self-dual Hermitian lattice put
+$\epsilon_\ell=1$ in the split case and $\epsilon_\ell=(-1)^n$
+in the inert case. Then, writing $j=v_\ell(m)$,
+\begin{equation}\label{eq:R}
+ \alpha_\ell(L,m)=(1-\epsilon_\ell\ell^{-n})R_j,\qquad
+ R_j=\sum_{i=0}^j(\epsilon_\ell\ell^{-r})^i,\quad R_j=0\ (j<0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Meyer's isotropy theorem applies since $2n\ge6$. Take a primitive
+isotropic $e\in L$. If $B(e,L)=d\Z$ with $d>1$, adding $e/d$
+preserves integrality, contrary to maximality. Take $B(e,f)=1$,
+then replace $f$ by $f-Q(f)e$. This splits off a hyperbolic plane.
+The vector $e+mf$ has norm $m$ and derivative one in the $f$
+direction. Its perpendicular contains a negative plane. Choosing
+the $e$ coordinate a unit and solving for the $f$ coordinate gives
+$\alpha_\ell\ge1-\ell^{-1}$ even at $2$.
+
+For convergence expand the congruence by additive characters. The
+contribution of conductor $\ell^j$, $j>0$, to the normalized count
+at any precision at least $j$ is
+\[
+ \ell^{-2nj}\sum_{t\bmod\ell^j}^{*}
+  \exp(-2\pi i tm/\ell^j)\sum_{x\bmod\ell^j L}
+                    \exp(2\pi i tQ(x)/\ell^j),
+\]
+where the star denotes units. Squaring the inner absolute value
+and differencing by $z$ leaves only $B(z,L)\subset\ell^j\Z$.
+Smith normal form bounds the number of such differences modulo
+$\ell^j$ by $\ell^{v_\ell(\disc L)}$. Thus the displayed term is
+bounded in absolute value by
+$\ell^{v_\ell(\disc L)/2}\ell^{-rj}$. This proves convergence,
+a uniform upper bound at each bad prime and $1+O(\ell^{-r})$
+for the density elsewhere. Since $r\ge2$, the product bounds
+follow, using the elementary lower bound at finitely many primes.
+
+For the exact calculation at a split prime the module is a pair
+of dual free modules and $Q(x,y)=x^{\mathrm T}y$. At an inert
+prime reduce the unimodular Hermitian lattice modulo $\ell$.
+It has an orthonormal basis there by Hermitian elimination and
+surjectivity of the finite-field norm. To start elimination, a form
+vanishing on every diagonal would have all its pairings zero by
+testing scalar multiples and using nondegeneracy of the field trace.
+For a nontrivial additive character the sum on a single norm is
+$1+(\ell+1)(-1)=-\ell$, and on a split pair it is $\ell$ by
+orthogonality. Hence the numbers of vectors for a nonzero value
+and for zero are respectively
+\[
+ \ell^{2n-1}-\epsilon_\ell\ell^{n-1},\qquad
+ \ell^{2n-1}+\epsilon_\ell(\ell-1)\ell^{n-1}.
+\]
+Each nonzero vector lifts with $\ell^{2n-1}$ choices per step
+since its derivative is nonzero, also for an unramified prime at
+$2$. For positive valuation the contribution of nonzero reductions
+is therefore $(1-\epsilon_\ell\ell^{-n})(1+\epsilon_\ell\ell^{-r})$.
+The zero reduction contributes only for $j\ge2$. Substitution of
+$\ell x$ loses $2n$ powers of measure and gains two powers of
+precision, giving $\ell^{-2r}\alpha_\ell(L,m/\ell^2)$.
+Iteration proves \eqref{eq:R}.
+
+For the normalization in \eqref{eq:coeff} use
+\raggedright\cite[Theorem 2.3]{BruDiv} and \cite[(3.4)]{SSTT}. The sign is
+$(-1)^{2/2}$ and the factor two comes from the constant vector.
+Away from twice the lattice level the divisor sum divided by the
+Dirichlet $L$-value gives \eqref{eq:R}, using the character of
+$(-1)^n\det B$. Away from $2D_E$ it is $\chi_E^n$ by
+\eqref{eq:index}. At every odd unimodular prime use the actual
+discriminant character. Diagonalization gives \eqref{eq:R} with
+that sign, since the product of $2n$ quadratic Gauss sums is
+$\ell^n$ times the character. For example let $E=\Q(\sqrt{-7})$,
+$n=6$, with diagonal Hermitian form $(1,1,1,1,1,-1)$.
+On $\delta^{-1}L_B/L_B$ the form $7Q$ modulo seven is the same
+diagonal form over $\F_7$. It is split since its determinant
+is $(-1)^3$ (the determinant criterion over finite fields).
+Lifting a totally isotropic three-space gives index $7^3$,
+hence determinant one. The enlarged character at seven is $+1$,
+whereas $\chi_E^6(7)=0$. At primes dividing twice the level
+the finite factor is the normalized congruence count at precision
+$1+2v_\ell(2m)$. To see stabilization, any solution beyond
+$v_\ell(2m)$ has derivative content $\ell^a$ with
+$a\le v_\ell(2m)$ by $B(x,x)=2Q(x)$. Partition by residue balls
+modulo $\ell^{a+1}$ of that content. On such a ball the change in
+$Q$ divided by $\ell^{2a+1}$ is an integral polynomial with a
+unit linear coefficient and higher terms divisible by $\ell$.
+In that coordinate it is bijective at every precision by successive
+lifting. Hence the normalized count stabilizes by $2a+1$, proving
+the asserted identification with the limit.
+\end{proof}
+
+\subsection{Arithmetic modularity and the archimedean term}
+Write $H_m$ for the unnormalized arithmetic degree on $\cY$,
+always along the section at full stabilizer level constructed in
+Section~\ref{sec:spin}, including for every auxiliary point.
+Theorem 9.5.1 of \cite{HMP} applies to the maximal integral
+lattice, with $b=2r\ge4$ in the range $b\ge3$. Applying degree
+to the arithmetic generating series gives a vector-valued modular
+form with constant term $-h_{\widehat\omega}(\cY)\mathbf e_0$,
+as in \cite[Theorem 3.1, Proposition 3.2]{SSTT}. Subtract
+$-h_{\widehat\omega}(\cY)/2$ times the Eisenstein series. The
+remaining form $g$ is cuspidal since the full group has one cusp
+and the entire constant vector vanishes. Unitarity of the Weil
+representation and decay on a fundamental domain bound
+$y^{k/2}\|g(x+iy)\|$ everywhere. Fourier inversion on the zero
+component at $y=1/m$ gives a bound $O_F(e^{2\pi}m^{k/2})$.
+Consequently
+\begin{equation}\label{eq:arith}
+ H_m=-\tfrac12 c_L(m)h_{\widehat\omega}(\cY)
+       +O_F(m^{(r+1)/2})=O_F(m^r).
+\end{equation}
+Here constants include the fixed marked point. At $r=2$ the error
+is $O_F(m^{3/2})$. At $r=1$ both the range of the arithmetic input
+and the absolute convergence argument above would require changes.
+
+For the complex period $z=z_\sigma$ of an embedding of $F$ let
+$\lambda_z$ denote negative projection, using the lattice in the
+component of $z$ (in the same genus). Put
+\[
+ A(m,z)=2\!\!\sum_{\substack{Q(\lambda)=m\\ |Q(\lambda_z)|\le m}}
+              \log\frac m{|Q(\lambda_z)|}\ge0 .
+\]
+The other projection has quadratic value at most $2m$, so the sum is finite.
+All denominators are nonzero by Section~\ref{sec:spin}.
+Theorems 5.7 and 6.1 of \cite{SSTT}, with the Green function of
+\cite{Bru,BKuhn}, give respectively
+\begin{align}
+ \Phi_m(z)&=c_L(m)\log m+A(m,z)+o_z(m^r\log m),\label{eq:green}\\
+ A(m,z)&=o_z(m^r\log m)\qquad(m\notin\mathcal E_z),\notag\\
+ \#(\mathcal E_z\cap(Y,2Y])&\le Y^{o(1)}.\notag
+\end{align}
+The last assertion uses their logarithmic asymptotic density,
+which takes the logarithm of the dyadic count, bounded below by
+one before taking logarithms, and divides by $\log Y$.
+
+We spell out the common convention for all lattices. For the
+squared-norm Green function $g_m=-\log\|s_m\|^2$ the degree has
+archimedean part $\frac12\sum_\sigma g_m(z_\sigma)$ over all
+embeddings. The harmonic Poincar\'e input in \cite[\S3.1]{SSTT}
+has principal part $(\mathbf e_\mu+\mathbf e_{-\mu})q^{-m}$
+by \cite[Proposition 1.10]{Bru}. At zero coset the input of
+\cite[\S9.5]{HMP} has principal part $\mathbf e_0q^{-m}$.
+After matching the dual Weil conventions, uniqueness in negative
+weight as in the proof of \cite[Theorem 9.5.1]{HMP} compares the
+inputs. The regularized integrals \cite[(2.16)]{Bru} and
+\cite[(5.2.1)]{HMP} are linear, including the constant term.
+In particular \cite[(3.1)]{SSTT} cannot be copied verbatim.
+The doubled input of Bruinier at zero coset there must be divided by
+two for the symmetrized principal part of \cite[\S9.5]{HMP}.
+Thus $g_m=\Phi_m/2$ in these conventions and
+\begin{equation}\label{eq:kappa}
+ H_m=I(m)+\kappa\sum_{\sigma:F\hookrightarrow\C}\Phi_m(z_\sigma),
+ \qquad \kappa=1/4 .
+\end{equation}
+Only a common positive $\kappa$ enters the sieve. Neither passing
+to a marked point nor changing the lattice inserts a degree of a
+cover in the branch count \eqref{eq:I}.
+
+\begin{proposition}[Height bounds]\label{prop:height}
+For a set $\mathcal E$ of dyadic cardinality at most $Y^{o(1)}$,
+\begin{align}
+ 0\le I(m)&\ll_F m^r\log(2m) &&(m\ge1),\tag{H1}\label{eq:h1}\\
+ I(m)&=\kappa d_F(-c_L(m))\log m+o_F(m^r\log m)
+          &&(m\notin\mathcal E).\tag{H2}\label{eq:h2}
+\end{align}
+\end{proposition}
+\begin{proof}
+Nonnegativity of $A(m,z)$ in \eqref{eq:green} gives a lower bound
+$-O_F(m^r\log(2m))$ for each Green function. Subtract in
+\eqref{eq:kappa} and apply \eqref{eq:arith} to get \eqref{eq:h1}.
+Off the union over embeddings the $A$ terms are all lower order,
+giving \eqref{eq:h2}. For finitely many lattices evaluated at
+$m/d$ delete also $d\mathcal E_{z,L'}$ for each associated
+embedding and lattice $L'$. For fixed $d$ the corresponding
+interval is $(Y/d,2Y/d]$, so the finite union still satisfies the
+same dyadic bound. The logarithm thus comes from the finite degree
+after subtracting the Green functions.
+\end{proof}
+
+\subsection{Sampling}
+Let $D_0$ be a fixed positive integer divisible by all primes in $S$ and
+prime to $P$. With the union of exceptional sets appropriate to
+the application define
+\[
+ \cA(Y)=\{m=P_{\bk}t\in(Y,2Y]:t\text{ squarefree},
+               \ (t,PD_0)=1,\ m\notin\mathcal E\}.
+\]
+Writing $\phi$ for Euler's function, we obtain
+\begin{align}
+ |\cA(Y)|&=\frac{Y}{P_{\bk}}\frac{\phi(PD_0)}{PD_0}
+   \prod_{\ell\nmid PD_0}(1-\ell^{-2})
+   \notag\\
+ &\qquad{}+O_{P,P_{\bk},D_0}(\sqrt Y)+O_F(Y^{o(1)}),\label{eq:sample}\\
+ \sum_{m\in\cA(Y)}I(m)&\gg_{F,P,P_{\bk},D_0}Y^{r+1}\log Y .
+ \tag{H3}\label{eq:h3}
+\end{align}
+Indeed insert $\sum_{d^2\mid t}\mu(d)$ and count the remaining
+multiples prime to $PD_0$ by inclusion-exclusion. Each
+$d\le\sqrt{2Y/P_{\bk}}$ prime to $PD_0$ contributes the interval
+length times $\phi(PD_0)/(PD_0d^2)$ with error $O_{PD_0}(1)$
+before the M\"obius sign. Extending the sum costs $O(\sqrt Y)$.
+Now apply \eqref{eq:coeff} and \eqref{eq:h2}. The empty set of
+prescriptions gives $P=P_{\bk}=1$. Even when $k_q=0$, we
+retain $q$ in $P$, so $q\nmid m$ on the sample.
+
+\section{Hermitian lifting and the inert determinant}\label{sec:local}
+
+\subsection{One obstruction}
+Let $p\notin S$, $W=R_w$, and use contravariant Dieudonn\'e modules
+$\mathbb D_0=H^1_{\rm cris}(A_{0,\bar w}/W)$ and
+$D=H^1_{\rm cris}(A_{\bar w}/W)$ with the filtrations of the given
+lifts. A map $f$ is represented in
+the forward direction by $X=(f^\dagger)^*:\mathbb D_0\to D$.
+Duality with the principal polarizations converts the homological
+test of Proposition~\ref{prop:comparison} into this test. In
+particular $X$ is $\OrderE$-linear because taking the adjoint
+conjugates the scalars on both sides. Multiplication of $f$ by a scalar
+$\alpha\in\OrderE$ acts on $X$ by $\bar\alpha$.
+
+Split $\OrderE\otimes W=W\times W$ with labels chosen from the source
+filtration. The ranks are
+\[
+\begin{array}{c|rrrr}
+ &\mathbb D_{0,+}&\mathbb D_{0,-}&D_+&D_-\\ \hline
+ \rk_W&1&1&n&n\\
+ \rk_W\Fil^1&1&0&r&1 .
+\end{array}
+\]
+They follow by base change of the Lie multiplicities, since the
+idempotents are integral. The alternating pairing makes like
+summands isotropic and opposite ones perfect duals, by the
+Rosati relation. The module
+$\Hom_{\OrderE\otimes W}(\mathbb D_0,D)$ therefore has two dual isotropic
+summands of rank $n$. Take a common finite residue
+extension over which the idempotents split and a $\Z$-basis of
+$D_{w,1}$ is defined. Over its Witt ring, a finite unramified
+extension of the base Witt ring, choose both a generator $u_+$
+of $\mathbb D_{0,+}$ and a trivialization of the free rank-one
+quotient $D_+/\Fil^1D_+$. Extend these choices to $W$.
+For $f\in D_{w,1}$ put
+\[
+ \ell_w(f)=X_+(u_+)\bmod\Fil^1D_+
+                   \in D_+/\Fil^1D_+\simeq W.
+\]
+The Grothendieck--Messing criterion \cite{Messing,ST} yields
+\begin{equation}\label{eq:obs}
+ f\in D_{w,s}\quad\Longleftrightarrow\quad\ell_w(f)\in p^sW .
+\end{equation}
+There is no condition from the minus source. The divided powers
+on $pW/p^s$ are nilpotent since $j-v_p(j!)\to\infty$ for $p>2$.
+On the step from $s$ to $s+1$, for $j\ge2$,
+\[
+ sj-v_p(j!)\ge s+(j-1)(s-1/(p-1))>s .
+\]
+Thus higher divided powers vanish on the step kernel. The tests
+may be iterated and the commutation relations lift by uniqueness.
+If $\ell_w(f)=0$, the compatible morphisms algebraize by formal
+existence for the proper abelian schemes over the complete trait
+(apply it to their graphs). Geometric simplicity forces $f=0$.
+The branch length for a nonzero $f$ is exactly $v_p(\ell_w(f))$.
+
+For example put $D_p=D_{w,1}\otimes\Z_p$. Reduction of the
+obstruction gives the index
+\[
+ [D_p:D_{w,s}\otimes\Z_p]=|\ell_w(D_p)\bmod p^sW|.
+\]
+Indeed the image modulo $p^s$ is unchanged by completion since
+$p^sD_{w,1}$ lies in the kernel. The image lies in the Witt ring
+of that finite residue extension by the common choices above. In its saturation let $p^{a_i}$ be the nonzero elementary
+divisors over $\cO_{E_p}$ for inert $p$, and over $\Z_p$ for the
+relevant split factor. Then $a_i\ge1$ and the index is
+$p^{f\sum_i\max(0,s-a_i)}$ with $f=2$ and $1$ respectively.
+Only one split idempotent acts on the obstruction.
+
+\subsection{Full rank}
+Put $t_w=\dim_E(D_{w,1}\otimes\Q)$. An $E$-independent family of
+$t$ maps has invertible Hermitian Gram matrix by positivity. Its
+map $A_{0,\bar w}^t\to A_{\bar w}$ has a rational left inverse
+by applying the adjoint and the inverse matrix. Hence $t_w\le n$,
+with equality precisely for an $E$-linear isogeny from the $n$th
+power. At split $p$ the two height-$n$ parts of the target
+$p$-divisible group have dimensions $r,1$, whereas on that power
+they have dimensions $n,0$. Dimension is invariant under isogeny
+by the sum of Newton slopes. Full rank is impossible.
+
+At inert $p$ the source is supersingular by the CM elliptic
+reduction criterion, also immediate from the two rank-one
+components exchanged by Frobenius and total determinant valuation
+one. Thus full rank implies supersingularity. Conversely a
+supersingular abelian variety is isogenous over the geometric
+fiber to a power of a supersingular elliptic curve by the
+finite-field isogeny theorem. Indeed after finite extension its
+Frobenius is a scalar power of $p$ as in Section~\ref{sec:mono}.
+Skolem--Noether conjugates the two embeddings of $E$ in the
+matrix algebra over the quaternion algebra, giving an $E$-linear
+isogeny. The positive-dimensional supersingular locus described
+by Vollaard and Wedhorn \cite{VW} in inert signature $(1,n-1)$
+does not by itself count reductions of a fixed point.
+
+\begin{proposition}[Inert determinant]\label{prop:det}
+For $p\notin S$ inert and $n$ independent vectors over $E$ in
+$D_{w,s}$, the Hermitian matrix $T=(H(f_i,f_j))$ satisfies
+\begin{equation}\tag{U}\label{eq:U}
+ p^{2s-1}\mid\det T .
+\end{equation}
+In fact the valuation is odd.
+\end{proposition}
+\begin{proof}
+In the two components form matrices $X_\pm$ with columns the
+images of fixed source generators under $(f_i^\dagger)^*$.
+Choose the target plus basis adapted to $\Fil^1$. By \eqref{eq:obs}
+the last row of $X_+$ is divisible by $p^s$. Pairing the two
+components, with the source pairing normalized to one, gives
+\[
+ T_+=X_-^{\mathrm T}J_A X_+,\qquad J_A\in{\rm GL}_n(W).
+\]
+Here $T_+$ is the plus embedding of $T$ because the adjoint of
+$(f_i^\dagger)^*$ composed with $(f_j^\dagger)^*$ is
+$(f_j^\dagger f_i)^*$. In particular both determinants are
+nonzero because $\det T$ is a positive rational integer.
+
+Write $F_{A,+}\sigma,F_{0,+}\sigma$ for crystalline Frobenius
+from plus to minus, $\sigma$ the Witt Frobenius. In contravariant
+degree one, $pD\subset FD\subset D$ and
+$\ker(F\bmod p)=\Fil^1(D/pD)$, with the same assertion on $\mathbb D_0$.
+Indeed $FV=VF=p$ for Verschiebung $V$ and the first Hodge step
+modulo $p$ is $VD/pD$ in this convention, equivalently the
+degree-one Frobenius filtration of \cite{Mazur}. Thus
+$F(\Fil^1D)\subset pD$, and the elementary divisors of the plus
+map are units or $p$ with exactly $r$ copies of $p$. The source
+has one copy. This gives
+\[
+ v_p(\det F_{A,+})=r,\qquad v_p(F_{0,+})=1,\qquad
+ X_-F_{0,+}=F_{A,+}\sigma(X_+).
+\]
+Taking determinants yields
+\begin{align*}
+ v_p(\det X_-)&=v_p(\det X_+)+r-n=v_p(\det X_+)-1,\\
+ v_p(\det T)&=2v_p(\det X_+)-1\ge2s-1 .
+\end{align*}
+The first layer gives one power of $p$ and the gain over $s$
+starts in the second layer.
+\end{proof}
+
+\subsection{An independent orthogonal bound}
+Let $\lambda_i$ denote the successive minima for $\sqrt Q$ and
+$\Delta_j=\prod_{i\le j}\lambda_i$ in the relevant lattice.
+In the standard rank-$2n$ crystal the lifted Hodge line $W\omega$
+is primitive isotropic and a lifting vector satisfies
+$B(x,\omega)\in p^sW$. Choose $\eta_0$ pairing to one with
+$\omega$, and set $\eta=\eta_0-Q(\eta_0)\omega$. The plane splits
+off with perpendicular $U$ of rank $2r$. For $t$ vectors write
+$x_i=c_i\omega+p^sd_i\eta+u_i$ with $u_i\in U$. Their Gram matrix is
+\[
+ G=G_U+p^s(cd^{\mathrm T}+dc^{\mathrm T}).
+\]
+Each nonzero term of the column expansion uses at most $2r$
+columns from $G_U$, so $p^{s\max(0,t-2r)}\mid\det G$.
+For $t=2r+1$ the alternating reduction modulo two gives an extra
+factor two. Applying Hadamard to independent minimizing vectors
+in $\Lambda_{w,s}$ gives, whenever defined,
+\begin{equation}\label{eq:fallback}
+ \Delta_{2r+1}\ge2^{-r}p^{s/2},\qquad
+ \Delta_{2r+2}\ge2^{-(r+1)}p^s .
+\end{equation}
+This uses the ambient plane. For example the integral diagonal
+matrix with entries $1,\ldots,1,p^2$ has full determinant divisible
+by $p^2$ and a codimension-one minor equal to one. At $r=2$ one has
+$n=3$, $b=4$, dimension six, weight three, and the two constants
+are $1/4$ and $1/8$.
+
+\subsection{Counting without a penultimate term}
+For any positive definite Euclidean lattice and radius $R$, let
+$j$ be the dimension spanned by its vectors in the ball. The
+number of lattice points there is $O_j(R^j/\Delta_j)$ for $j>0$.
+Indeed in that span the intersection lattice has the same first
+$j$ minima. Its covolume is $\gg_j\Delta_j$ by Minkowski's second
+theorem. The sublattice generated by $j$ independent vectors of
+length at most $R$ has covering radius at most $jR/2$ by rounding
+coordinates. Hence the Voronoi cells for the intersection lattice
+centered at the points counted fit in the enlarged ball of radius
+$(1+j/2)R$. Comparison of volumes proves the bound.
+
+\begin{lemma}\label{lem:ball}
+At $p\notin S$ let $a=A_{w,s}$ be the least positive $Q$ on a
+nonzero layer $\Lambda_{w,s}$. Its nonzero vectors of norm at most
+$2Y$ number at most a constant times
+\begin{equation}\label{eq:ball}
+ (Y/a)^r+\mathbf1_{\rm full}\frac{Y^{r+1}}{p^{2s-1}} .
+\end{equation}
+The second term is used only if $t_w=n$ and $p^{2s-1}\ll Y^n$.
+The vectors may be assigned wholly to one of the two bounds.
+\end{lemma}
+\begin{proof}
+Inject by multiplication by $h$ into $D_{w,s}$ and count there
+with $R=h\sqrt{2Y}$. Its minimum is at least $\sqrt a$ by
+\eqref{eq:sandwich}. If the ball spans at most $r$ dimensions over
+$E$, its real span has dimension at most $2r$, so the preceding
+bound gives the first term whenever the ball is nonempty.
+
+Otherwise take successive $E$-independent minimizing vectors of
+lengths $\mu_i\le R$. For an integral basis $1,\theta$ of $\OrderE$,
+these vectors and their $\theta$-multiples are integrally independent
+and have lengths at most $\max(1,|\theta|)R$. In particular the
+enlarged ball has full real span, even if the initial span had
+dimension $2r+1$. Conversely $\lambda_{2i-1}\ge\mu_i$ for the
+real minima of $D_{w,s}$, since $2i-1$ independent vectors cannot
+lie in $i-1$ dimensions over $E$. Thus
+\[
+ \Delta_{2n}\ge\prod_i\mu_i^2\ge\det T\ge p^{2s-1}
+\]
+by Hermitian Hadamard and Proposition~\ref{prop:det}. This proves
+both the cutoff and the second bound by counting in the enlarged
+ball. The argument uses $\OrderE$-stability only on the Hom side.
+\end{proof}
+
+For $t$ independent vectors and their $\theta$-multiples the trace
+Gram determinant is $D_E^t(\det T)^2$. Indeed passing from the
+integral basis to the two embeddings has determinant
+$(\bar\theta-\theta)^t$ up to sign, and the trace pairing there
+has off-diagonal blocks $T,T^{\mathrm T}$. Taking the square root
+for volume removes the square on $\det T$. Also
+$\sum_{s\ge1}p^{1-2s}=p^{-1}/(1-p^{-2})$. These two facts explain
+why the improved determinant retains the first-layer prime sum.
+
+\subsection{Fixed places}\label{sub:fixed}
+At $2$ one has $v_2(2^{2^j}/(2^j)!)=1$, and at ramified primes
+the two integral idempotents need not exist. At every fixed $w$,
+including these cases, use \cite[Proposition 7.3]{SSTT}. For some
+$s_0$ with $D'=\Lambda_{w,s_0}$ one has for $k\ge1$
+\[
+ \Lambda_{w,s_0+ke_w}
+ =D'\cap(U_p+p^k(D'\otimes\Z_p)),\qquad \rk_{\Z_p}U_p\le2r.
+\]
+Here $U_p$ is the module coming from the lifted divisible group.
+For $s=s_0+ke_w+i$, $0\le i<e_w$, nestedness and expansion of a
+$j$-fold wedge give
+\begin{equation}\label{eq:fixedwedge}
+ \Delta_j(\Lambda_{w,s})\gg_w p^{k(j-2r)}\qquad(j>2r).
+\end{equation}
+Indeed at most $2r$ wedge entries can come from $U_p$. Divisibility
+in the completed exterior lattice implies divisibility in the
+integral one by coordinates. The least length in the fixed exterior
+lattice is positive and wedge length is bounded above by the
+product of lengths. The case $k=0$ is automatic.
+
+\begin{lemma}\label{lem:fixed}
+For any fixed $w$, $\sum_{m\le2Y}I_w(m)\ll_w
+Y^r\log^2(2Y)+Y^{r+1}$.
+\end{lemma}
+\begin{proof}
+For layers whose ball spans dimension $j>2r$, apply the Euclidean
+bound and \eqref{eq:fixedwedge} and sum the geometric series
+over $k$, including the finitely many early layers separately.
+This costs $O_w(Y^{r+1})$. For the others group minima in
+$[U,2U)$ with $U$ dyadic from one to $2Y$. If $s$ is the last
+such depth, both signs of a shortest vector occur in every
+preceding layer. Hence $2s\log Nw\le I(A_{w,s})\ll_F U^r\log(2U)$
+by \eqref{eq:h1}. Applying this inequality to any such depth
+also proves the existence of a last one. Each layer costs
+$O((Y/U)^r)$ points, up to a fixed
+factor when $U>Y$. Summing over $U$ proves the assertion.
+\end{proof}
+
+\section{Full rank over rational primes and CM asymptotics}\label{sec:mono}
+
+\subsection{The endomorphism field}
+The trace on $\Lie A$ of $\delta$ is $(r-1)\varphi(\delta)$
+in $K$, so $\varphi(E)\subset K$. We identify these fields via
+$\varphi$. In fact $D_A=\End^0(A_{\bar K})$ is a field. It is
+a division algebra by simplicity. If $E$ were noncentral, its
+compositum with the center $Z$ in $D_A$ would be quadratic over
+$Z$. On every simple complex matrix representation over an
+embedding of $Z$, the two roots of the minimal polynomial of
+$\delta$ occur with equal multiplicity, since they are conjugate
+over $Z$ and the reduced characteristic polynomial is defined over
+$Z$ with only these two roots. Decomposing the Lie representation
+would give equal multiplicities, a contradiction. Hence $E$ is
+central. Restriction to the one-dimensional minority Lie space
+embeds $D_A$ in $\C$ since every nonzero element acts invertibly.
+In particular for CM $A$ this field is the CM field $M$ of degree
+$2n$. No minimality assumption on $D_A$ is required.
+
+\subsection{The non-CM case}
+Write $\Sigma$ for rational primes outside $S$ with $t_w=n$ for
+some $w\mid p$. We show
+\begin{equation}\tag{SS}\label{eq:ss}
+ \#\{p\le T:p\in\Sigma\}=o(T/\log T),\qquad
+ \sum_{\substack{p\le T\\p\in\Sigma}}\frac{\log p}p=o(\log T).
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:ss}]
+Fix $\ell$ and consider the representation
+$\operatorname{Ind}_{G_F}^{G_\Q} V_\ell A$, where
+$G_F=\Gal(\bar\Q/F)$. Its summands are indexed by embeddings of
+$F$ and permuted by $G_\Q$. Let $G$ be the Zariski closure of
+the image, $N=G^\circ$, working geometrically. The block
+permutation condition is closed and $N$ preserves every block.
+On a finite-index normal subgroup fixing the blocks the
+representation is a sum of conjugate semisimple representations
+by Faltings \cite{Faltings,Zywina}, also after any finite extension.
+Thus $N$ is reductive. More explicitly the unipotent radical acts
+trivially on each irreducible constituent by normality and the
+existence of unipotent fixed vectors, and the representation is
+faithful.
+
+For a supersingular fiber over a finite field of order $P_w$,
+each Frobenius eigenvalue $\alpha$ satisfies that $\alpha^2/P_w$
+is a root of unity. Indeed it has valuation zero at the primes
+over $p$ by the slopes, is a unit elsewhere by integrality of
+$\alpha$ and $P_w/\alpha$, and has absolute value one at every
+infinite place by Weil's theorem. Apply Kronecker's theorem.
+Thus every quotient of two eigenvalues is a root of unity. Its
+degree is at most $(2n)^2$ since the two eigenvalues each have
+degree at most $2n$ by the integral Frobenius polynomial. If its
+order is $k$, then $\phi(k)\le(2n)^2$. The set of such $k$ is
+finite since $q^{a-1}(q-1)\mid\phi(k)$ for $q^a\Vert k$.
+Take $D$ to be $d_F!$ times the least common multiple of these
+orders. Frobenius is semisimple over finite fields, so the
+corresponding power on a supersingular block is scalar.
+
+Indeed an unramified rational Frobenius permutes embeddings in
+cycles of lengths $f_w=[k_w:\F_p]$. On a block in the cycle the
+return map after $f_w$ steps is conjugate to Frobenius at $w$,
+by multiplying the coset transition maps in the induced
+representation. Since $D/f_w$ is divisible by all the indicated
+orders, primes in $\Sigma$ away from $\ell$ land in the closed
+conjugation-invariant union
+\[
+ Z_*=\bigcup_i Z_i,\qquad Z_i=\{g\in G:(g^D)_i
+                      \text{ is scalar on block }i\}.
+\]
+The exponent kills every block permutation, including on $G$.
+
+Suppose a geometric component lies in this union. By irreducibility
+it lies in some $Z_i$. Multiply a representative $g$ on the left
+by an element of $N$ to normalize a Borel pair of $N$. One may
+also normalize a pinning of $N^{\rm der}$ by a torus element.
+After the permutation of simple roots, this amounts to prescribing
+the values of the simple roots to cancel the nonzero scalars on
+simple root vectors. Their independence over an algebraically
+closed field makes this possible.
+The cocharacter
+\[
+ \lambda=\sum_{\alpha>0}\alpha^\vee
+\]
+is fixed. For a simple root $\beta$ the simple reflection permutes
+the other positive coroots and negates $\beta^\vee$, giving
+$\langle\beta,\lambda\rangle=2$. Consequently
+\[
+ \lambda(t)g=g\lambda(t),\qquad
+ (\lambda(t)g)^D=\lambda(t)^D g^D .
+\]
+If the derived projection on block $i$ is nontrivial, some simple
+factor survives the projection up to central isogeny. A simple
+root on that factor descends to the image (roots are trivial on
+the center), and $\beta(\lambda_i(t)^D)=t^{2D}$ is not identically
+one. But both $g^D$ and $(\lambda(t)g)^D$ are scalar on the block,
+forcing $\lambda_i(t)^D$ central for every $t$. This contradiction
+makes the derived projection trivial.
+
+The projection of $N$ is the connected monodromy of the conjugate
+abelian variety, since the image of the finite-index subgroup
+in $N$ is dense in $N$ and algebraic group images are closed. Thus it
+would be a torus. After a finite extension realizing connected
+monodromy and all endomorphisms, Faltings' commutant theorem
+\cite{Faltings}, cf. \cite[Proposition 2.2]{Zywina}, identifies
+its commutant with $D_A\otimes\overline{\Q}_\ell$ after scalar
+extension and conjugation. For a torus the commutant is a product
+of full matrix algebras on the weight spaces. Since $D_A$ is a
+field, each weight has multiplicity one and $[D_A:\Q]=2n$,
+contrary to non-CM. No component is contained in $Z_*$.
+
+For the density passage use Serre's $\ell$-adic Chebotarev
+argument \cite{Serre}. In the compact image $\Gamma$ every open
+subgroup has closure in the Zariski topology containing $N$,
+since finitely many translates cover $G$. Thus no open coset
+is contained in $Z_*$. On each sufficiently small analytic chart
+some defining polynomial restricts to a nonzero convergent series.
+Its zero set has Haar measure zero by the one-variable zero theorem
+and induction using a nonzero coefficient function and Fubini.
+In dimension zero the intersection is empty. The images of the
+closed set $\Gamma\cap Z_*$ in the finite congruence quotients
+therefore have proportions tending to zero by continuity from
+above. Finite Chebotarev bounds the upper natural density by every
+such proportion. This proves the first part of \eqref{eq:ss} for
+rational primes. Partial summation with $(\log t)/t$ gives the
+second, since beyond any sufficiently large threshold the integral
+is bounded by $\epsilon\int^T dt/t$ for arbitrary $\epsilon>0$.
+\end{proof}
+
+\subsection{CM reductions}
+We recall the slope calculation for use twice. Work after defining
+the CM action and away from the conductor and discriminant. The
+crystal splits over Witt vectors by embeddings of $M$ into rank-one
+lines, since the generic homology has rank one over $M$ and the
+idempotents extend. Frobenius permutes them along arithmetic
+Frobenius orbits. Its valuation on each arrow is one or zero
+according as the source line belongs to the Hodge step or not,
+by the degree-one calculation of Section~\ref{sec:local}. Thus an
+orbit has slope the fraction of its embeddings in the CM type.
+Changing the comparison embedding transports the type and the
+decomposition action together. In particular complex conjugation
+on the normal closure of the CM field pairs each type embedding
+with its complement. This is the supersingular criterion in this
+case of \cite[Theorem 1.1]{Sugiyama}. Passing to a maximal-order
+isogenous model, if needed, preserves the slopes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(i)]
+Outside the finite exclusions let $v\mid p$ be supersingular.
+Then $p$ is inert, since at a split prime the two parts of height
+$n$ with slopes $1/2$ would have equal dimensions, contrary to
+the signature. Choose $w$
+above $v$. Then $D_{w,1}$ has full
+rank by Section~\ref{sec:local}. For $q\in S_q$ Tate's integral
+theorem identifies
+\[
+ D_{w,1}\otimes\Z_q=
+ \Hom_{\OrderE\otimes\Z_q}(T_q A_{0,\bar w},T_q A_{\bar w}).
+\]
+Indeed over a further finite residue extension Frobenius is the
+same scalar on both sides, by taking a common even power killing
+the roots of unity above. The integral assertion also follows by
+saturation via torsion as in Proposition~\ref{prop:comparison}.
+This is a unimodular Hermitian lattice
+by principal duality. For $k_q=0$ any unit norm gives
+automatic primitivity in every factor, and such norms exist by
+Lemma~\ref{lem:coeff}. Suppose $k_q>0$. At inert $q$ there is a nonzero isotropic
+reduction by the count in Lemma~\ref{lem:coeff}. Nonsingular
+lifting realizes norm $q^{k_q}$ with primitive reduction. At
+split $q$ take $x=e_1$, $y=q^{k_q}e_1+e_2$ in dual bases. Both
+columns are primitive. Chinese remaindering in the free integral
+abelian group $D_{w,1}$ modulo the $q^{k_q+1}$ gives one map
+with all the required norm valuations and reductions. For an
+empty list choose any nonzero map. Lemma~\ref{lem:kernel} and
+\eqref{eq:degree} transfer all conditions to its image. This works at every
+supersingular place outside the exclusions.
+
+Conversely let an elliptic image occur. In the isogeny
+decomposition project the specialized unital action of $M$ to
+the isotypic component $C^j$ of that curve. Specialization is
+faithful by good reduction and the projection remains injective
+since $M$ is a field. On rational Tate modules a faithful action
+of $M\otimes\Q_\ell$ requires dimension at least $2n$, since
+each field factor must occur. Thus $2j\ge2n$ and $j=n$.
+
+At split $p$ an elliptic curve with $E$-action is ordinary
+because a quaternion division algebra at $p$ cannot contain
+$E\otimes\Q_p=\Q_p\times\Q_p$. Hence its rational endomorphism
+field $E_C$ is isomorphic to $E$. In $M_n(E_C)$ the subfield $M$
+is its own centralizer. Indeed after splitting over an algebraic
+closure, the faithful $2n$-dimensional representation has each
+of the $2n$ characters once, so the commutant already in all
+linear maps has dimension $2n$. It follows that the center
+$E_C$ lies in $M$. A field contains at most one subfield
+isomorphic to $E$, since the two roots of $X^2+D_E$ are opposites and
+generate the same field. Thus the given $E\subset M$ is precisely
+the scalar center. The dimensions of its split divisible parts
+on $C^n$ are $n,0$ in some order, contradicting $r,1$.
+Consequently all but finitely many supporting primes are inert,
+so $Nv\ge p^2$ since $E\subset K$. At an inert prime the curve
+is supersingular, since an ordinary elliptic curve with $E$-action
+would have endomorphism field $E$ split at $p$ (its two rational
+slope lines give embeddings into $\Q_p$). Thus the entire isotypic
+reduction is supersingular. This proves the required equivalence.
+
+Choose a common finite Galois extension $L/\Q$ containing $F$,
+the fields of definition of the CM endomorphisms and the normal
+closure of $M$. Here $L$ denotes a field only in this argument.
+Put $G=\Gal(L/\Q)$, $X=\Hom(K,L)$ and $Z=\Hom(M,L)$, with
+$G$ acting by postcomposition. Write $\Phi\subset Z$ for the CM
+type on $\Lie A$. For $g\in G$ test each two-cycle on $X$ as
+follows. Lift a member $\tau$ of the cycle to $a\in G$ and require
+\[
+ 2|O\cap a\Phi|=|O|\qquad
+ \text{for every }\langle g\rangle\text{-orbit }O\subset Z .
+\]
+Indeed $a\Phi$ is the type on the conjugate variety with CM
+action transported by $a$. Changing $a$ to $ah$ for $h$ fixing
+$K$ changes that identification of the endomorphism field by an
+automorphism of $M$. This permutes $Z$ by precomposition, commuting
+with $g$. Changing members of the cycle replaces $a$ by $ga$,
+also preserving the test. Simultaneous conjugation of $g$ and
+transport of embeddings by the conjugator preserve all counts.
+
+Let $d_2(g)$ count the two-cycles passing the test. Define
+\begin{equation}\label{eq:cheb}
+ \mathcal C=\{g:d_2(g)>0\},\qquad
+ \delta_{A,K}=\frac{|\mathcal C|}{|G|},\qquad
+ \bar\delta_{A,K}=\frac1{|G|}\sum_{g\in G}d_2(g).
+\end{equation}
+For a prime of $L$ over an unramified $p$ with Frobenius $g$,
+cycles on $X$ correspond to places of $K$ by pulling back the
+prime along the embeddings. Cycle lengths are residue degrees.
+The orbit calculation above at this prime applied to each
+conjugate gives exactly the displayed test for supersingularity.
+In particular $d_2$ counts qualifying places, which may have
+different CM tests over the same $p$. Complex conjugation acts
+without fixed points on $X$ because $E\subset K$, and pairs
+complementary embeddings for every transported type on $Z$.
+Thus it belongs to the conjugacy-stable set $\mathcal C$, proving
+positivity of both rational constants. Enlarging $L$ pulls these
+weights back along a surjection of finite groups, preserving
+their averages.
+
+For degree two the cutoff is $p\le\sqrt x$. Chebotarev applied
+class by class with weights $\mathbf1_{\mathcal C}$ and $d_2$
+gives respectively $\delta_{A,K}$ and $\bar\delta_{A,K}$ times
+$\operatorname{Li}(\sqrt x)\sim2\sqrt x/\log x$ as main terms.
+Places of degree at least three add at most
+$[K:\Q]\pi(x^{1/3})=o(\sqrt x/\log x)$ to either count, even
+before removing repeated primes. The finitely many exclusions
+cost $O(1)$.
+\end{proof}
+
+\subsection{A warning on ordinarity over the original field}
+Consider $A=\operatorname{Jac}(y^2=x^7-1)$ and $K=E=\Q(\sqrt{-7})$.
+The automorphism $x\mapsto\zeta_7x$ gives $\Z[\zeta_7]$ acting on
+the Jacobian. Indeed the differentials $x^j dx/y$, $0\le j\le2$, have
+eigencharacters $1,2,3$ modulo seven. Thus the CM type of
+$M=\Q(\zeta_7)$ is $\{1,2,3\}$. Its stabilizer is trivial, since
+a stabilizer element must belong to the type and neither $2$ nor
+$3$ preserves it. For completeness, after splitting $M$, a
+nonzero off-diagonal entry of a rational Hodge endomorphism would
+force all its Galois translates to join indices of the same type.
+Their quotient would stabilize the type. Hence the endomorphisms
+are diagonal and the rational commutant of the regular $M$-action
+is $M$. There is no nontrivial idempotent, proving geometric
+simplicity by complete reducibility. CM gives everywhere potential
+good reduction. The automorphism preserves the Jacobian polarization,
+so Rosati is conjugation. The sum of its powers indexed by
+$\{1,2,4\}$ is fixed over $E$ and represents
+$(-1+\sqrt{-7})/2$ up to conjugation, as follows by squaring the
+sum. It generates $\OrderE$ and the signature is $(2,1)$.
+
+The inert classes are $3,5,6\bmod7$. The first two have order
+six, so their unique orbit meets the type in three elements.
+For $6$ the orbits $\{1,6\},\{2,5\},\{3,4\}$ each meet it once.
+All slopes are $1/2$ in all three classes. Each inert prime has
+one place of degree two, so
+\[
+ \delta_{A,E}=\bar\delta_{A,E}=3/6=1/2,\qquad
+ N_{A,\bk}(x)\sim\sqrt{x}/\log x.
+\]
+
+For $p\equiv2,4\bmod7$ the two orbits $\{1,2,4\},\{3,5,6\}$
+meet the type in two and one elements. The slopes are $2/3$ and
+$1/3$, each three times. These primes split in $E$ and give a
+positive density of degree-one nonordinary places by Dirichlet's
+theorem in its prime number form. Thus a general assertion of
+density zero for nonordinary places over the original field would
+fail. The sparsity used here concerns full rank in the non-CM case.
+
+\section{Grouping minima across places}\label{sec:count}
+
+Assume $A$ non-CM until the end of Section~\ref{sec:sieve}.
+The CM conclusions needed for Theorems~\ref{thm:A} and
+\ref{thm:B} already follow from Theorem~\ref{thm:D}(i).
+We formulate the counting step to allow deletions of individual
+branches. An occurrence is a triple $(w,s,u)$ from \eqref{eq:I}
+with $Y<Q(u)\le2Y$, of weight $\log Nw$. In this section a
+subcollection has no repeated occurrence beyond those already
+indexed by the depth. We may exclude any fixed finite set of
+places containing those over $S$.
+
+\begin{proposition}\label{prop:count}
+Suppose a subcollection has weight at least $cY^{r+1}\log Y$
+for a fixed $c>0$ and all sufficiently large $Y$. After deleting
+the fixed places, one can retain weight at least
+$(c/2)Y^{r+1}\log Y$ at places over $p>2Y$, with weight
+$O_{F,c}(Y^r\log Y)$ at any one place and $O_F(Y^r\log Y)$
+at any one norm. Every occurring place satisfies
+$\log Nw\ll_F Y^r\log Y$.
+\end{proposition}
+\begin{proof}
+The fixed places cost $o(Y^{r+1}\log Y)$ by Lemma~\ref{lem:fixed}.
+Classify layers as in the proof of Lemma~\ref{lem:ball}, using
+the entire Hom ball. The full case costs at most
+\begin{align*}
+ &\ll_F Y^{r+1}\!
+   \sum_{\substack{p\ll_F Y^{r+1}\\p\in\Sigma}}
+           \log p\sum_{s\ge1}p^{1-2s}\\
+ &\ll_F Y^{r+1}\!
+   \sum_{\substack{p\ll_F Y^{r+1}\\p\in\Sigma}}\frac{\log p}{p}
+    =o_F(Y^{r+1}\log Y).
+\end{align*}
+Here $\sum_{w\mid p}\log Nw\le d_F\log p$, and \eqref{eq:ss}
+counts rational primes even when the relevant place has higher
+degree. Discard these layers.
+
+Call a remaining layer active if it contains an occurrence in the
+collection. Let $k_w(a)$ count active layers of least positive norm
+$a$ in the original $\Lambda_{w,s}$. Each has at least the two signs
+of a shortest vector in the count at $a$, whether or not those
+vectors are selected. Hence
+\[
+ 2\sum_w k_w(a)\log Nw\le I(a).
+\]
+For fixed $B_0\ge2$ the layers with $a\le Y/B_0$ therefore cost
+\begin{align*}
+ \ll_F\sum_{a\le Y/B_0}(Y/a)^r I(a)
+ &\ll_F Y^r\sum_{a\le Y/B_0}\log(2a)\\
+ &\ll_F B_0^{-1}Y^{r+1}\log Y .
+\end{align*}
+This applies the height estimate once for each minimum across
+all places. Fix $B_0$ large enough to make this at most
+$(c/4)Y^{r+1}\log Y$ and delete these layers.
+
+Each remaining layer has $O_F(B_0^r)$ vectors. At the deepest
+active layer $s_w$ both signs of a shortest vector occur in
+every earlier layer of the original lattice chain. Thus
+\[
+ 2s_w\log Nw\le I(A_{w,s_w})\ll_F Y^r\log Y
+\]
+since $A_{w,s_w}\le2Y$. Existence of a last layer follows already
+from finiteness in \eqref{eq:I}. This gives the asserted bound
+per place. At this stage the places over $p\le2Y$ cost
+\[
+ O_{F,c}\bigl(\pi(2Y)Y^r\log Y\bigr)=O_{F,c}(Y^{r+1}),
+\]
+by the prime number theorem and bounded multiplicity. The order of
+the deletions matters for this estimate. Finally every norm
+contributes at most $I(m)\ll_F Y^r\log Y$ by \eqref{eq:h1}, and
+a single occurrence at $w$ contributes $\log Nw$. Combining the
+losses proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} and the inert
+valuation-one case of Theorem~\ref{thm:B}]
+Take $S_q$ empty or entirely inert with all $k_q=1$. Use every
+occurrence with $m\in\cA(Y)$ from \eqref{eq:h3}. Exclude also
+the primes in $S_q$. Proposition~\ref{prop:count} gives $\gg Y$
+distinct places by division by the per-place bound. At each choose
+one vector $u$ and set $f=h\mathcal T(u)$. This is an actual
+homomorphism by Proposition~\ref{prop:comparison}, with
+\[
+ h^2m=Q(f)=d_f a(C).
+\]
+For every prescribed prime $q$ we have $q\nmid h$, $v_q(m)=1$
+and $v_q(d_f)\in2\Z_{\ge0}$ by Lemma~\ref{lem:kernel}. Hence
+$v_q(a(C))=1$ simultaneously. This proves the local assertion
+without any comparison of scaled lattices.
+
+Choose $Y=c_0\LL(x)$ with a sufficiently small fixed $c_0>0$.
+Since $Y^r\log Y\sim(c_0^r/r)\log x$, the bound on $\log Nw$
+gives $Nw\le x$. At $v=w|_K$ we have $Nv\le Nw$, and good
+reduction and geometric base change identify the pairs and the
+polarizations. There are at most $d_F$ places over each rational
+prime. Keeping one gives $\gg Y$ distinct supporting primes and
+at least as many places. The stated logarithmic corollary follows
+from $(\log x)^{1/r-c}/(\log\log x)^{1/r}\to\infty$.
+\end{proof}
+
+\section{The primitive ideal sieve and distinct degrees}\label{sec:sieve}
+
+\subsection{Quadratic similarities}
+Fix now arbitrary $S_q,\bk$. For each ideal $\fa\mid P\OrderE$
+put $d=N\fa$ and, on $V$, define
+\begin{equation}\label{eq:scaled}
+ Q_d=Q/d,\qquad
+ L(\fa)_\ell=
+ \begin{cases}
+ \fa L_{B,\ell}&\ell\mid d,\\
+ L_\ell&\ell\nmid d .
+ \end{cases}
+\end{equation}
+The global module is the intersection of these conditions in $V$.
+At $q\mid d$ the following table gives the change of coordinates
+from $L_{B,q}$ and the factor by which $Q$ changes before division
+by $d$. In the split rows label $\fq$ by the first component.
+\[
+\begin{array}{c|c|c|c}
+ q&\fa_q&\text{coordinates in }L(\fa)_q&q^{v_q(d)}\\ \hline
+ \text{inert}&(q)&qz&q^2\\
+ \text{split}&\fq&(qx,y)&q\\
+ \text{split}&\bar\fq&(x,qy)&q\\
+ \text{split}&(q)&(qx,qy)&q^2
+\end{array}
+\]
+The last column follows from $Q(z)=H(z,z)$ or $Q(x,y)=x^{\mathrm T}y$.
+The remaining factor after division is a unit, so the new lattice
+is unimodular there. Elsewhere scaling by a unit preserves
+maximality. Local maximality of the original lattice follows
+from global maximality by patching a putative larger completion
+with the unchanged ones. Thus the new lattice is maximal and
+\begin{equation}\label{eq:disc}
+ [L:L(\fa)]=d^n,\qquad
+ |\disc(L(\fa),Q_d)|=d^{2n}d^{-2n}|\disc L|=|\disc L|.
+\end{equation}
+This argument does not require a generator of $\fa$.
+
+Let $C_d=C(V,Q_d)$. There is a parity-preserving linear
+isomorphism $\psi:C\to C_d$ given on words by
+\begin{align*}
+ \psi(v_1\cdots v_{2j})&=d^j(v_1\cdots v_{2j})_d,\\
+ \psi(v_1\cdots v_{2j+1})&=d^j(v_1\cdots v_{2j+1})_d.
+\end{align*}
+Indeed replacing an adjacent $vv$ by $Q(v)$ loses one factor
+$d$ on shortening the word, precisely compensated by
+$v^2=Q(v)/d$ in the target. This works with arbitrary words on
+both sides of $vv$, hence respects the defining ideal. The
+inverse uses $1/d$. Concatenation with an even word is
+multiplicative in these factors on either side, so $\psi$ is an
+algebra isomorphism on $C^+$ and intertwines its two module
+actions. For left multiplication one obtains
+\begin{equation}\label{eq:psi}
+ c_{Q_d}(v)\psi=
+ \begin{cases}
+ \psi c_Q(v)&\text{on }C^+,\\
+ d^{-1}\psi c_Q(v)&\text{on }C^- .
+ \end{cases}
+\end{equation}
+Indeed on length $2j$ both words have coefficient $d^j$,
+and on length $2j+1$ the right composition before division has
+coefficient $d^{j+1}$. In particular the images of $1,v,vv$
+are $1,v,d(vv)_d=Q(v)$. This is generally not an algebra map on
+the full Clifford algebra.
+
+The oriented orthonormal pair becomes $\sqrt d\,e_1,\sqrt d\,e_2$
+and its product is $\psi(J)$. Thus $\psi$ gives a Hodge
+isomorphism of regular modules and a quasi-isogeny of the spin
+varieties. To extract $v$ from the new standard endomorphism,
+project the input to even parity and the output to odd parity,
+conjugate back by $\psi$, and add $d$ times the conjugated other
+block. In formulas, for $U=\psi^{-1}u_d\psi$ use
+\[
+ \mathcal T_d(u_d)=
+ \mathcal T(\operatorname{pr}_- U\operatorname{pr}_+
+                +d\operatorname{pr}_+ U\operatorname{pr}_-).
+\]
+Parity projectors commute with $J$. Formula \eqref{eq:psi} gives
+exactly $\mathcal T_d(c_{Q_d}(v))=v$ in the original Hom marking,
+of norm $Q(v)=dQ_d(v)$. This corrects the odd-to-even factor
+before applying the exterior block.
+
+\subsection{Comparison of the sieved branches}
+There are only finitely many ideals in \eqref{eq:scaled}.
+Take one finite extension defining the new levels, points and
+quasi-isogenies and use it for \emph{every} degree, including the
+original one. Existence follows also by descent of the spin
+isogenies and the finite fibers of the map to Siegel moduli.
+Good reduction passes by isogeny. For the remainder of this
+section denote the common extension again by $F$ and let $S^*$
+contain $S\cup S_q$ and the extra primes of ramification, level
+and comparison denominators. This enlargement applies to residue
+characteristics only. In particular it imposes no new restriction
+on the already selected $q$. All $C_j$ and their comparisons are
+still defined over this one field.
+
+For a common omission of places over $S^*$ write $I_{L'}^\circ$
+for \eqref{eq:I} restricted to the remaining places. The
+unadorned $I_{L'}$ always includes the fixed places. Take either
+quantity to be zero at nonintegral arguments. Put
+$\Lambda_{w,s}(\fa)$ in the original rational Hom space via
+$\mathcal T_d$.
+
+\begin{proposition}\label{prop:scaled}
+For $p\notin S^*$ one has
+\begin{align}
+ \Lambda_{w,s}(\fa)
+ &=\{f\in\Lambda_{w,s}:hf\in\fa D_{w,s}\},\label{eq:primtest}\\
+ I^{\rm prim}_{S_q}(m)
+ &=\sum_{\fa\mid P\OrderE}\mu_E(\fa)
+                  I_{L(\fa)}^\circ(m/N\fa),\label{eq:ie}\\
+ 0\le I^{\rm prim}_{S_q}(m)&\le I(m)\ll_F m^r\log(2m).\notag
+\end{align}
+Here $I^{\rm prim}_{S_q}$ counts the original occurrences outside
+$S^*$ for which $hf$ is primitive at every prime ideal above $P$.
+\end{proposition}
+\begin{proof}
+The regular-module calculation identifies the rational standard
+spaces on each realization, with the norm change just computed.
+At $w$ the same Tate comparison as in
+Proposition~\ref{prop:comparison} applies, since the rational
+representation is unchanged. For $\ell\ne p$ evaluation at the
+unit of $C(L(\fa)_\ell)$ tests integrality by
+$v\in L(\fa)_\ell$ in the original coordinates. This test uses
+the target unit even at $\ell\mid d$ where $\psi$ need not be an
+integral isomorphism. At $p$ the integral standard crystals and
+their filtered tests agree in these coordinates by \eqref{eq:psi}
+and the choice of $S^*$. Equivalently the two Clifford lattices
+are identified by $\psi$ at $p\nmid d$ in the marking, and the
+two blocks differ by units. The de Rham comparison on the good
+lift makes this true for the filtered lattices as well.
+
+It remains to translate column divisibility to divisibility in
+the global Hom lattice. For $q\in S_q$ the first-layer
+$D_{w,1}\otimes\Z_q$ is saturated in the ambient integral Hom
+module by Tate's theorem, since it is the intersection with the
+eventual fixed space. Equivalently one can divide a map killing
+the $q$-torsion through $[q]$. Also $D_{w,s}\otimes\Z_q=D_{w,1}\otimes\Z_q$ by
+\eqref{eq:obs}, which gives a $p$-power index. Saturation holds
+separately in each split idempotent. Therefore for
+$f\in\Lambda_{w,s}$, membership in $\fa L_{B,q}$ is equivalent
+to $hf\in\fa(D_{w,s}\otimes\Z_q)$ since $q\nmid h$. At all other
+primes the new test is the original one. Local membership in
+$\fa D_{w,s}$ at the primes over $P$, together with the known
+integrality of $hf$ elsewhere, is global membership, proving
+\eqref{eq:primtest}. Here the original lattice condition is essential. A vector of
+$h^{-1}D_{w,s}$ need not satisfy the $L_\ell$ test at a prime
+dividing $h$, and the auxiliary congruences do not test such
+primes.
+
+At each occurrence apply the expansion of
+$\prod_{\fq\mid P}(1-\mathbf1_{hf\in\fq D_{w,s}})$.
+Intersections give products of the distinct ideals by coprimality.
+The norm on the resulting lattice is $m/d$, necessarily integral
+if the occurrence exists. Summation proves \eqref{eq:ie},
+including depths and both signs. Nonnegativity and the upper
+bound follow from this interpretation and \eqref{eq:h1}.
+\end{proof}
+
+For complete finite degrees put
+\[
+ J(m)=\sum_{\fa\mid P\OrderE}\mu_E(\fa)I_{L(\fa)}(m/N\fa).
+\]
+The difference from \eqref{eq:ie} consists of the omitted lengths.
+Lemma~\ref{lem:fixed}
+applied to each of the finitely many lattices gives
+\begin{equation}\label{eq:omit}
+ \sum_{Y<m\le2Y}|J(m)-I^{\rm prim}_{S_q}(m)|
+ \ll_{F,S^*}Y^{r+1}+Y^r\log^2(2Y).
+\end{equation}
+This avoids any integral pullback assertion at ramified primes
+or in residue characteristic $q$.
+
+\subsection{The local main terms}
+If $\ell\nmid d$, multiplication of a congruence by the unit $d$
+shows directly that
+\[
+ \alpha_\ell((L_\ell,Q/d),m/d)=\alpha_\ell(L_\ell,m).
+\]
+For $\ell\mid d$ the table and \eqref{eq:R} give the density for
+valuation $v_\ell(m)-v_\ell(d)$, independent of the remaining
+unit. By \eqref{eq:disc} the archimedean denominator in
+\eqref{eq:coeff} stays fixed. At $m/d$ the power of the index
+contributes $d^{-r}$ and $\log(m/d)=\log m+O_{S_q}(1)$.
+The factor $\kappa d_F$ in \eqref{eq:h2} is common to all terms,
+because all degrees are taken on the same extended base. In
+particular this argument does not compare normalized heights
+over different fields.
+
+For $q\in S_q$ set $k=k_q$, $t=\epsilon_q q^{-r}$. Removing
+the unit-density factor $1-\epsilon_q q^{-n}$, the local signed
+sums define $R^{\rm prim}_k$. For $k=0$ both sums equal
+$R_0=1$ since $R_j=0$ for $j<0$. Indeed $q\nmid m$ excludes
+every kernel above $q$ by \eqref{eq:degree}, since $q\nmid h$.
+For $k\ge1$ we get
+\begin{align}
+ R_k-q^{-2r}R_{k-2}&=1+\epsilon_q q^{-r}
+                                  &&(q\text{ inert}),\notag\\
+ R_k-2q^{-r}R_{k-1}+q^{-2r}R_{k-2}&=1-q^{-r}
+                                  &&(q\text{ split}).\label{eq:localIE}
+\end{align}
+Indeed $R_k-tR_{k-1}=1$ for $k\ge0$ with the negative-index
+convention. In the inert case subtracting $t^2R_{k-2}$ leaves
+$1+t$ for $k\ge1$. In the split case apply the first difference
+twice, since the two single ideals have norm $q$ and their product
+has norm $q^2$. Directly in split coordinates there are
+$(q^n-1)(q^{n-1}-1)$ orthogonal nonzero pairs modulo $q$.
+Dividing by $q^{2n-1}$ recovers the split primitive density.
+Both factors in \eqref{eq:localIE} are positive for all $k\ge1$.
+
+Take the union of exceptional sets in Proposition~\ref{prop:height}
+with the dilations specified there. On $\cA(Y)$, \eqref{eq:h2}
+for $J(m)$ now gives
+\[
+ J(m)=\kappa d_F(-c_L(m))\log m
+       \prod_{q\in S_q}\frac{R^{\rm prim}_{k_q}}{R_{k_q}}
+        +o_{F,S_q}(m^r\log m),
+\]
+where the ratio is one at every zero prescription.
+The error is uniform on this sample for fixed local data. Equations
+\eqref{eq:sample} and \eqref{eq:omit} give
+\begin{equation}\label{eq:primMass}
+ \sum_{m\in\cA(Y)} I^{\rm prim}_{S_q}(m)
+       \gg_{F,S_q,\bk,D_0}Y^{r+1}\log Y.
+\end{equation}
+
+\begin{proof}[Completion of Theorem~\ref{thm:B}]
+Apply Proposition~\ref{prop:count} to \eqref{eq:primMass}. For
+each surviving $f$ take the actual map $hf$ of norm $h^2m$.
+By Proposition~\ref{prop:scaled} and the saturated column test,
+$hf$ kills no $A_0[\fq]$ over any $q\in S_q$. Lemma~\ref{lem:kernel}
+gives $v_q(d_{hf})=0$ (automatic for $k_q=0$), whence
+$v_q(a(C))=v_q(h^2m)=k_q$ by \eqref{eq:degree}. Division by the
+per-place bound, truncation and descent as in Section~\ref{sec:count}
+prove the result.
+\end{proof}
+
+\subsection{Removing the remaining large kernels}
+The extension $F$ of this section is now fixed. It depends on the
+finite ideal sieve and the $h_E$ sources, independently of the
+cutoff $T$ below. In particular Proposition~\ref{prop:comparison}
+and \eqref{eq:h1} hold for each source away from the same fixed
+exclusions, with the maximum of finitely many constants.
+
+\begin{lemma}[Rigidity of the quotient]\label{lem:quot}
+Let $p\notin S^*$, let $q\ne p$ split and let $\fq\mid q$.
+There is a fixed choice, for
+each $\fq$, of an $\OrderE$-linear isogeny $\pi_\fq:A_0\to C_j$ of
+kernel $A_0[\fq]$ over the common field. If an actual map
+$f\in D_{w,s}$ kills $A_{0,\bar w}[\fq]$, it factors uniquely
+as $g\pi_\fq$ at that depth, with
+\[
+ g\in D^{(j)}_{w,s}:=\Hom_{\OrderE}(\mathcal C_j,\cA)_{R_w/(p^s)},
+ \qquad Q_j(g)=Q(f)/q .
+\]
+The two maps on the special fiber have exactly
+the same lifting depths.
+\end{lemma}
+\begin{proof}
+The complex quotient has lattice $\varphi(\fq^{-1})$ in the chosen
+description of $A_0$, hence is isomorphic as a CM curve to some
+$C_j$. The resulting isogeny belongs to the Hom group already
+defined over $F$ in Section~\ref{sec:spin}. Its extension over
+$R_w$ is the quotient by the finite \'etale subgroup because the
+quotient is an abelian scheme and the generic isomorphism extends
+in both directions by the N\'eron mapping property.
+
+Over $R_w/(p^s)$ the restriction of the lifted $f$ lands in
+$\cA[q]$. A map of finite \'etale schemes over this henselian base
+is determined by its special fiber. Thus the restriction is zero,
+giving unique descent to the quotient, and the descended map is
+$\OrderE$-linear by surjectivity. Conversely any lift of $g$ composes
+to one of $f$. Equivalently the prime-to-$p$ isogeny induces an
+isomorphism of Dieudonn\'e modules respecting the lifted first
+filtration, with inverse given by the dual divided by $q$.
+Finally $\pi_\fq^*\lambda_{C_j}=q\lambda_0$ gives the norm formula.
+\end{proof}
+
+Take $T\ge2$ larger than every prime in $S^*\cup S_q$ and set
+\[
+ D_0=\prod_{\substack{\ell\le T\\\ell\notin S_q}}\ell.
+\]
+Since $PD_0$ is the product of primes up to $T$, its totient
+ratio is at least $\prod_{j=2}^{\lfloor T\rfloor}(1-1/j)
+=1/\lfloor T\rfloor$. The other product in \eqref{eq:sample} is
+at least $1/\zeta(2)$. The coefficient in the lower bound for
+$J(m)$ is independent of $T$. Thus for some $c_*>0$ independent
+of $T$, and all $Y$ sufficiently large depending on $T$,
+\begin{equation}\label{eq:Tmass}
+ \sum_{m\in\cA(Y)}I^{\rm prim}_{S_q}(m)
+ \ge (c_*/T)Y^{r+1}\log Y .
+\end{equation}
+Apply Proposition~\ref{prop:count} with $c=c_*/T$. In particular
+the cost of $p\le2Y$ after the layer deletions is $O_{F,T}(Y^{r+1})$.
+We are left with at least half the right side of \eqref{eq:Tmass}
+and with $p\nmid h^2m$ for large $Y$.
+
+Write $f$ now for the actual extracted map of norm $h^2m$.
+If $q>T$ divides $d_f$, it divides the squarefree factor $t$
+of $m$, so it cannot be inert by Lemma~\ref{lem:kernel}. In the
+split case choose one of the two ideals over $q$ whose kernel
+is killed. For fixed $q,\fq,m$ and each $(w,s)$, the map from
+such occurrences to descended $g$ is injective since composition
+recovers $f$ and rational extraction is injective. By
+Lemma~\ref{lem:quot} their norms are $h^2m/q$, and their weights
+and depths are unchanged. Since
+$D^{(j)}_{w,s}\subseteq\Lambda^{(j)}_{w,s}$ directly, the sum for
+these occurrences over $w,s$ is at most
+$I^{(j)}(h^2m/q)$. There is no denominator depending on $q$.
+Including both ideals and using \eqref{eq:h1}, the total cost is
+\begin{align}
+ &\ll_{A,F}\sum_{T<q\le2Y}
+       \sum_{\substack{Y<m\le2Y\\q\mid m}}
+           (h^2m/q)^r\log(2h^2m/q)\notag\\
+ &\ll_{A,F} Y^{r+1}\log(2Y)\sum_{q>T}q^{-r-1}
+ \ll_{A,F} T^{-r}Y^{r+1}\log(2Y).\label{eq:tail}
+\end{align}
+The inner count is at most $2Y/q$. This bound uses all norms in
+the interval, so its constants are independent of $T$ and of the
+layer cutoff. Fix $T$ sufficiently large using $r\ge2$, then let
+$Y$ grow. A positive multiple of $Y^{r+1}\log Y$ remains.
+
+\subsection{A matching of degrees with rational primes}
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+At a remaining occurrence the kernel degree has no prime factor
+above $T$ by \eqref{eq:tail} and none in $S_q$ by primitivity.
+At every other prime $\ell\le T$ we have $\ell\nmid m$, so
+$v_\ell(d_f)\le v_\ell(h^2)$. Consequently
+\[
+ d_f\mid h^2,\qquad a(C)=u m,\quad u=h^2/d_f\mid h^2,\qquad
+ Y<a(C)\le2h^2Y .
+\]
+Write $x$ locally for the rational extracted vector, so $f=hx$
+and $Q(x)=m$. At each $\ell\ne p$ the original test gives
+$x_\ell\in L_\ell\subseteq\delta^{-1}L_{B,\ell}$ by trace
+duality. Thus $\delta x$ passes all prime-to-$p$ integral Hom
+tests. At $p$ the comparison and $p\nmid h$ make $x$ integral
+there, hence also $\delta x$. The torsion criterion in the proof
+of Proposition~\ref{prop:comparison} now gives an actual
+$\OrderE$-linear map $\delta x$. Its image is $C$, since
+$[h](\delta x)=f\circ[\delta]$ and both scalar isogenies preserve
+the respective images. By \eqref{eq:degree},
+\[
+ um=a(C)\mid Q(\delta x)=D_E m,\qquad u\mid\gcd(h^2,D_E).
+\]
+The sample has $(m,h)=1$, $m=P_{\bk}t$ and $(t,PD_E)=1$.
+Thus $v_q(a(C))=k_q$ even for $k_q=0$. Every odd prime occurs
+at most once in the fundamental discriminant, and for even
+$D_E$ one has $v_2(D_E)\in\{2,3\}$. Since $t$ is squarefree
+and coprime to $u$, the stated bounds follow.
+
+Form a bipartite graph of norms $m$ and places $w$. Give an edge
+the sum of the weights of all remaining occurrences at its two
+endpoints. The total is at least $c_1Y^{r+1}\log Y$. The incident
+weight at an $m$ is at most $C_1Y^r\log Y$ by \eqref{eq:h1},
+and at a $w$ at most $C_2Y^r\log Y$ by
+Proposition~\ref{prop:count}, with all parameters now fixed.
+Choose any positive edge, record one occurrence, and erase both
+endpoints and all their incident edges. Each choice removes at
+most $(C_1+C_2)Y^r\log Y$. Iteration until no edge remains gives
+at least $c_1Y/(C_1+C_2)$ disjoint pairs. Keep one per rational
+prime, losing a factor at most $d_F$. Removing all prime powers
+supported on $h$ from $a(C)$ recovers $m$ uniquely. Hence all
+$\gg Y$ retained pairs already have distinct degrees. If desired,
+one value of $u$ occurs on at least a proportion
+$1/\tau(\gcd(h^2,D_E))$, where $\tau$ counts positive divisors.
+The same choice $Y=c_0\LL(x)$ and descent as in
+Section~\ref{sec:count} finish the proof.
+\end{proof}
+
+\section{A Hermitian countermodel for the estimates}\label{sec:model}
+
+We prove Theorem~\ref{thm:D}(ii). It is useful to distinguish
+two versions of the height information. For the two-sided order
+alone there is a simple example over any $E$. For the precise
+leading coefficient in \eqref{eq:h2} we give an additional
+construction. This distinction matters because multiples of a
+shortest vector contribute to later norms.
+
+\subsection{The rank-one construction}
+For each $a\ge1$ choose a distinct inert prime $p_a$ with
+$\log p_a=a^r\log(2a)+O(1)$, using the prime number theorem for
+the quadratic character on successive intervals $[X,2X]$ with
+$X=(2a)^{a^r}$, and adjusting finitely many choices. Set
+\[
+ D_{a,s}=\Lambda_{a,s}=p_a^{s-1}\OrderE,\qquad
+ H_a(z,w)=az\bar w,\quad Q_a(z)=aN_{E/\Q}(z).
+\]
+Set all other lattices to zero. Give each occurrence weight
+$\log p_a$. The indices grow by $p_a^2$ per step and the
+intersection of the layers is zero. Every determinant assertion
+in \eqref{eq:U} and \eqref{eq:fallback} holds vacuously because
+the Hermitian rank is one. The units give
+$I(a)\gg a^r\log(2a)$. For $m=ad$ the number of elements of norm
+$d$ is at most $|\OrderE^\times|\tau(d)$ by counting ideals.
+Each survives at most $1+\log d$ layers since further membership
+requires $p_a^{2(s-1)}\mid d$. Consequently
+\[
+ I(m)\ll_E m^r\log(2m)
+       \sum_{d\mid m}\frac{\tau(d)(1+\log d)}{d^r}
+       \ll_E m^r\log(2m)
+\]
+by absolute convergence for $r\ge2$. For fixed $c>0$,
+\[
+ \log p_{\lfloor c\LL(x)\rfloor}\sim(c^r/r)\log x ,
+ \qquad
+ \#\{a:p_a\le x\}\sim r^{1/r}\LL(x).
+\]
+The second assertion follows by squeezing with $c$ on either side
+of $r^{1/r}$. This example suffices for the order of the sampled
+mass but does not specify its pointwise Eisenstein coefficient.
+
+\subsection{Matching the pointwise coefficient}
+We now realize even \eqref{eq:h2} with empty exceptional set for
+one admissible reference quadratic lattice in every dimension.
+The construction is abstract. Only the height constant $d_F$,
+the weights and the layers are prescribed, without asserting that
+the lattices arise from a common abelian scheme.
+
+Take $E=\Q(\sqrt{-7})$ and $L$ a maximal enlargement of the trace
+lattice of the diagonal Hermitian form $(1,\ldots,1,-1)$ on
+$\OrderE^n$. Put $\chi=\chi_E$ and
+\[
+ C(m)=\kappa d_F(-c_L(m))/m^r,\qquad
+ \rho(d)=\#\{\fa\subset\OrderE:N\fa=d\}.
+\]
+Here $d_F$ is a fixed even integer chosen large below. The ring has
+class number one, since the imaginary quadratic Minkowski bound
+$2\sqrt7/\pi$ is less than two. Thus the number of generators of
+norm $d$ is $2\rho(d)$ and $\rho=1*\chi$ by splitting of primes,
+where $*$ denotes Dirichlet convolution and $1$ the constant
+function. We construct a positive bounded function $B(a)$ bounded
+away from zero such that
+\begin{equation}\label{eq:deconv}
+ C(m)=\sum_{ad=m} B(a)\rho(d)d^{-r}.
+\end{equation}
+
+Write $\alpha(m)=\alpha_7(L,m)$ and
+$\eta(\ell)=\chi(\ell)^n$ for $\ell\ne7$. By \eqref{eq:coeff}
+and \eqref{eq:R}, including the split prime two, for some fixed
+$C_*>0$ proportional to $d_F$ we have
+\[
+ C(m)=C_*\,\alpha(m)
+  \prod_{\substack{\ell^j\Vert m\\\ell\ne7}}
+                \sum_{i=0}^j\eta(\ell)^i\ell^{-ri}.
+\]
+The discriminant group of the original trace lattice is killed
+by seven. For the enlargement the new group is the perpendicular
+of the isotropic subgroup $L/L_B$ modulo that subgroup, by the
+definition of duality. It too is killed by seven and its finite
+quadratic form is anisotropic by maximality. Over $\F_7$ a
+nondegenerate form in at least three variables is isotropic.
+Indeed after diagonalizing, the two sets of values of $ax^2$
+and $-c-by^2$ each have four elements and intersect. Thus
+$v_7(\disc L)\le2$. The character bound of
+Lemma~\ref{lem:coeff} and the hyperbolic plane give
+\[
+ 6/7\le\alpha(m)\le1+7/(7^r-1).
+\]
+If $7\nmid d$ and $\rho(d)>0$, then $d$ is a unit square at
+seven because the norm of an integral generator reduces to a square
+and Hensel's lemma applies. Scaling vectors by its square root
+gives $\alpha(dm)=\alpha(m)$.
+
+Define $\xi(\ell)=1$ for odd $n$ and $\xi(\ell)=\chi(\ell)$ for
+even $n$, at $\ell\ne7$. Take
+\begin{equation}\label{eq:Bmodel}
+ B(a)= C_*\bigl(\alpha(a)-7^{-r}\mathbf1_{7\mid a}
+                         \alpha(a/7)\bigr)
+          \prod_{\substack{\ell\mid a\\\ell\ne7}}
+                      (1-\xi(\ell)\ell^{-r}),
+\end{equation}
+where the subtracted term is zero if $7\nmid a$. The bounds just
+proved give $B(a)\asymp_r d_F$ uniformly. To verify
+\eqref{eq:deconv}, first sum over the seven-part of $d$.
+Since $\rho(7^j)=1$, the difference in parentheses telescopes.
+The remaining $\alpha$ factor is unchanged on dividing by any
+prime-to-seven $d$ with $\rho(d)>0$. At every other prime put
+$u=\ell^{-r}$. The generating series in $X$ satisfy
+\[
+ \frac{1-\xi(\ell)uX}{1-X}
+ \cdot\frac1{(1-uX)(1-\chi(\ell)uX)}
+ =\frac1{(1-X)(1-\eta(\ell)uX)} .
+\]
+This gives exactly the desired partial sums and proves
+\eqref{eq:deconv}.
+
+\subsection{Tuning the prime count}
+The function $B(a)$ is a uniform limit of periodic functions.
+Indeed the product in \eqref{eq:Bmodel} has uniformly summable
+tails and the finite character expansions for $\alpha$ converge
+uniformly by the geometric estimate of Lemma~\ref{lem:coeff}.
+The term with $a/7$ needs just one more power of seven in its
+period. In particular $B^{-1/r}$ has a mean, denoted by $M_B$,
+by uniform approximation and averaging each period.
+
+Choose $d_F$ large and even so that $2^{1/r}M_B<1$. Choose a
+fixed integer $J$ and positive real numbers $t_1,\ldots,t_J$ with
+\begin{equation}\label{eq:weights}
+ \sum_j t_j=1,\qquad 2^{1/r} M_B\sum_j t_j^{-1/r}=1 .
+\end{equation}
+Indeed take $J=2$ and choose $d_F$ sufficiently large from the
+start that the expression at $t_1=t_2=1/2$ is less than one.
+It tends to infinity as $t_1\downarrow0$, so continuity suffices.
+
+For each $(a,j)$ take an inert prime $p_{a,j}$, distinct across
+all pairs, with formal place norm $N_{a,j}=p_{a,j}^2$ and
+\[
+ \log N_{a,j}=\tfrac12 t_j B(a)a^r\log(2a)+O(1).
+\]
+Indeed the exponential of half the displayed main term and twice
+that number bound an interval containing more than $Ja$ inert
+primes for all large $a$, so we may choose in order of $a$.
+Finite initial adjustments do not matter. Give this place the
+same rank-one layers as before with prime $p_{a,j}$ and weight
+$\log N_{a,j}$. The two units account for the factor $1/2$.
+
+For the first layers alone the sum at $m$ is
+\begin{align*}
+ I_1(m)&=\sum_{ad=m}\rho(d)B(a)a^r\log(2a)
+           +O_J\left(\sum_{d\mid m}\rho(d)\right)\\
+       &= C(m)m^r\log m+O_{r,d_F}(m^r).
+\end{align*}
+Indeed replacing $\log(2a)$ by $\log m$ costs at most a constant
+times $m^r\sum_d\tau(d)(1+\log d)d^{-r}$, and the rounding error
+is bounded using $\sum_{d\mid m}\rho(d)\le m^r\sum_d\tau(d)d^{-r}$.
+For each generator of norm $d$, depth $s\ge2$ requires
+$p_{a,j}^{2(s-1)}\mid d$. Since $N_{a,j}=p_{a,j}^2$, its
+accumulated weight beyond depth one is at most $\log d$.
+With $J=2$ fixed and $2\rho(d)\le2\tau(d)$ this gives
+\[
+ 0\le I(m)-I_1(m)\ll\sum_{d\mid m}\tau(d)\log d
+ \le m^r\sum_{d\ge1}\frac{\tau(d)\log(2d)}{d^r}\ll_r m^r.
+\]
+Thus the model satisfies \eqref{eq:h1} and the stronger form of
+\eqref{eq:h2} without exceptions
+\[
+ I(m)=C(m)m^r\log m+O_{r,d_F}(m^r).
+\]
+
+Finally, for a positive periodic coefficient $b(a)$ bounded
+away from zero, the count with
+$b(a)a^r\log(2a)+O(1)\le\log x$ is asymptotic to
+$r^{1/r}\LL(x)$ times the mean of $b^{-1/r}$. On each residue
+class this follows from the squeeze in the first construction
+and division by the period. For a uniform limit of such functions
+use periodic approximants plus and minus their uniform errors,
+then let the errors tend to zero. Apply this to $b=t_jB/2$ and
+sum over $j$. By \eqref{eq:weights},
+\[
+ \#\{p_{a,j}:N_{a,j}\le x\}\sim r^{1/r}\LL(x).
+\]
+This proves Theorem~\ref{thm:D}(ii) with the norm cutoff and the
+precise main coefficient. The constant $r^{1/r}$ is attained by
+tuning the weights. No universal optimal constant is asserted.
+If counting by the rational prime alone,
+replace $2^{1/r}$ in \eqref{eq:weights} by $4^{1/r}$ and make
+the same choice with $d_F$ large. The model places no restriction
+on improvements using further geometric or distributional input.
+
+\subsection*{Software Verification}
+The 12 Python suites pass 13547 assertions and detect all 16 mutations.
+Counts refer to finite cases or grouped identities before mutation
+reruns. Exact checks include congruence histograms, Clifford products,
+semilinear examples, lifting indices, determinant and sieve identities,
+degree recovery, CM orbits and weighted matching. In the abstract
+model we check generator depths, the extra weight bound and the
+leading convolution through norm 350. Integer logarithmic bounds
+bracket counts for a finite periodic surrogate. Weight tuning,
+limiting ratios and the split-kernel tail use numerical sanity
+checks. These computations establish neither the geometric
+comparisons nor the asymptotic results.
+
+\appendix
+\section{Standing classical inputs and normalization concordance}
+\label{sec:inputs}
+
+\subsection{Realizations}
+The classical inputs on abelian varieties are the Riemann form
+criterion, complex multiplication for elliptic curves, good
+reduction and semistable reduction, and full faithfulness up to
+isogeny on rational Hodge structures of abelian type. We use
+homology for actual maps, and contravariant first cohomology of
+the Rosati transpose for the Hodge obstruction. These choices
+give the same direction. At a good unramified prime the Tate
+theorems used in Section~\ref{sec:spin} concern, respectively,
+the standard summand of the spin endomorphisms \cite{MPK3} and
+all homomorphisms between the two abelian varieties \cite{Tate}.
+For \cite{MPK3}, Assumption 5.2 and Theorem 5.4 in arXiv v3
+are Assumption 6.2 and Theorem 6.4 in \emph{Invent. Math.}
+Global maximality supplies the lattice condition of arXiv
+\S3.5 at all odd primes. Section~\ref{sec:spin} checks the
+independence of dimensions. In characteristic zero the semisimplicity and
+commutant input is Faltings' theorem \cite{Faltings}. We use
+neither a Mumford--Tate conjecture nor independence of conjugates.
+
+\subsection{Normalization concordance}
+\begin{center}
+\begin{tabular}{@{}p{.32\textwidth}p{.64\textwidth}@{}}
+\hline
+Input & Convention used here\\
+\hline
+\cite[\S2.1]{BHKRY1} &
+$H(x,y)=y^\dagger x$, $B=\Tr H$, $Q=B(x,x)/2$.
+The different intervenes in the alternating form.\\
+\cite[\S9.5]{HMP} &
+Maximal integral lattice, zero coset, principal part
+$\mathbf e_0q^{-m}$ and Hodge constant $-\widehat\omega$.\\
+\raggedright\cite[Theorem 2.3]{BruDiv} and \cite[(3.4)]{SSTT} &
+Weight $n$, negative index of the real quadratic space two,
+Eisenstein constant doubled to $2\mathbf e_0$ in \eqref{eq:coeff}.\\
+\cite[Theorems 5.7, 6.1]{SSTT} &
+Equation (3.1) there uses doubled input at zero coset.
+Halving it and taking squared-norm degree gives $\kappa=1/4$.\\
+\cite[Lemma 7.2, Proposition 7.3]{SSTT} &
+Length starts at $s=1$ with both signs. Fixed places use
+$\varpi_w$ and blocks of $e_w$ layers.\\
+\cite{Messing,Mazur,MPSpin} &
+$\Fil^1$ is the kernel of Frobenius modulo $p$ on first
+cohomology. The standard weight-zero test is $\Fil^0$.\\
+\hline
+\end{tabular}
+\end{center}
+
+The orthogonal integral models include the small primes
+\cite{MPSpin,KM,Err,HMP}. In this paper only fixed-place estimates
+use them at the excluded residue characteristics. Everywhere
+potential good reduction keeps the section in the interior.
+The boundary estimates of Tayou \cite{TayBad} concern a different
+extension problem. No boundary term is discarded in \eqref{eq:I}.
+All limiting arguments with the auxiliary cutoff first fix $T$,
+then let $Y$ grow. The only estimate needed uniformly in the
+varying split prime in Section~\ref{sec:sieve} is \eqref{eq:tail},
+obtained from finitely many fixed source curves.
+
+\begin{thebibliography}{99}
+\bibitem{AGHMP} F. Andreatta, E. Z. Goren, B. Howard and K. Madapusi Pera,
+Faltings heights of abelian varieties with complex multiplication,
+\emph{Ann. of Math.} (2) \textbf{187} (2018), 391--531.
+\bibitem{Bru} J. H. Bruinier, \emph{Borcherds Products on $O(2,l)$ and Chern
+Classes of Heegner Divisors}, Lecture Notes in Math. \textbf{1780},
+Springer, 2002.
+\bibitem{BruDiv} J. H. Bruinier, Borcherds products with prescribed
+divisor, \emph{Bull. London Math. Soc.} \textbf{49} (2017), 979--987,
+\href{https://arxiv.org/abs/1607.08713}{arXiv:1607.08713}.
+\bibitem{BHKRY1} J. H. Bruinier, B. Howard, S. S. Kudla, M. Rapoport
+and T. Yang, Modularity of generating series of divisors on unitary
+Shimura varieties, \emph{Ast\'erisque} \textbf{421} (2020), 7--125,
+\href{https://arxiv.org/abs/1702.07812}{arXiv:1702.07812}.
+\bibitem{BHKRY2} J. H. Bruinier, B. Howard, S. S. Kudla, M. Rapoport
+and T. Yang, Modularity of generating series of divisors on unitary
+Shimura varieties II: Arithmetic applications,
+\emph{Ast\'erisque} \textbf{421} (2020), 127--186,
+\href{https://arxiv.org/abs/1710.00628}{arXiv:1710.00628}.
+\bibitem{BKuhn} J. H. Bruinier and U. K\"uhn, Integrals of automorphic
+Green's functions associated to Heegner divisors,
+\emph{Int. Math. Res. Not.} (2003), no.~31, 1687--1729.
+\bibitem{Faltings} G. Faltings, Endlichkeitss\"atze f\"ur abelsche
+Variet\"aten \"uber Zahlk\"orpern, \emph{Invent. Math.}
+\textbf{73} (1983), 349--366.
+\bibitem{vG} B. van Geemen, Half twists of Hodge structures of CM-type,
+\emph{J. Math. Soc. Japan} \textbf{53} (2001), 813--833,
+\href{https://arxiv.org/abs/math/0008076}{arXiv:math/0008076}.
+\bibitem{HMP} B. Howard and K. Madapusi Pera, Arithmetic of Borcherds
+products, \emph{Ast\'erisque} \textbf{421} (2020), 187--297,
+\href{https://arxiv.org/abs/1710.00347v2}{arXiv:1710.00347v2}.
+\bibitem{KM} W. Kim and K. Madapusi Pera, 2-adic integral canonical models,
+\emph{Forum Math. Sigma} \textbf{4} (2016), e28.
+\bibitem{MPK3} K. Madapusi Pera, The Tate conjecture for K3 surfaces in odd
+characteristic, \emph{Invent. Math.} \textbf{201} (2015), 625--668,
+\href{https://arxiv.org/abs/1301.6326v3}{arXiv:1301.6326v3}.
+\bibitem{MPSpin} K. Madapusi Pera, Integral canonical models for spin
+Shimura varieties, \emph{Compos. Math.} \textbf{152} (2016), 769--824,
+\href{https://arxiv.org/abs/1212.1243}{arXiv:1212.1243}.
+\bibitem{Err} K. Madapusi Pera, Erratum to appendix to
+\emph{2-adic integral canonical models}, \emph{Forum Math. Sigma}
+\textbf{8} (2020), e14.
+\bibitem{Mazur} B. Mazur, Frobenius and the Hodge filtration,
+\emph{Bull. Amer. Math. Soc.} \textbf{78} (1972), 653--667.
+\bibitem{Messing} W. Messing, \emph{The Crystals Associated to
+Barsotti--Tate Groups: With Applications to Abelian Schemes},
+Lecture Notes in Math. \textbf{264}, Springer, 1972.
+\bibitem{Serre} J.-P. Serre, Quelques applications du th\'eor\`eme
+de densit\'e de Chebotarev, \emph{Publ. Math. IHES} \textbf{54}
+(1981), 123--201.
+\bibitem{SSTT} A. N. Shankar, A. Shankar, Y. Tang and S. Tayou,
+Exceptional jumps of Picard ranks of reductions of K3 surfaces
+over number fields, \emph{Forum Math. Pi} \textbf{10} (2022), e21,
+\href{https://arxiv.org/abs/1909.07473v3}{arXiv:1909.07473v3}.
+\bibitem{ST} A. N. Shankar and Y. Tang, Exceptional splitting of
+reductions of abelian surfaces, \emph{Duke Math. J.}
+\textbf{169} (2020), 397--434.
+\bibitem{Sugiyama} K. Sugiyama, On a generalization of Deuring's
+results, \emph{Finite Fields Appl.} \textbf{26} (2014), 69--85,
+\href{https://arxiv.org/abs/1212.5883}{arXiv:1212.5883}.
+\bibitem{Tate} J. Tate, Endomorphisms of abelian varieties over finite
+fields, \emph{Invent. Math.} \textbf{2} (1966), 134--144.
+\bibitem{TayBad} S. Tayou, Picard rank jumps for K3 surfaces with bad
+reduction, \href{https://doi.org/10.2140/ant.2025.19.77}
+{\emph{Algebra \& Number Theory} \textbf{19} (2025), no.~1, 77--112},
+\href{https://arxiv.org/abs/2203.09559}{arXiv:2203.09559}.
+\bibitem{VW} I. Vollaard and T. Wedhorn, The supersingular locus of
+the Shimura variety of $\mathrm{GU}(1,n-1)$ II,
+\emph{Invent. Math.} \textbf{184} (2011), 591--627.
+\bibitem{Zywina} D. Zywina, The splitting of reductions of an abelian
+variety, \emph{Int. Math. Res. Not.} (2014), no.~18, 5042--5083,
+\href{https://arxiv.org/abs/1111.0624}{arXiv:1111.0624}.
+\end{thebibliography}
+\end{document}

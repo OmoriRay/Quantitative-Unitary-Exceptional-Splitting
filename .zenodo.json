@@ -1,0 +1,20 @@
+{
+  "title": "Quantitative exceptional elliptic factors and prescribed polarization degrees on unitary Shimura varieties",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "creators": [
+    {
+      "name": "omoriray"
+    }
+  ],
+  "license": "MIT",
+  "description": "For a geometrically simple principally polarized abelian variety over a number field K with everywhere potentially good reduction, assume an action over K of the full ring of integers O_E of an imaginary quadratic field E, of signature (r,1), r >= 2, with Rosati acting by conjugation. We count distinct rational primes p supporting a good place v above p with Nv <= x where the geometric reduction contains an O_E-stable elliptic curve C. The lower bound is a positive constant times (log x/log log x)^(1/r), even with fixed restricted line-bundle degree valuations v_q(a(C)) = k_q >= 0 at finitely many eligible odd unramified primes. For non-CM varieties we obtain as many distinct degrees a(C) = u m with u | gcd(h^2, D_E), where h is the enlargement index and D_E the absolute field discriminant. Outside the prescribed set only 2 for even D_E can violate squarefreeness. For CM varieties the prime count is asymptotic to 2 delta_(A,K) sqrt(x)/log x for an explicit positive rational Chebotarev density. An abstract Hermitian model attains the lower-bound order with I(m) = C(m) m^r log m + O(m^r) for fixed r and d_F. Geometric sharpness remains open. The 12 verification suites pass 13547 assertions and detect all 16 mutations. Finite checks and numerical examples do not prove the geometric results. The sole human author omoriray acknowledges assistance from OpenAI Codex and Google Gemini in research, drafting and verification.",
+  "keywords": [
+    "unitary Shimura varieties",
+    "exceptional splitting",
+    "polarizations",
+    "complex multiplication"
+  ]
+}
