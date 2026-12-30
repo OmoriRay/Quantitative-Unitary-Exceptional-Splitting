@@ -2,10 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)
 
-Preprint by omoriray, version 2.0.0, December 30, 2026.
-
-The linked files are a local working draft extending the released
-version. The DOI and citation metadata describe the release.
+Preprint by omoriray, version 3.0.0, December 30, 2026.
 
 [Main PDF](paper/main.pdf) | [TLMS submission](paper/tlms-submission.pdf) | [Citation](CITATION.cff)
 
@@ -86,8 +83,7 @@ python -B scripts/verify_certificates.py
 node .github/check.mjs
 ```
 
-In version 2.0.0 the 22 verification suites pass 12805 assertions and detect all 31 mutations.
-In this draft the 25 verification suites pass 15151 assertions and detect all 44 mutations.
+The 25 verification suites pass 15151 assertions and detect all 44 mutations.
 The new checks compare ordered cycle products with block powers,
 test averaging on product and diagonal Lie algebras, distinguish CM
 prime and place weights at the fourth-power boundary, and test

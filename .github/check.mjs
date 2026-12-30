@@ -68,7 +68,7 @@ for (const src of sources) {
 const meta = JSON.parse(read('.zenodo.json'));
 assert.deepEqual(meta.creators, [{ name: 'omoriray' }]);
 assert(meta.description.includes('OpenAI Codex') && read('README.md').startsWith('# ' + meta.title));
-assert.equal(meta.version, '2.0.0');
+assert.equal(meta.version, '3.0.0');
 assert.equal(read('README.md').split(/\r?\n/)[2],
   '[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)');
 assert(read('README.md').includes('version ' + meta.version + ','));
@@ -105,16 +105,12 @@ assert.equal(Number(mutations), 44);
 assert.equal(Number(suites), 25);
 assert.deepEqual([...summary.matchAll(/^Rejected mutation (\d+):/gm)].map(m => Number(m[1])),
   Array.from({ length: Number(mutations) }, (_, i) => i + 1));
-// The citation files record the released v2 results. Check the draft separately.
-const draft = [...bases.map(b => b + '.tex'), 'README.md'];
-for (const path of [...draft, '.zenodo.json', 'CITATION.cff']) {
+for (const path of [...bases.map(b => b + '.tex'), 'README.md', '.zenodo.json', 'CITATION.cff']) {
   const doc = read(path).replace(/\s+/g, ' ');
   const kind = path.endsWith('.tex') ? 'Python' : 'verification';
   const counts = (n, a, m) => n + ' ' + kind + ' suites pass ' + a +
     ' assertions and detect all ' + m + ' mutations';
-  assert(doc.includes(counts(22, 12805, 31)), 'Missing v2 verification counts in ' + path);
-  if (draft.includes(path))
-    assert(doc.includes(counts(suites, checks, mutations)), 'Stale draft counts in ' + path);
+  assert(doc.includes(counts(suites, checks, mutations)), 'Stale verification counts in ' + path);
 }
 
 const version = run('tectonic', ['--version']).trim();
