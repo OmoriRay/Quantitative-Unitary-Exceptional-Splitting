@@ -764,7 +764,7 @@ Finally Grothendieck--Messing theory \cite{Messing} with the
 Serre--Tate equivalence tests lifting an existing homomorphism by
 preservation of the lifted Hodge filtration. For special
 endomorphisms the test on the standard crystal is membership in
-$\Fil^0$ modulo $p^s$ by \cite[Proposition 5.16]{MPSpin}.
+$\Fil^0$ modulo $p^s$ by \cite[arXiv v6, proof of Proposition 5.16]{MPSpin}.
 Indeed the filtration on endomorphisms uses differences of
 weights, so its step zero consists of filtration preservers. The
 standard representation has steps of weights $1,0,-1$ with
@@ -968,8 +968,15 @@ by \cite[Proposition 1.10]{Bru}. At zero coset the input of
 \cite[\S9.5]{HMP} has principal part $\mathbf e_0q^{-m}$.
 After matching the dual Weil conventions, uniqueness in negative
 weight as in the proof of \cite[Theorem 9.5.1]{HMP} compares the
-inputs. The regularized integrals \cite[(2.16)]{Bru} and
-\cite[(5.2.1)]{HMP} are linear, including the constant term.
+inputs. Both lifts use the same Borcherds regularization
+\cite[(2.16)]{Bru}, as in \cite[(5.2.1), \S9.5]{HMP}:
+take the constant term at $w=0$ after inserting $v^{-w}$
+in the truncated integral and passing to the limit first for
+$\Re w$ large. This operation is linear. In particular we use
+$\Phi_m$ of \cite[Proposition 5.1]{SSTT}, not the bare finite
+part $\phi_m$ of the spectral family. The derivative term
+$-b_m'(k/2)$ in that proposition is already included
+\cite[Proposition 2.11]{Bru}.
 In particular \cite[(3.1)]{SSTT} cannot be copied verbatim.
 The doubled input of Bruinier at zero coset there must be divided by
 two for the symmetrized principal part of \cite[\S9.5]{HMP}.
@@ -1031,10 +1038,13 @@ Writing $\phi$ for Euler's function, we obtain
  \tag{H3}\label{eq:h3}
 \end{align}
 Indeed insert $\sum_{d^2\mid t}\mu(d)$ and count the remaining
-multiples prime to $PD_0$ by inclusion-exclusion. Each
-$d^2 P_{\bk}\le 2Y$ prime to $PD_0$ contributes the interval
-length times $\phi(PD_0)/(PD_0d^2)$ with error $O_{PD_0}(1)$
-before the M\"obius sign. Extending the sum costs $O(\sqrt Y)$.
+multiples prime to $PD_0$ by inclusion-exclusion. For each $d$ with
+$d^2 P_{\bk}\le 2Y$ and $(d,PD_0)=1$, the count
+before the M\"obius sign is
+\[
+ \frac{Y}{P_{\bk}d^2}\frac{\phi(PD_0)}{PD_0}+O_{PD_0}(1).
+\]
+Extending the sum costs $O(\sqrt Y)$.
 Now apply \eqref{eq:coeff} and \eqref{eq:h2}. The empty set of
 prescriptions gives $P=P_{\bk}=1$. Even when $k_q=0$, we
 retain $q$ in $P$, so $q\nmid m$ on the sample.
@@ -2413,15 +2423,39 @@ The symmetrized principal part of \cite[\S9.5]{HMP} is
 $(\phi_\mu+\phi_{-\mu})q^{-m}/2$, giving $\phi_0 q^{-m}$
 at zero. The comparison of inputs and regularized integrals in
 Section~\ref{sec:mass} fixes the smooth normalization as well.
-We check the multiplicative constant independently.
+We check the logarithmic coefficient directly in the theta lift.
 
 On a local uniformizing chart choose a generic point of the
 orthogonal divisor of $u$ with $Q(u)=m$, and a transverse
 parameter $t$. Only the proportional vectors $u,-u$ of this
 norm cut out that same divisor. Both occur, so the local equation
 of the cycle is $t^2$ up to a unit and its squared-norm Green
-singularity is $-2\log|t|^2$. In \cite[(5.3)]{SSTT} at $s=k/2$
-the singular summand per vector is
+singularity is $-2\log|t|^2$.
+
+To isolate the singularity of $\Phi_m$, truncate the fundamental
+domain at height $v=1$. The compact part is smooth. In the cusp,
+after removing the principal part the input is bounded, and the
+zero vector contributes only a point-independent regularized
+constant. For nonzero vectors the positive definite majorant of
+the theta kernel dominates a fixed Euclidean norm squared uniformly
+on a compact chart. Thus this remainder and all its derivatives
+in the chart converge by Gaussian decay. For the principal part,
+integration in the real variable selects $Q(\lambda)=m$, leaving
+per vector
+\[
+ 2\int_1^\infty
+ \exp(-4\pi v|Q(\lambda_{\rm neg})|)\,\frac{dv}{v}.
+\]
+Indeed the majorant is $m+2|Q(\lambda_{\rm neg})|$ on this shell,
+and the factor two is the principal coefficient. Outside a finite
+set the same Gaussian bound holds after subtracting $m$.
+Shrink the chart to avoid the remaining divisors other than that
+of $\pm u$. The two exceptional integrals each equal
+$-2\log|Q(u_{\rm neg})|$ plus a smooth function, by the expansion
+of the exponential integral at zero.
+
+For comparison, the individual term in \cite[(5.3)]{SSTT}
+at $s=k/2$ is
 \[
  \frac{2}{k-1}z^{k-1}{}_2F_1(k-1,1;k;z).
 \]
@@ -2434,7 +2468,8 @@ so $1-z\asymp|t|^2$. By the power series,
  =(k-1)\sum_{j\ge k-1}\frac{z^j}{j}
  =-(k-1)\log(1-z)+O(1).
 \]
-The same asymptotic holds without $z^{k-1}$. Each sign thus
+This comparison requires no termwise continuation of the infinite
+series at its pole. Each sign thus
 contributes $-2\log|t|^2+O(1)$ and the pair contributes
 $-4\log|t|^2+O(1)$. This confirms the factor $1/2$ for $g_m$
 relative to $\Phi_m$. Taking half the sum over embeddings for
@@ -2752,7 +2787,7 @@ characteristic, \emph{Invent. Math.} \textbf{201} (2015), 625--668,
 \href{https://arxiv.org/abs/1301.6326v3}{arXiv:1301.6326v3}.
 \bibitem{MPSpin} K. Madapusi Pera, Integral canonical models for spin
 Shimura varieties, \emph{Compos. Math.} \textbf{152} (2016), 769--824,
-\href{https://arxiv.org/abs/1212.1243}{arXiv:1212.1243}.
+\href{https://arxiv.org/abs/1212.1243v6}{arXiv:1212.1243v6}.
 \bibitem{Err} K. Madapusi Pera, Erratum to appendix to
 \emph{2-adic integral canonical models}, \emph{Forum Math. Sigma}
 \textbf{8} (2020), e14.
