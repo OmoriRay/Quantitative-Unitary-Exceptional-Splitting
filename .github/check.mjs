@@ -68,7 +68,10 @@ for (const src of sources) {
 const meta = JSON.parse(read('.zenodo.json'));
 assert.deepEqual(meta.creators, [{ name: 'omoriray' }]);
 assert(meta.description.includes('OpenAI Codex') && read('README.md').startsWith('# ' + meta.title));
-assert.equal(meta.version, '1.0.0');
+assert.equal(meta.version, '2.0.0');
+assert.equal(read('README.md').split(/\r?\n/)[2],
+  '[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)');
+assert(read('README.md').includes('version ' + meta.version + ','));
 assert.equal(meta.publication_date, '2026-12-30');
 assert(meta.description.includes('Google Gemini'));
 // JSON is a YAML subset. Check the parsed CFF 1.2.0 record and the
@@ -97,8 +100,9 @@ const summary = run(python, ['-B', 'scripts/verify_certificates.py']);
 process.stdout.write(summary);
 const [, checks, mutations, suites] =
   /PASS: (\d+) assertions, (\d+) mutations caught, (\d+) suites/.exec(summary);
-assert(Number(mutations) >= 16);
-assert.equal(Number(suites), 12);
+assert.equal(Number(checks), 12805);
+assert.equal(Number(mutations), 31);
+assert.equal(Number(suites), 22);
 assert.deepEqual([...summary.matchAll(/^Rejected mutation (\d+):/gm)].map(m => Number(m[1])),
   Array.from({ length: Number(mutations) }, (_, i) => i + 1));
 for (const path of [...bases.map(b => b + '.tex'), 'README.md', '.zenodo.json', 'CITATION.cff'])

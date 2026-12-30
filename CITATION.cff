@@ -8,10 +8,10 @@
       "family-names": "omoriray"
     }
   ],
-  "version": "1.0.0",
+  "version": "2.0.0",
   "date-released": "2026-12-30",
   "license": "MIT",
-  "abstract": "For a geometrically simple principally polarized abelian variety over a number field K with everywhere potentially good reduction, assume an action over K of the full ring of integers O_E of an imaginary quadratic field E, of signature (r,1), r >= 2, with Rosati acting by conjugation. We count distinct rational primes p supporting a good place v above p with Nv <= x where the geometric reduction contains an O_E-stable elliptic curve C. The lower bound is a positive constant times (log x/log log x)^(1/r), even with fixed restricted line-bundle degree valuations v_q(a(C)) = k_q >= 0 at finitely many eligible odd unramified primes. For non-CM varieties we obtain as many distinct degrees a(C) = u m with u | gcd(h^2, D_E), where h is the enlargement index and D_E the absolute field discriminant. Outside the prescribed set only 2 for even D_E can violate squarefreeness. For CM varieties the prime count is asymptotic to 2 delta_(A,K) sqrt(x)/log x for an explicit positive rational Chebotarev density. An abstract Hermitian model attains the lower-bound order with I(m) = C(m) m^r log m + O(m^r) for fixed r and d_F. Geometric sharpness remains open. The 12 verification suites pass 13547 assertions and detect all 16 mutations. Finite checks and numerical examples do not prove the geometric results. The sole human author omoriray acknowledges assistance from OpenAI Codex and Google Gemini in research, drafting and verification.",
+  "abstract": "For a geometrically simple principally polarized abelian variety over a number field K with everywhere potentially good reduction, assume an action over K of the full ring of integers O_E of an imaginary quadratic field E, of signature (r,1), r >= 2, with Rosati acting by conjugation. We count distinct rational primes p supporting a good place v above p with Nv <= x where the geometric reduction contains an O_E-stable elliptic curve C. Write L = (log x/log log x)^(1/r). Theorems A and B give a lower bound of order L with p larger than a constant times L log L, allowing fixed nonnegative valuations of the restricted line-bundle degree at finitely many unramified primes. For non-CM A, Theorem C supplies distinct degrees of order L on distinct primes. Theorem D gives CM prime and place asymptotics with Chebotarev error terms and two abstract models showing limitations of the height and lifting estimates. Theorem E realizes almost every non-CM index m in (Y,2Y] coprime to the absolute discriminant D_E as a degree u m with u dividing gcd(h^2,D_E), where h is the enlargement index. For CM A, Theorem F matches at least a constant times sqrt(x)/log x distinct primes with distinct exact degrees of order sqrt(x), squarefree outside the prescribed set. The 22 verification suites pass 12805 assertions and detect all 31 mutations. Finite arithmetic checks and numerical examples do not prove geometric comparisons or asymptotic estimates. The sole human author omoriray acknowledges assistance from OpenAI Codex and Google Gemini in research, drafting and verification.",
   "preferred-citation": {
     "type": "unpublished",
     "status": "preprint",
@@ -21,7 +21,7 @@
         "family-names": "omoriray"
       }
     ],
-    "version": "1.0.0",
+    "version": "2.0.0",
     "date-published": "2026-12-30"
   }
 }

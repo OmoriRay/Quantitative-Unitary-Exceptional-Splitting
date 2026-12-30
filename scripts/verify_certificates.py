@@ -109,11 +109,11 @@ def hermitian_density():
                       q, split, n, k, "primitive")
 
 
-def basis_products(squares, scale=1):
+def basis_products(squares):
     # Ordered monomial basis: e_i^2 = Q(e_i), e_j e_i = -e_i e_j for j > i.
     for i, j in product(range(len(squares)), repeat=2):
         if i == j:
-            yield i, j, 0, F(squares[i], scale)
+            yield i, j, 0, squares[i]
         else:
             yield i, j, (1 << i) | (1 << j), 1 if i < j else -1
 
@@ -137,6 +137,8 @@ def clifford_extraction():
         for g in range(2*n):
             check(act(g, 0) == (1 << (g//2), 1j**(g % 2)), n, g)
         for g, h, word, coeff in basis_products([-1, -1]+[1]*(2*n-2)):
+            if g < h:
+                continue  # Test each anticommutator once, in reverse order.
             def relation(mask):
                 i, a = compose(g, h, mask)
                 if not word:
@@ -150,52 +152,6 @@ def clifford_extraction():
             check((end, z, z.conjugate()) == (mask, expected, -expected), n, mask)
 
 
-def scaled_clifford():
-    # Products in the orthogonal monomial basis. Repeated generators
-    # contract with the diagonal form, independently of the map psi.
-    squares = (1, 1, 2, 2, -1, -1)
-    words = range(1 << len(squares))
-    even = [x for x in words if x.bit_count() % 2 == 0]
-
-    def coefficient(x, y, scale):
-        c = F(1)
-        for i, a in enumerate(squares):
-            if x >> i & 1:
-                if mutant != 13:
-                    c *= (-1)**((y % (1 << i)).bit_count())
-                if y >> i & 1:
-                    c *= F(a, scale)
-        return c
-
-    for scale in (1, 3, 9, 35):
-        for i, j, word, expected in basis_products(squares, scale):
-            x, y = 1 << i, 1 << j
-            check((x ^ y, coefficient(x, y, scale)) == (word, expected),
-                  "basis product", scale, i, j)
-    for d in (3, 9, 35):
-        psi = [F(d)**((x.bit_count()//2)*(-1 if mutant == 3 else 1)) for x in words]
-        for x, y in combinations_with_replacement(even[1:], 2):
-            check(psi[x]*psi[y]*coefficient(x, y, d) ==
-                  psi[x ^ y]*coefficient(x, y, 1), d, x, y)
-        for x in words:
-            factor = F(1, d) if x.bit_count() % 2 else 1
-            for i in range(len(squares)):
-                v = 1 << i
-                check(psi[x]*coefficient(v, x, d) ==
-                      factor*psi[x ^ v]*coefficient(v, x, 1), d, x, i)
-
-    for q in (3, 5, 7):
-        inert = [[2, 0], [0, -2*{3: 2, 5: 2, 7: 3}[q]]]
-        split = [[0, 1], [1, 0]]
-        for gram, x, y, d in ((inert, q, q, q*q), (split, q, 1, q),
-                              (split, 1, q, q), (split, q, q, q*q)):
-            change = diag([x, y])
-            raw = multiply(multiply(change, gram), change)
-            scaled = [[F(a, d) for a in row] for row in raw]
-            check(scaled == gram and det(change) == d and det(raw) == d*d*det(gram)
-                  and det(gram) % q != 0, q, x, y, gram)
-
-
 def quadratic_product(z, w, u, m):
     # Coordinates in (Z/m)[theta] with theta^2 = u a nonsquare modulo p.
     a, b = z
@@ -205,10 +161,12 @@ def quadratic_product(z, w, u, m):
 
 def conjugate(z, m):
     x, y = z
-    return (x, y % m) if mutant == 14 else (x, -y % m)
+    return (x, y % m) if mutant == 12 else (x, -y % m)
 
 
 def inert_crystal():
+    for p, u in ((3, 2), (7, 3)):
+        check(pow(u, (p-1)//2, p) == p-1, p, "nonsquare")
     for n, p in product(range(3, 6), (3, 7)):
         r = n-1
         fa, f0 = diag([p]*r+[1]), p
@@ -219,17 +177,16 @@ def inert_crystal():
             # Since theta^p = -theta mod p, sigma(theta) lifts to -theta.
             m = p**(2*s+2)
             u = {3: 2, 7: 3}[p]
-            check(pow(u, (p-1)//2, p) == p-1, p, "nonsquare")
             plus_z = [(1, 1)]*r+[(p**s, p**s)]
             minus_z = [(1, m-1)]*r+[(p**(s-1), m-p**(s-1))]
             gram_det = (1, 0)
+            semilinear = True
             for i, (x, y) in enumerate(zip(plus_z, minus_z, strict=True)):
                 lhs = quadratic_product(y, (f0, 0), u, m)
                 rhs = quadratic_product((fa[i][i], 0), conjugate(x, m), u, m)
-                check(lhs == rhs != quadratic_product((fa[i][i], 0), x, u, m),
-                      "semilinear", n, p, s, i)
+                semilinear &= lhs == rhs != quadratic_product((fa[i][i], 0), x, u, m)
                 gram_det = quadratic_product(gram_det, quadratic_product(x, y, u, m), u, m)
-            check(gram_det == ((1-u)**n*p**(2*s-1) % m, 0)
+            check(semilinear and gram_det == ((1-u)**n*p**(2*s-1) % m, 0)
                   and vp(gram_det[0], p) == 2*s-1, "twisted determinant", n, p, s)
             # Rational columns are fixed by sigma. Include non-sharp lifts.
             for extra in (0, 1):
@@ -303,7 +260,7 @@ def gram_trace():
                 if i+1 < t:
                     gram[u][v+2] = gram[v+2][u] = upper[j][k]
         trace = det(gram)
-        volume = trace if mutant == 4 else isqrt(trace//D**t)
+        volume = trace if mutant == 3 else isqrt(trace//D**t)
         check(trace == D**t*herm**2 and volume == herm, D, t)
 
     # At 7 the two opposite norm lines glue along (delta/7,delta/7).
@@ -312,7 +269,7 @@ def gram_trace():
     old = [[block[i % 2][j % 2]*(1 if i < 4 else -1) if i//2 == j//2 else 0
             for j in range(6)] for i in range(6)]
     change = diag([7]*6)
-    if mutant != 8:
+    if mutant != 7:
         change[2] = [0, 0, -1, 2, -1, 2]
     raw = multiply(multiply(change, old), list(zip(*change)))
     enlarged = [[x//49 for x in row] for row in raw]
@@ -341,18 +298,20 @@ def gram_trace():
             check(abs(det(minor)) == (2*r if t % 2 else 1), r, t)
         for t in (size-1, size):
             value = abs(det([row[:t] for row in g[:t]]))
-            factor = 2 if t % 2 and mutant != 11 else 1
+            factor = 2 if t % 2 and mutant != 10 else 1
             # A weaker divisor also divides. Test exact sharpness.
             check(value == factor*p**(s*max(0, t-2*r)), r, p, s, t)
 
 
 def ideal_sieve():
-    for n, q, k in product(range(3, 9), (2, 3, 5, 7, 11), range(10)):
+    check(R(F(1, 4), 0) == 1 and R(F(1, 4), -1) == R(F(1, 4), -2) == 0,
+          "density endpoints")
+    for n, q, k in product(range(3, 9), (2, 3, 5, 7, 11), range(1, 10)):
         u = F(1, q**(n-1))
         t = (-1)**n*u
-        check(R(t, k)-u*u*R(t, k-2) == (1+t if k else 1), "inert", n, q, k)
-        singles = 1 if mutant == 7 else 2
-        check(R(u, k)-singles*u*R(u, k-1)+u*u*R(u, k-2) == (1-u if k else 1),
+        check(R(t, k)-u*u*R(t, k-2) == (1+t), "inert", n, q, k)
+        singles = 1 if mutant == 6 else 2
+        check(R(u, k)-singles*u*R(u, k-1)+u*u*R(u, k-2) == (1-u),
               "split", n, q, k)
     # Isolate prescriptions at 3 and 7, with no auxiliary exclusions.
     top = 2*10**6//21
@@ -385,12 +344,12 @@ def degree_normalization():
             if i == j:
                 check(vp(d, q) % 2 == 0, q, i)
             if i+j == 1:
-                check(vp(d, q) % 2 == (0 if mutant == 5 else 1), q, i, j)
+                check(vp(d, q) % 2 == (0 if mutant == 4 else 1), q, i, j)
             for a in (1, q, q*q):
                 pol = [[0, a], [-a, 0]]
                 m = multiply(multiply(u, pol), u)[0][1]
                 degree = det(pol)
-                image = degree if mutant == 6 else a
+                image = degree if mutant == 5 else a
                 check(m == d*image and degree == a*a and vp(degree, q) != 1 and
                       (vp(m, q) != 1 or i != j or vp(image, q) == 1), q, i, j, a)
 
@@ -433,7 +392,7 @@ def coroots(kind, m):
             simple.append(axes[-1])
     lam = [sum(2*a[i]//dot(a, a) for a in positive) for i in range(dim)]
     for i, beta in enumerate(simple):
-        check(dot(beta, lam) == (1 if mutant == 12 else 2), kind, m, i)
+        check(dot(beta, lam) == (1 if mutant == 11 else 2), kind, m, i)
 
 
 def cm_types():
@@ -518,7 +477,7 @@ def density7(n):
         if m % 7:
             return F(h[m % 7], 7**(dim-1)) if dim else F(0)
         return F(7, 7**dim)*(h[0]-1+alpha(m//7, 1-side))
-    if mutant == 15:
+    if mutant == 13:
         return lambda m: F(1)
     return alpha
 
@@ -599,7 +558,7 @@ def height_barrier():
     def layers(a, d, j):
         p = inert[2*(a-1)+j]
         # Membership in p^(s-1) O_E reduces the norm by p^(2s-2).
-        depths = range(1) if mutant == 16 else range(vp(d, p)//2+1)
+        depths = range(1) if mutant == 14 else range(vp(d, p)//2+1)
         return sum(norms[d//p**(2*i)] for i in depths)
 
     check((inert[0], norms[9], layers(1, 9, 0)-norms[9], layers(1, 9, 0)) ==
@@ -611,8 +570,11 @@ def height_barrier():
             p = inert[2*(a-1)+j]
             extra = layers(a, d, j)-norms[d]
             depths = [vp(gcd(x, y), p) for x, y in generators[d]]
-            check(extra == sum(depths) and all(p**(2*k) <= d for k in depths),
-                  "generator depths", a, d, p)
+            if depths:
+                check(extra == sum(depths) and all(p**(2*k) <= d for k in depths),
+                      "generator depths", a, d, p)
+            elif extra:
+                raise Mismatch("spurious generator", a, d, p)
             extra_weight *= p**(2*extra)
         # Exponentiate the extra log weight and its divisor majorant.
         check(extra_weight <= prod(d**(4*len(div[d])) for d in ds),
@@ -637,7 +599,7 @@ def height_barrier():
         for m, ds in div.items():
             primes = [p for p in ds if p != 7 and len(div[p]) == 2]
             local = alpha(m)
-            if m % 7 == 0 and mutant != 10:
+            if m % 7 == 0 and mutant != 9:
                 local -= F(alpha(m//7), 7**r)
             # Normalize C_* to 1 for the exact identity.
             B[m] = local*prod(1-F(1 if n % 2 else chi(p), p**r) for p in primes)
@@ -688,19 +650,355 @@ def divided_powers():
             k = 2**j
             v = sum(k//p**i for i in range(1, j+1))
             if p == 2:
-                check(k-v > 1 if mutant == 9 else k-v == 1, p, k)
+                check(k-v > 1 if mutant == 8 else k-v == 1, p, k)
             else:
                 check(all(s*k-v >= s+(k-1)*(s-F(1, p-1)) > s for s in (1, 2, 3)),
                       p, k)
 
 
-SUITES = (hermitian_density, clifford_extraction, scaled_clifford, inert_crystal,
+def auxiliary_ideal_powers():
+    for q in (2, 3, 5, 7):
+        inert = [[2, 1], [1, 2]] if q == 2 else [[2, 0], [0, -2*{3: 2, 5: 2, 7: 3}[q]]]
+        for split, gram in ((False, inert), (True, [[0, 1], [1, 0]])):
+            powers = product(range(6), repeat=2) if split else ((e, e) for e in range(6))
+            for a, b in powers:
+                change = diag([q**b, q**a] if mutant == 28 else [q**a, q**b])
+                exponent = (max(a, b) if mutant == 15 else a+b) if split else 2*a
+                d = q**exponent
+                raw = multiply(multiply(change, gram), change)
+                scaled = [[F(x, d) for x in row] for row in raw]
+                # Apply each prime ideal one step at a time. Norms alone
+                # cannot distinguish the two ordered split components.
+                for x, y in ((1, 0), (0, 1), (1, -2)):
+                    u, v = x, y
+                    for _ in range(a):
+                        u *= q
+                        if not split:
+                            v *= q
+                    if split:
+                        for _ in range(b):
+                            v *= q
+                    def norm(s, t):
+                        if split:
+                            return s*t
+                        if q == 2:
+                            return s*s+s*t+t*t
+                        return s*s-(2 if q < 7 else 3)*t*t
+                    check([dot(row, (x, y)) for row in change] == [u, v] and
+                          2*norm(u, v) == 2*d*norm(x, y) ==
+                          sum(c*dot(row, (x, y)) for c, row in zip((x, y), raw)),
+                          "ideal action", q, split, a, b, x, y)
+                check(det(change) == d and scaled == gram and det(gram) % q and
+                      F(det(raw), d*d) == det(gram), q, split, a, b)
+
+
+def auxiliary_ramified_gluing():
+    # Two opposite norm lines. Enumerate all numerator classes modulo ell
+    # for vectors with denominator ell. T multiplies the second line by
+    # a signed conjugate of the multiplier on the first, of common norm d.
+    for ell in (3, 7):
+        c = (ell+1)//4
+        block = [[2, 1], [1, 2*c]]
+        gram = [[(-1 if i >= 2 else 1)*block[i % 2][j % 2] if i//2 == j//2 else 0
+                 for j in range(4)] for i in range(4)]
+        delta = (-1, 2)
+        glue = {tuple(t*x % ell for x in delta*2) for t in range(ell)}
+        classes = list(product(range(ell), repeat=4))
+        dual = {v for v in classes if all(dot(row, v) % ell == 0 for row in gram)}
+        for a, b in ((1, 1), (2, 1), (1, 2)):
+            d = a*a+a*b+c*b*b
+            if d % ell == 0:
+                continue
+            sign = (-1)**b
+            T = [[a, -c*b, 0, 0], [b, a+b, 0, 0],
+                 [0, 0, sign*(a+b), sign*c*b], [0, 0, -sign*b, sign*a]]
+            def transport(v):
+                return tuple(dot(row, v) % ell for row in T)
+            # The independently generated preimage uses adj(T)/d on
+            # each block, with inverse d taken in the residue field.
+            inv = pow(d, -1, ell)
+            gen = [dot(row, delta)*inv for row in
+                   ((a+b, c*b), (-b, a), (sign*a, -sign*c*b), (sign*b, sign*(a+b)))]
+            expected = {tuple(t*x % ell for x in gen) for t in range(ell)}
+            actual = dual if mutant == 16 else {v for v in classes if transport(v) in glue}
+            check(multiply(multiply(list(zip(*T)), gram), T) ==
+                  [[d*x for x in row] for row in gram] and len(dual) == ell**2 and
+                  (0,)*4 in actual and actual == expected < dual and len(actual) == ell
+                  and set(map(transport, actual)) == glue and
+                  all(sum(x*dot(row, v) for x, row in zip(v, gram)) % (2*ell**2) == 0
+                      for v in actual), ell, a, b)
+
+
+def primitive_union_bound():
+    for q, r, sign in product((2, 3, 5), range(2, 15), (-1, 1)):
+        u = F(1, q**r)
+        t = sign*u
+        for k in range(1, 25):
+            # Geometric series in closed form against direct summation.
+            ratio = u*u*R(t, k-2)/R(t, k)
+            limit = u*u if sign > 0 or mutant == 17 else u*u/(1-u)
+            ok = ratio == u*u*(1-t**(k-1))/(1-t**(k+1)) and 0 <= ratio <= limit <= 2*u
+            if sign > 0:
+                split = 2*u*R(t, k-1)/R(t, k)
+                ok &= split == 2*u*(1-t**k)/(1-t**(k+1)) <= 2*u
+            if t == -F(1, 4) and k == 2:
+                ok &= R(t, 2) == F(13, 16) and ratio == F(1, 13) > F(1, 16)
+            check(ok, q, r, sign, k)
+    check(F(355, 113)**2/4-F(3, 2) < F(968, 1000), "sieve margin")
+
+
+def cm_dieudonne_blocks():
+    # Exact Gaussian arithmetic at primes inert in Z[i]. Store matrices
+    # as real and imaginary parts, so sigma negates the entire latter.
+    for p in (3, 7, 11):
+        A0 = [[0, -1], [p, 0]]
+        A1 = [[0, -p], [1, 0]]
+        if mutant == 31:
+            A0[0][1], A1[0][1] = 1, p
+        for i, A in enumerate((A0, A1)):
+            # sigma fixes these integer entries. Simultaneous sign errors
+            # in both blocks can preserve the intertwining equations.
+            check(multiply(A, A) == diag([-p, -p]) and det(A) == p,
+                  "CM Frobenius square", p, i)
+            scale = p if i and mutant != 18 else 1
+            # Exhaust diagonal solutions modulo p (also 9 at p=3).
+            # Keep p*b = conjugate(a) without cancelling p modulo p^k.
+            for m in ((p, p*p) if p == 3 else (p,)):
+                k = p if i else 1
+                solutions = {(u, v, s, t) for u, v, s, t in product(range(m), repeat=4)
+                             if (u-k*s) % m == (v+k*t) % m == 0
+                             and (p*s-(1 if i else p)*u) % m ==
+                                 (p*t+(1 if i else p)*v) % m == 0}
+                params = {(scale*x % m, scale*y % m, x, -y % m)
+                          for x, y in product(range(m), repeat=2)}
+                check(solutions == params, "CM solutions", p, i, m)
+            unit = 2+i*p
+            J = [[0, unit], [-unit, 0]]
+            for x, y in ((1, 1), (2, -3), (0, 1), (p, p)):
+                im = -y if mutant == 29 else y
+                U, V = diag([scale*x, x]), diag([scale*im, -im])
+                # Solve the scalar equations from the prescribed b, using
+                # Gaussian integers (all components exactly representable).
+                b = complex(x, -y)
+                a = b.conjugate() if i == 0 else p*b.conjugate()
+                check((complex(U[0][0], V[0][0]), complex(U[1][1], V[1][1])) == (a, b)
+                      and a.conjugate() == (p if i else 1)*b
+                      and unit*a*b == unit*p**i*(x*x+y*y),
+                      "CM parameter", p, i, x, y)
+                # Polarize det and X^t J X to recover imaginary parts.
+                W = [[a+b for a, b in zip(s, t)] for s, t in zip(U, V)]
+                def pairing(M):
+                    return multiply(multiply(list(zip(*M)), J), M)[0][1]
+                norm = p**i*(x*x+y*y)
+                sigma_V = [[-entry for entry in row] for row in V]
+                check(multiply(U, A0) == multiply(A, U) and
+                      multiply(V, A0) == multiply(A, sigma_V) != multiply(A, V)
+                      and det(U)-det(V) == norm and det(W) == det(U)+det(V)
+                      and pairing(U)-pairing(V) == unit*norm and
+                      pairing(W) == pairing(U)+pairing(V), p, i, x, y)
+
+
+def cm_trace_covolume():
+    for D, p in ((3, 5), (4, 7), (7, 3)):
+        for n in range(3, 9):
+            b, c = D % 2, (D+D % 2)//4
+            def Q(v):
+                return sum((p if j == n-1 else 1)*(x*x+b*x*y+c*y*y)
+                           for j, (x, y) in enumerate(zip(v[::2], v[1::2])))
+            basis = diag([1]*(2*n))
+            G = [[Q([a+b for a, b in zip(v, w)])-Q(v)-Q(w) for v in basis] for w in basis]
+            volume_sq = F(D**n*p*p, 1 if mutant == 19 else 4**n)
+            check(det(G) == D**n*p*p and F(det(G), 2**(2*n)) == volume_sq, D, p, n)
+
+
+def ramified_two():
+    H = [[0, 1], [1, 0]]
+    def Q(v):
+        a, b, c, d = v
+        return 2*(a*c+b*d)
+    norms = set()
+    for v in product(range(4), repeat=4):
+        a, b, c, d = v
+        pi_v = (a-b, a+b, c-d, c+d)
+        norms.add(Q(v) % 4)
+        check(Q(v) == dot([a, c], [c, a])+dot([b, d], [d, b]) and
+              Q(pi_v) == 2*Q(v) and Q(pi_v) % 4 == 0, v)
+    v = (1, 0, 1, 0)
+    reduction = tuple((x+y) % 2 for x, y in zip(v[::2], v[1::2]))
+    primitive_norms = {1, 3} if mutant == 20 else {2}
+    check(det(H) == -1 and norms == {0, 2} and Q(v) == 2 and reduction == (1, 1)
+          and Q(v) % 4 in primitive_norms, "even self-dual plane")
+
+
+def medium_square_sieve():
+    for q, split in product((2, 3, 5), (False, True)):
+        # Enumerate one coordinate pair and accumulate independent
+        # coordinates by cyclic convolution at both precisions.
+        def hist(m):
+            values = Counter((x*y if split else x*x+x*y+y*y if q == 2 else x*x-2*y*y) % m
+                             for x, y in product(range(m), repeat=2))
+            return [values[i] for i in range(m)]
+        base, lifted = hist(q), hist(q*q)
+        small, large = base, lifted
+        if split:
+            columns = Counter((x % q == 0, y % (q*q if mutant == 30 else q) == 0)
+                              for x, y in product(range(q*q), repeat=2))
+            both = columns[True, True]
+            column = columns[True, False]+both
+            other = columns[False, True]+both
+        for n in range(2, 9):
+            small, large = convolve(small, base), convolve(large, lifted)
+            if n >= 3:
+                # Nontrivial additive characters give +q per split plane
+                # and -q per inert plane. Count both column loci separately.
+                zeros = q**(2*n-1)+(q-1)*(q if split else -q)**n//q
+                check(small[0] == zeros and
+                      large[0] == (zeros+q-1)*q**(2*n-1) and
+                      (not split or (column**n == other**n == q**(3*n)
+                                     and both**n == q**(2*n))),
+                      "square classes", q, split, n)
+                count = (small[0]-1)*q**(2*n-1)+q**(2*n)
+                check(large[0] == count <= 2*q**(4*n-2) and
+                      (not split or column**n == q**(3*n) <= q**(4*n-2)), q, split, n)
+    for n in range(3, 101):
+        eta, beta = F(1, 8*n), F(n-1, 2*n)
+        exponent = 4*n if mutant == 21 else 4*n-2
+        check(eta < beta and (4*n-1)*eta < n-1 and 2*eta < beta and
+              all(q**exponent*F(1, q*q)**(2*n-1) == 1 for q in (2, 3, 5)), n)
+
+
+def crt_tail_balance():
+    lower = F(1)
+    for j in range(1, 501):
+        T = 2*j+1
+        lower *= F(2*j, T)
+        # Square the guaranteed main term to compare exactly. The
+        # tail constant 31 is absorbed by T=1001, even at unit scale.
+        guarantee_sq = F(1, T*T if mutant == 22 else T)
+        check(lower**2 >= guarantee_sq, T)
+    check(guarantee_sq > F(31, T)**2, "CRT versus tail", T)
+
+
+def cm_matching():
+    for y in (20, 50, 100):
+        primes = [p for p in range(3*y+1, 4*y+1) if chi(p) == -1 and
+                  all(p % d for d in range(2, isqrt(p)+1))]
+        # Synthetic surviving maps. Read degrees from the alternating
+        # form on the elliptic source and branch over rational primes.
+        edges = Counter()
+        maps = {}
+        for p in primes:
+            for x, z in product(range(1, isqrt(2*y)+1), repeat=2):
+                # The identity component makes the map primitive.
+                m = 1+x*x+x*z+2*z*z
+                if (y < m <= 2*y and gcd(m+p, 5) == 1 and
+                        all(m % (d*d) for d in range(2, isqrt(m)+1))):
+                    edges[p, m] += 1
+                    maps[p, m] = [[1, 0], [0, 1], [x, -2*z], [z, x+z]]
+        caps = [max(sum(w for e, w in edges.items() if e[i] == v) for v in {e[i] for e in edges})
+                for i in (0, 1)]
+        total = sum(edges.values())
+        pairs = []
+        while edges:
+            p, m = max(edges, key=edges.get)
+            M = maps[p, m]
+            J = [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1], [0, 0, -1, 0]]
+            form = multiply(multiply(list(zip(*M)), J), M)
+            degree = det(form) if mutant == 23 else form[0][1]
+            # Multiplication by p on the quadratic residue lattice.
+            pairs.append((p, det(diag([p, p])), degree, m))
+            edges = {e: w for e, w in edges.items() if p != e[0] and m != e[1]}
+        check(len(pairs)*sum(caps) >= total > 0 and
+              len({p for p, _, _, _ in pairs}) == len({a for _, _, a, _ in pairs}) == len(pairs)
+              and all(3*y < p <= 4*y and nw == p*p <= 16*y*y and y < a == m <= 2*y
+                      for p, nw, a, m in pairs), y)
+
+
+def long_plateau_barrier():
+    def nu(a):
+        k = vp(a, 3)
+        return 3*a+1 if k % 2 else 3**(k//2+1)*(a//3**k)
+
+    indices = [nu(a) for a in range(1, 100001)]
+    def recover(i):
+        if i % 3:
+            return (i-1)//3
+        j = vp(i, 3)-1
+        return i//3**(j+1)*9**j
+    check(len(set(indices)) == 100000 and all(0 < i <= 3*a+1 and recover(i) == a
+          for a, i in enumerate(indices, 1)), "injectivity")
+    # r=2, C_*=1. Compare rounding via integer powers after clearing
+    # denominators in B(a)*a^2*log(2a), including the ramified term.
+    inert = [p for p in range(2, 2000) if chi(p) == -1 and
+             all(p % j for j in range(2, isqrt(p)+1))]
+    alpha = density7(3)
+    # Recover B recursively from C via deconvolution, with direct counts
+    # modulo 49 (v_7(a) <= 1) and two generators per principal ideal.
+    residues = congruences7(3, 2)
+    reps = Counter(x*x+x*y+2*y*y for x, y in product(range(-8, 9), repeat=2))
+    recovered = {}
+    for a in range(1, 25):
+        N = inert[nu(a)-1]**2
+        local = alpha(a)-(alpha(a//7)/(9 if mutant == 26 else 49) if a % 7 == 0 else 0)
+        weight = local*a*a*prod(1-F(chi(p) if mutant == 27 else 1, p*p) for p in divisors(a)
+                                if p != 7 and len(divisors(p)) == 2)
+        coeff = residues[a]*sum(F(chi(d), d*d) for d in divisors(a))
+        recovered[a] = coeff-sum(recovered[a//d]*F(reps[d], 2*d*d)
+                                 for d in divisors(a) if d > 1)
+        check(weight == recovered[a]*a*a, "plateau coefficient", a)
+        length = 1 if mutant == 24 else max(1, round(float(weight)*log(2*a)/(2*log(N))))
+        target = (2*a)**weight.numerator
+        base = N**weight.denominator
+        # Count the two units of norm one through the first obstruction.
+        p = isqrt(N)
+        initial = sum(2 for s in range(1, length+2) if p**length % p**s == 0)
+        check(initial == 2*length and (length == 1 or base**(initial-1) <= target)
+              and target <= base**(initial+1), "rounded layers", a, length)
+    norms = {x*x+x*y+2*y*y for x, y in product(range(-27, 28), repeat=2)}-{0}
+    for a in range(1, 1001):
+        if vp(a, 3) % 2 == 0:
+            def valid(d):
+                m = a*d
+                j, parity = divmod(vp(m, 3), 2)
+                return parity == 0 and nu(a)*3**j <= 3*m
+            check(all(map(valid, norms)), "inert support", a)
+
+
+def green_branch_normalization():
+    # Signed linear equations multiply to -t^2. Track coefficients of
+    # -log|t|^2, using the hypergeometric series recurrence independently.
+    branches = [u for u in range(-3, 4) if u*u == 9]
+    equation = [1]
+    for u in branches:
+        equation = [0]+[x*u//3 for x in equation]
+    check(branches == [-3, 3] and equation == [0, 0, -1], "local equation")
+    order = len(equation)-1
+    for k in range(3, 16):
+        coeff = F(1)
+        tail = []
+        for j in range(32):
+            tail.append((j+k-1)*coeff)
+            coeff *= F(j+k-1, j+k)
+        singular = sum(F(2, k-1)*tail[-1] for _ in branches)
+        squared = F(order, singular)
+        arithmetic = F(1, 2)
+        kappa = F(1, 2) if mutant == 25 else squared*arithmetic
+        check(set(tail) == {k-1} and singular == 4 and squared == F(1, 2)
+              and kappa == F(1, 4), k)
+
+
+NEW_SUITES = (auxiliary_ideal_powers, auxiliary_ramified_gluing, primitive_union_bound,
+              cm_dieudonne_blocks, cm_trace_covolume, ramified_two, medium_square_sieve,
+              crt_tail_balance, cm_matching, long_plateau_barrier, green_branch_normalization)
+SUITES = (hermitian_density, clifford_extraction, inert_crystal,
           split_crystal, gram_trace, ideal_sieve, degree_normalization, cm_types,
-          height_barrier, weighted_matching, divided_powers)
-MUTATIONS = (inert_crystal, clifford_extraction, scaled_clifford, gram_trace,
+          height_barrier, weighted_matching, divided_powers) + NEW_SUITES
+MUTATIONS = (inert_crystal, clifford_extraction, gram_trace,
              degree_normalization, degree_normalization, ideal_sieve, gram_trace,
              divided_powers, height_barrier, gram_trace, cm_types,
-             scaled_clifford, split_crystal, height_barrier, height_barrier)
+             split_crystal, height_barrier, height_barrier) + NEW_SUITES + (
+             long_plateau_barrier, long_plateau_barrier, auxiliary_ideal_powers,
+             cm_dieudonne_blocks, medium_square_sieve, cm_dieudonne_blocks)
 
 if __name__ == "__main__":
     start = perf_counter()

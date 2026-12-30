@@ -1,4 +1,4 @@
-% Version 1.0.0
+% version 2.0.0
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amsmath,amsthm,amssymb,microtype}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
@@ -6,6 +6,8 @@
 \setlength{\textheight}{8.85in}
 \calclayout
 \DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareFontFamily{U}{euf}{}
+\DeclareFontShape{U}{euf}{m}{n}{<->eufm10}{}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \setcounter{tocdepth}{1}
@@ -42,7 +44,7 @@
 \newcommand{\fa}{\mathfrak a}
 \newcommand{\fq}{\mathfrak q}
 \newcommand{\LL}{\mathcal L_r}
-\newcommand{\bk}{\vec k}
+\newcommand{\bk}{\mathbf k}
 \newcommand{\papertitle}{Quantitative exceptional elliptic factors and prescribed polarization degrees on unitary Shimura varieties}
 \hypersetup{pdftitle={\papertitle},pdfauthor={omoriray}}
 \title[Exceptional elliptic factors and polarization degrees]{\papertitle}
@@ -58,19 +60,18 @@ Let $A/K$ be a geometrically simple principally polarized abelian
 variety over a number field with everywhere potentially good reduction
 and an imaginary quadratic action of signature $(r,1)$, $r\ge2$,
 by the full ring of integers, compatible with the polarization.
-At least a constant times $(\log x/\log\log x)^{1/r}$ distinct rational
-primes support a good place of norm at most $x$ where the geometric
-reduction contains a stable elliptic curve. We prescribe nonnegative
-valuations of the restricted line-bundle degree at finitely many good
-inert or split primes. The polarization morphism has the square of
-this degree. Outside the CM case we obtain as many distinct degrees
-comparable to the lower bound. Outside the prescribed set they
-are squarefree at every odd prime, and also at two for odd field
-discriminant. In the CM case the count is asymptotic to
-$2\delta_{A,K}\sqrt{x}/\log x$ for a positive rational density.
-The proof compares
-lifting lattices integrally and sieves by prime ideals on scaled
-quadratic spaces.
+Put $Y=(\log x/\log\log x)^{1/r}$. At least a constant times $Y$
+distinct rational primes of size $\gg Y\log Y$ support good places
+of norm at most $x$ with a stable elliptic subvariety in the geometric
+fiber. We may prescribe finitely many nonnegative valuations of the
+restricted line-bundle degree at unramified primes. In the non-CM
+case almost every integer in a suitable dyadic interval of scale $Y$
+coprime to the field discriminant occurs up to a factor dividing that
+discriminant. The proof uses a finite family of integral Hom lattices
+to control kernels pointwise. In the CM case we give a Chebotarev
+asymptotic with an unconditional error term and obtain
+$\gg\sqrt x/\log x$ pairs with distinct primes and distinct degrees
+of order $\sqrt x$, squarefree outside the prescribed set.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -103,20 +104,26 @@ natural. For large $x$ put
  \LL(x)=\left(\frac{\log x}{\log\log x}\right)^{1/r}.
 \]
 
+Fix a sufficiently small $c_0=c_0(A,K)>0$ and write $Y=c_0\LL(x)$
+in Theorems~\ref{thm:A}--\ref{thm:C}. Write $p_v$ for the rational
+prime below $v$.
+
 \begin{theorem}[Quantitative exceptional splitting]\label{thm:A}
 We have $N_A(x)\gg_{A,K}\LL(x)$. The same bound holds for the number
-of places. In particular both counts are $\gg_{A,K,c}(\log x)^c$ for
-each fixed $0<c<1/r$.
+of places. In particular both counts are $\gg_{A,K,\alpha}(\log x)^\alpha$
+for each fixed $0<\alpha<1/r$.
+The lower bounds hold with the additional restriction
+\begin{equation}\label{eq:largep}
+ p_v>cY\log Y,\qquad
+ p_v\gg_{A,K}(\log x)^{1/r}(\log\log x)^{1-1/r}
+\end{equation}
+for some fixed $c=c(A,K)>0$.
 \end{theorem}
 
-Choose the field $F$ and the finite set $S$ of rational primes of
-Section~\ref{sec:spin} once for all the CM sources. The exclusions
-are the primes dividing $2D_Eh\,|\disc F|$, bad reduction primes,
-level primes and primes of the comparison denominators specified
-there. Let $S_q$ be any finite set of primes outside $S$, thus
-odd and unramified in $E$. We keep two in $S$ for a common
-exclusion convention, although the unramified local density
-calculation also works at two. Fix integers $k_q\ge0$ and write
+Choose the auxiliary field $F$ and the finite set $S$ of excluded
+residue characteristics as in Section~\ref{sec:spin}. Independently,
+let $S_q$ be any finite set of rational primes unramified in $E$,
+possibly including two when $D_E$ is odd. Fix integers $k_q\ge0$ and write
 $\bk=(k_q)_{q\in S_q}$. A pair $(v,C)$ is admissible if
 \begin{equation}\label{eq:target}
  v_q(a(C))=k_q\qquad\text{for every }q\in S_q .
@@ -135,6 +142,8 @@ We may require $p\notin S\cup S_q$ in all lower bounds.
 \begin{theorem}[Simultaneous valuations]\label{thm:B}
 Allowing both inert and split primes in $S_q$, we have
 $N_{A,\bk}(x)\gg_{A,K,S_q,\bk}\LL(x)$.
+We may impose \eqref{eq:largep} with $c=c_{S_q,\bk}>0$ and the
+implied constant also depending on $S_q,\bk$.
 \end{theorem}
 
 \begin{theorem}[Distinct degrees]\label{thm:C}
@@ -147,39 +156,73 @@ supporting rational primes and pairwise distinct degrees
 More precisely, with $h$ as in \eqref{eq:index}, these degrees have
 the form
 \[
- a(C_v)=uP_{\bk}t,\quad P_{\bk}=\prod_{q\in S_q}q^{k_q},\quad
- u\mid\gcd(h^2,D_E),\quad t\text{ squarefree},\quad
- (t,D_E\!\prod_{q\in S_q}q)=1.
+ \begin{gathered}
+ a(C_v)=uP_{\bk}t,\qquad P_{\bk}=\prod_{q\in S_q}q^{k_q},
+ \qquad u\mid\gcd(h^2,D_E),\\
+ t\text{ squarefree},\qquad (t,D_E\!\prod_{q\in S_q}q)=1.
+ \end{gathered}
 \]
 They are squarefree outside $S_q$ for odd $D_E$. For even $D_E$
 the only possible additional exception is two, with
 $v_2(a(C_v))\le v_2(D_E)\le3$.
+The primes also satisfy \eqref{eq:largep} with the dependence
+of Theorem~\ref{thm:B}.
 \end{theorem}
 
 \begin{theorem}[CM asymptotics and scope of the estimates]\label{thm:D}
-\textup{(i)} If $A$ has CM, then
-\[
- N_{A,\bk}(x)\sim 2\delta_{A,K}\frac{\sqrt{x}}{\log x},
- \qquad V_{A,\bk}(x)\sim 2\bar\delta_{A,K}\frac{\sqrt{x}}{\log x}.
-\]
+\textup{(i)} If $A$ has CM, then for some $c>0$,
+\begin{align*}
+ N_{A,\bk}(x)&=\delta_{A,K}\operatorname{Li}(\sqrt{x})
+ +O_{A,K,S_q,\bk}(\sqrt{x}\exp(-c\sqrt{\log x})),\\
+ V_{A,\bk}(x)&=\bar\delta_{A,K}\operatorname{Li}(\sqrt{x})
+ +O_{A,K,S_q,\bk}(\sqrt{x}\exp(-c\sqrt{\log x})).
+\end{align*}
 The positive rational constants in \eqref{eq:cheb} are independent
-of the fixed prescriptions.
-All sufficiently good supporting rational primes are inert in $E$.
+of the fixed prescriptions. All sufficiently good supporting rational
+primes are inert in $E$.
 
 \smallskip
 \noindent\textup{(ii)} The height estimates \eqref{eq:h1}--\eqref{eq:h2}
-and the lifting determinant inequalities alone admit abstract
-Hermitian lattices with supporting prime count
-$\sim r^{1/r}\LL(x)$.
+and lifting determinant inequalities alone allow an abstract Hermitian
+model with supporting prime count $\sim r^{1/r}\LL(x)$. They also
+allow a model in which no fixed $c>0$ gives $p_v>cY\log Y$ for
+almost every admissible index in Theorem~\ref{thm:E}. Both models
+can have the exact leading coefficient with error $O(m^r)$.
 \end{theorem}
 
-The main results are Theorem~\ref{thm:C} for non-CM varieties and
-Theorem~\ref{thm:D}(i) for CM varieties. Together they imply
-Theorem~\ref{thm:B}, which gives Theorem~\ref{thm:A} with the empty
-list. Section~\ref{sec:count} also gives a direct non-CM proof of
-Theorem~\ref{thm:A} and the inert valuation-one case.
-Theorem~\ref{thm:D}(ii) concerns a logical limitation of the estimates. It makes
-no prediction of an upper bound for actual non-CM reductions.
+\begin{theorem}[Almost all admissible indices]\label{thm:E}
+Assume $A$ is non-CM. Let $\psi(Y)>0$ tend to zero as $Y\to\infty$.
+For all but $o(Y)$ integers $Y<m\le2Y$ with $(m,D_E)=1$ there
+exist a good place $v$ of $K$ and an $\OrderE$-stable elliptic
+subvariety $C\subset A_{\bar v}$ with
+\begin{align*}
+ p_v&>\max\{2Y,\psi(Y)Y\log Y\},&\log Nv&\ll_{A,K}Y^r\log Y,\\
+ a(C)&=um,& u&\mid\gcd(h^2,D_E).
+\end{align*}
+The same holds within every fixed family $v_q(m)=k_q\ge0$
+as in Theorem~\ref{thm:B}. No squarefreeness is required.
+For any fixed $0<\delta<1$ we may take $p_v>Y(\log Y)^{1-\delta}$.
+With $Y=c_0\LL(x)$ this gives $Nv\le x$ and
+\[
+ p_v\gg_{A,K,\delta}
+ (\log x)^{1/r}(\log\log x)^{1-1/r-\delta}.
+\]
+\end{theorem}
+
+\begin{theorem}[Distinct primes and exact degrees in the CM case]\label{thm:F}
+Assume $A$ has CM. For every prescription of Theorem~\ref{thm:B}
+there are $\gg_{A,K,S_q,\bk}\sqrt x/\log x$ pairs $(v,C_v)$
+satisfying \eqref{eq:target} at good places with $Nv\le x$,
+pairwise distinct $p_v$ and pairwise distinct $a(C_v)$, where
+\[
+ \tfrac34\sqrt x<p_v\le\sqrt x,\qquad
+ \tfrac14\sqrt x<a(C_v)\le\tfrac12\sqrt x .
+\]
+Each degree is squarefree outside $S_q$, including at two when
+$2\notin S_q$ even if $2\mid D_E$. Each curve is the image of an
+injective $\OrderE$-linear map from $A_{0,\bar w}$ for some $w\mid v$,
+of norm $m_v=a(C_v)$.
+\end{theorem}
 
 Shankar and Tang \cite{ST} studied exceptional splitting of abelian
 surfaces. Shankar, Shankar, Tang and Tayou
@@ -192,14 +235,27 @@ arithmetic modularity theorem of Howard and Madapusi Pera \cite{HMP}.
 The unitary constructions of \cite{BHKRY1,BHKRY2} explain the
 geometry of the divisors. We need no odd-discriminant restriction.
 
-There are two separate counting steps. First, a minimum shared by
-many lifting lattices costs only one global height bound. This yields
-Theorem~\ref{thm:A} and the inert valuation-one case without a
-primitive sieve. Second, rescaling the quadratic form cancels the
-index of an ideal lattice in the discriminant. This lets us remove
-both possible kernels at a split prime. Removing the remaining large
-kernels costs a convergent tail because only finitely many CM sources
-can occur. A matching argument then retains distinct actual degrees.
+Maulik and Tayou \cite[Theorem 2.5]{MT} impose a residue class on
+special endomorphisms at infinitely many reductions. In positive
+characteristic Huang \cite[Theorem 1.4]{Huang} treats a prescribed
+square class on a generically ordinary curve in a GSpin Shimura
+variety. Jiang and Shankar \cite{JS} prove an $S$-integrality
+theorem there for increasing sequences of prime-to-characteristic
+indices. Here the index must also control the degree on the image
+after all kernels have been removed at the unramified primes.
+
+Sections~\ref{sec:spin}--\ref{sec:mass} compare lifting lengths
+and isolate a one-sided estimate valid at every index.
+Sections~\ref{sec:local}--\ref{sec:count} bound the cost of discarding
+small supporting primes by grouping layers with the same minimum.
+In Section~\ref{sec:sieve} a finite family of lattices controls all
+prime-ideal kernels. A positive proportion suffices for the matching
+in Theorem~\ref{thm:C}, whereas Theorem~\ref{thm:E} needs a vanishing
+exceptional proportion. In the CM case Section~\ref{sec:mono} counts
+all supporting primes and Section~\ref{sec:cm} sieves maps at
+complex-conjugation primes. Appendix~\ref{sec:model} proves the two
+limitations in Theorem~\ref{thm:D}(ii). They concern deductions from
+estimates and leave the corresponding geometric improvements open.
 
 \subsection{Notation and conventions}
 \begin{center}
@@ -217,7 +273,7 @@ $a(C),\ a(C)^2$ & line-bundle and polarization morphism degrees\\
 $D_{w,s},\ \Lambda_{w,s}$ & Hom and special endomorphism lattices at depth $s$\\
 $I_w(m),\ I(m)$ & weighted local length and sum over finite places\\
 $A_{w,s},\ \Delta_j$ & least positive norm and product of first $j$ minima\\
-$\fa,\ d,\ \mu_E$ & integral ideal, absolute norm and ideal M\"obius function\\
+$\fa,\ d$ & integral ideal and absolute norm\\
 $P,\ P_{\bk}$ & $\prod_{q\in S_q}q$ and $\prod_{q\in S_q}q^{k_q}$\\
 \hline
 \end{tabular}
@@ -513,8 +569,12 @@ or degree, push the point down to the full Clifford stabilizer
  K^{\rm max}(L)=\GSpin(V)(\mathbb A_f)\cap
                      C(L\otimes\widehat\Z)^\times .
 \]
-We do this for every source and every scaled lattice below, using
-its own maximal lattice and form. At this level maximality gives
+Repeat this for each source $C_j$ and each maximal integral
+enlargement of its Betti lattice $L_{B,j}=\Hom_{\OrderE}(P_j,P_A)$,
+where $P_j=H_1(C_j(\C),\Z)$. There are finitely many since
+$L_{B,j}^\vee/L_{B,j}$ has order $D_E^n$. This includes all the
+marked lattices of Section~\ref{sec:sieve}.
+At this level maximality gives
 the model of \cite{HMP} over $\Z$, whereas smaller levels can
 require localization. Apply the interior extension and abelian
 scheme of \cite[Proposition 2.1]{SSTT} there to obtain
@@ -531,11 +591,12 @@ over $F$. Write $\cA_0,\cA$ for the abelian schemes, and use
 $\mathcal C_j$ for the other sources. Take $S$ to contain the
 prime divisors of
 \[
- 2D_E\,|\disc F|\,\prod_j h_j
+ 2D_E\,|\disc F|
 \]
 and all primes of bad reduction of the original data, auxiliary
 level, and denominators of the comparison maps for all $j$.
-Here $h_1=h$. More precisely, include the denominators of $j_{0,j}$,
+Every enlargement index is supported on $D_E$. Include, for
+each marking, the denominators of $j_{0,j}$,
 $\pi_{1,j}$ and of the filtered de Rham isomorphisms and their
 inverses on integral bundles. Only finitely many primes occur,
 since the bundles and their filtration steps are locally free on
@@ -558,32 +619,64 @@ with $u^2=Q(u)\id$ by \cite[Proposition 4.5.4]{AGHMP}.
 For $p\notin S$ we have $R_w=W(\overline{\F}_p)$ and
 $\varpi_w=p$.
 
-\begin{proposition}[Integral extraction]\label{prop:comparison}
-At $p\notin S$ the map $\mathcal T$ identifies the rational
-first layers isometrically. In this identification, for $s\ge1$,
-\begin{equation}\label{eq:sandwich}
- D_{w,s}\subseteq\Lambda_{w,s}\subseteq h^{-1}D_{w,s}.
-\end{equation}
-For $f\in\Lambda_{w,1}$ one has
-$f\in\Lambda_{w,s}\Longleftrightarrow hf\in D_{w,s}$.
-For $f\in D_{w,1}$ the two tests at depth $s$ agree on $f$ itself.
-\end{proposition}
+At such a place write $W=R_w$, $\mathbb D_0=H^1_{\rm cris}
+(A_{0,\bar w}/W)$ and $\mathbb D_A=H^1_{\rm cris}(A_{\bar w}/W)$.
+Use the Hodge filtrations of the given lifts. To express a homology map $f$
+on contravariant cohomology use $(f^\dagger)^*$, by principal
+duality. Write $\mathbb L_{\mathrm{cris},w}$ for the evaluation
+of the standard crystal.
 
+\begin{lemma}[Integral crystalline extraction]\label{lem:cris}
+For $p\notin S$ extraction gives an isometry of filtered integral
+$W$-modules
+\[
+ \mathbb L_{\mathrm{cris},w}\xrightarrow{\sim}
+ \underline{\Hom}_{\OrderE\otimes W}(\mathbb D_0,\mathbb D_A).
+\]
+After inverting $p$ it intertwines Frobenius with
+$X\mapsto F_A X F_0^{-1}$.
+\end{lemma}
+\begin{proof}
+The exterior construction \eqref{eq:block} identifies the Betti
+standard summand with the full Hom space. Dualizing with the
+polarizations cancels the two Tate twists and carries the norm
+to the adjoint norm. In particular on cohomology the two outside
+maps in the extraction are $(j_0^\dagger)^*$ and $(\pi_1^\dagger)^*$
+in the forward order. The intermediate dualities cancel in the
+composition. On the regular module the adjoint of left multiplication
+by a vector $v$ is left multiplication by $v^*=v$, directly from
+the trace pairing on $u^*u'\alpha$. Thus this convention preserves the
+standard vector. Include the denominators of these quasi-maps
+and the spin polarization inverse in $S$. The equalities of forms
+and of filtered spaces descend by complex comparison. Both directions
+and their restrictions to every filtration step extend integrally
+after the simultaneous denominator clearing in the definition of $S$.
+
+At this self-dual hyperspecial prime, \cite[Propositions
+4.2.4--4.2.5]{AGHMP} identify the standard direct summand of the
+integral endomorphism crystal on the lift with the de Rham summand.
+Extend integral multiples of $j_0,\pi_1$ over the good trait.
+Functoriality of crystalline--de Rham comparison identifies their
+specialized action on evaluation with the integral filtered map
+just obtained, since the cleared denominators are units at $p$.
+Specialized algebraic maps commute with Frobenius and the standard
+summand is stable in the isogeny category. This gives the asserted
+rational intertwining before taking any invariants. Integrality
+here concerns the underlying crystal and its lattice. Inverting
+$F_0$ can introduce a denominator on the full internal Hom.
+\end{proof}
+
+\begin{lemma}[Rational special and actual Hom vectors]\label{lem:rational}
+At $p\notin S$, extraction induces an isometry
+$\Lambda_{w,1}\otimes\Q\simeq D_{w,1}\otimes\Q$.
+\end{lemma}
 \begin{proof}
 Specialize the quasi-homomorphisms by extending integral multiples
 over the good trait. Smooth proper base change for $\ell\ne p$
 identifies their action on the standard summand with \eqref{eq:ell},
 including the pairings. The target is $E$-linear by faithfulness
-of the Tate realization. At $p$, evaluate the crystalline realization
-on the given smooth lift over $R_w$. Crystalline--de Rham comparison
-for a smooth proper lift identifies evaluation with its de Rham
-module and identifies the standard tensors by the spin integral
-model at hyperspecial level. Functoriality identifies extraction
-with the filtered map just constructed. It is integral with integral
-inverse by the choice of $S$. It commutes with crystalline Frobenius
-on isocrystals because it is induced by specialized morphisms and
-the standard subcrystal is Frobenius stable. These arguments compare
-maps on the ambient modules before taking any fixed vectors.
+of the Tate realization. The ambient isometry makes extraction
+injective on rational special endomorphisms.
 
 For clarity we give the surjectivity argument. Over a sufficiently
 large finite residue extension all geometric homomorphisms, including
@@ -613,7 +706,7 @@ the $F$-fixed part over $\Q_p$. Taking divisible multiples of
 $a$ gives precisely the eventual crystalline dimension.
 
 The special-endomorphism Tate theorem of Madapusi Pera
-\cite[arXiv v3, Assumption 5.2 and Theorem 5.4, published
+\cite[arXiv v3, Assumption 5.2 and Theorem 5.4, published in \emph{Invent. Math.} 201,
 Assumption 6.2 and Theorem 6.4]{MPK3}, in the form
 of \cite[\S2.5]{SSTT}, identifies
 the eventual Frobenius invariants of the standard space with
@@ -627,7 +720,25 @@ $\mathcal T$ by construction. Hence the rational injection is
 surjective by dimension, and equality of norms follows from the
 ambient isometry. This step supplies an actual rational special
 endomorphism for every geometric rational Hom vector.
+\end{proof}
 
+\begin{proposition}[Integral and lifting characterization]\label{prop:comparison}
+In the rational identification of Lemma~\ref{lem:rational}, for
+$p\notin S$ and $s\ge1$ we have
+\begin{equation}\tag{E.1}\label{eq:exact}
+ \Lambda_{w,s}(L)=\{x\in h^{-1}D_{w,s}:
+                x_\ell\in L_\ell\ \text{for every }\ell\mid h\}.
+\end{equation}
+Here $x_\ell$ uses the common Betti marking. In particular
+\begin{equation}\label{eq:sandwich}
+ D_{w,s}\subseteq\Lambda_{w,s}\subseteq h^{-1}D_{w,s}.
+\end{equation}
+For $f\in\Lambda_{w,1}$ one has
+$f\in\Lambda_{w,s}\Longleftrightarrow hf\in D_{w,s}$.
+For $f\in D_{w,1}$ the two tests at depth $s$ agree on $f$ itself.
+\end{proposition}
+
+\begin{proof}
 For either kind of map, integrality can now be tested on all Tate
 modules and the integral Dieudonn\'e module at $p$. In fact if
 $Nu$ is a morphism and $u$ preserves these lattices, $Nu$ kills
@@ -641,8 +752,13 @@ in the standard lattices. At $\ell\ne p$ these tests are exactly
 membership in $L_{B,\ell}$ and $L_\ell$ in the common marking,
 by evaluation at $1$ on the Clifford side. At $p$ the tests agree
 by the integral crystalline comparison and the direct summand
-property at the self-dual prime. This proves both inclusions
-at depth one by \eqref{eq:index}.
+property at the self-dual prime (Lemma~\ref{lem:cris}).
+Thus an integral special vector becomes an actual map after
+multiplication by $h$, by \eqref{eq:index}. Conversely, given
+$hx\in D_{w,1}$, the rational special endomorphism supplied by
+Lemma~\ref{lem:rational} for $x$ is integral at $p$ and at every
+$\ell\nmid h$ since $h$ is a unit there. The remaining tests are
+precisely those in \eqref{eq:exact}. Every actual map passes them.
 
 Finally Grothendieck--Messing theory \cite{Messing} with the
 Serre--Tate equivalence tests lifting an existing homomorphism by
@@ -656,11 +772,13 @@ $\Fil^0$ perpendicular to $\Fil^1$. Splitting the flag locally
 by the Hodge cocharacter gives this description integrally.
 The divided powers are justified in Section~\ref{sec:local}.
 Extraction identifies these tests, and $h$ is a $p$-unit.
-For an initial special endomorphism the first-layer inclusion
-ensures that $hf$ already exists as a homomorphism. For an initial
-homomorphism the reverse first-layer inclusion supplies the special
-endomorphism. Applying the tests in these two cases gives all the
-assertions. There is no lifting assertion for a bare rational vector.
+Thus a first-layer special vector lifts exactly when its multiple
+by $h$ lifts as an actual map. Conversely $hx\in D_{w,s}$ and the
+tests at $\ell\mid h$ first give $x\in\Lambda_{w,1}$, then its
+lift. For an actual first-layer map, multiplying by the unit $h$
+does not change the filtration test. This proves \eqref{eq:exact}
+and \eqref{eq:sandwich} at all depths. The same proof works with
+$C_j$ and any of the chosen enlargements using its own index.
 \end{proof}
 
 \section{Finite intersections and their leading term}\label{sec:mass}
@@ -670,6 +788,13 @@ in this section apply separately to the other sources and to
 each of the finitely many maximal lattices constructed in
 Section~\ref{sec:sieve}. We use the numbering of \cite{HMP} in
 version 2 and of \cite{SSTT} in version 3.
+
+The hypothesis on the period in \cite[Introduction, footnote 3,
+and \S5]{SSTT} is weak Hodge-genericity. It asks that the point
+avoid all special divisors. A maximal Mumford--Tate group is
+unnecessary. Section~\ref{sec:spin} proves this avoidance at every
+embedding even for geometrically simple CM varieties. Thus in
+particular the global upper bound below applies in Section~\ref{sec:cm}.
 
 \subsection{Branches and signs}
 For positive integers $m$ set
@@ -762,7 +887,7 @@ precision, giving $\ell^{-2r}\alpha_\ell(L,m/\ell^2)$.
 Iteration proves \eqref{eq:R}.
 
 For the normalization in \eqref{eq:coeff} use
-\raggedright\cite[Theorem 2.3]{BruDiv} and \cite[(3.4)]{SSTT}. The sign is
+\cite[Theorem 2.3]{BruDiv} and \cite[(3.4)]{SSTT}. The sign is
 $(-1)^{2/2}$ and the factor two comes from the constant vector.
 Away from twice the lattice level the divisor sum divided by the
 Dirichlet $L$-value gives \eqref{eq:R}, using the character of
@@ -857,31 +982,41 @@ Only a common positive $\kappa$ enters the sieve. Neither passing
 to a marked point nor changing the lattice inserts a degree of a
 cover in the branch count \eqref{eq:I}.
 
+Write $I_L(m)=I(m)$ to specify the marking and set
+$\mathcal M_L(m)=\kappa d_F(-c_L(m))\log m$.
+
 \begin{proposition}[Height bounds]\label{prop:height}
 For a set $\mathcal E$ of dyadic cardinality at most $Y^{o(1)}$,
 \begin{align}
  0\le I(m)&\ll_F m^r\log(2m) &&(m\ge1),\tag{H1}\label{eq:h1}\\
- I(m)&=\kappa d_F(-c_L(m))\log m+o_F(m^r\log m)
+ I_L(m)&\le\mathcal M_L(m)+o_F(m^r\log m)
+               &&(m\to\infty),\tag{E.3}\label{eq:upper}\\
+ I_L(m)&=\mathcal M_L(m)+o_F(m^r\log m)
           &&(m\notin\mathcal E).\tag{H2}\label{eq:h2}
 \end{align}
 \end{proposition}
 \begin{proof}
-Nonnegativity of $A(m,z)$ in \eqref{eq:green} gives a lower bound
-$-O_F(m^r\log(2m))$ for each Green function. Subtract in
-\eqref{eq:kappa} and apply \eqref{eq:arith} to get \eqref{eq:h1}.
-Off the union over embeddings the $A$ terms are all lower order,
-giving \eqref{eq:h2}. For finitely many lattices evaluated at
-$m/d$ delete also $d\mathcal E_{z,L'}$ for each associated
-embedding and lattice $L'$. For fixed $d$ the corresponding
-interval is $(Y/d,2Y/d]$, so the finite union still satisfies the
-same dyadic bound. The logarithm thus comes from the finite degree
-after subtracting the Green functions.
+By Lemma~\ref{lem:coeff} every positive integer is represented.
+Thus \cite[Theorem 5.7]{SSTT} gives \eqref{eq:green} for every
+$m$, including $m\in\mathcal E$. The odd-$b$ qualification in
+their Proposition 5.2 is inapplicable. Equations
+\eqref{eq:arith} and \eqref{eq:kappa} give
+\[
+ I_L(m)=\mathcal M_L(m)-\kappa\sum_\sigma A(m,z_\sigma)
+              +o_F(m^r\log m)+O_F(m^r).
+\]
+Dropping the nonpositive sum proves \eqref{eq:upper}, with a
+nonnegative error majorant tending to zero after division by
+$m^r\log m$. This implies \eqref{eq:h1} by \eqref{eq:coeff} and
+enlarging the constant for bounded $m$. Only for \eqref{eq:h2}
+do we use \cite[Theorem 6.1]{SSTT}, taking the union of the
+exceptional sets over embeddings. The bounds are uniform over
+our finite list of marked lattices by taking maxima and finite unions.
 \end{proof}
 
 \subsection{Sampling}
-Let $D_0$ be a fixed positive integer divisible by all primes in $S$ and
-prime to $P$. With the union of exceptional sets appropriate to
-the application define
+Put $P=\prod_{q\in S_q}q$. Fix $D_0$ divisible by $D_E$ and
+prime to $P$. Define
 \[
  \cA(Y)=\{m=P_{\bk}t\in(Y,2Y]:t\text{ squarefree},
                \ (t,PD_0)=1,\ m\notin\mathcal E\}.
@@ -891,13 +1026,13 @@ Writing $\phi$ for Euler's function, we obtain
  |\cA(Y)|&=\frac{Y}{P_{\bk}}\frac{\phi(PD_0)}{PD_0}
    \prod_{\ell\nmid PD_0}(1-\ell^{-2})
    \notag\\
- &\qquad{}+O_{P,P_{\bk},D_0}(\sqrt Y)+O_F(Y^{o(1)}),\label{eq:sample}\\
- \sum_{m\in\cA(Y)}I(m)&\gg_{F,P,P_{\bk},D_0}Y^{r+1}\log Y .
+ &\qquad{}+O_{S_q,\bk,D_0}(\sqrt Y)+O_F(Y^{o(1)}),\label{eq:sample}\\
+ \sum_{m\in\cA(Y)}I(m)&\gg_{F,S_q,\bk,D_0}Y^{r+1}\log Y .
  \tag{H3}\label{eq:h3}
 \end{align}
 Indeed insert $\sum_{d^2\mid t}\mu(d)$ and count the remaining
 multiples prime to $PD_0$ by inclusion-exclusion. Each
-$d\le\sqrt{2Y/P_{\bk}}$ prime to $PD_0$ contributes the interval
+$d^2 P_{\bk}\le 2Y$ prime to $PD_0$ contributes the interval
 length times $\phi(PD_0)/(PD_0d^2)$ with error $O_{PD_0}(1)$
 before the M\"obius sign. Extending the sum costs $O(\sqrt Y)$.
 Now apply \eqref{eq:coeff} and \eqref{eq:h2}. The empty set of
@@ -1043,6 +1178,14 @@ The first layer gives one power of $p$ and the gain over $s$
 starts in the second layer.
 \end{proof}
 
+For the classical local Hermitian space of special homomorphisms
+and the odd determinant valuation see \cite[\S3 and (4.2)]{KRI}.
+For the global fundamental matrix see \cite[Definition 2.8]{KRII}.
+The main theorems only need $p^s\mid\det T$. Proposition~\ref{prop:det}
+gives the sharper $p^{2s-1}\mid\det T$. Indeed replacing $2s-1$
+by $s$ throughout the full-span bound below would still give
+$\sum_{s\ge1}p^{-s}=1/(p-1)\ll1/p$ in Section~\ref{sec:count}.
+
 \subsection{An independent orthogonal bound}
 Let $\lambda_i$ denote the successive minima for $\sqrt Q$ and
 $\Delta_j=\prod_{i\le j}\lambda_i$ in the relevant lattice.
@@ -1183,6 +1326,11 @@ In particular for CM $A$ this field is the CM field $M$ of degree
 $2n$. No minimality assumption on $D_A$ is required.
 
 \subsection{The non-CM case}
+Hui \cite[Theorems 1.1--1.2]{Hui} proves density zero and
+quantitative bounds for supersingular places of non-CM abelian
+varieties. Here a place of norm $p^f$ for any $f$ affects the
+sum already at $p$. We give the induction argument over $\Q$
+to include every residue degree.
 Write $\Sigma$ for rational primes outside $S$ with $t_w=n$ for
 some $w\mid p$. We show
 \begin{equation}\tag{SS}\label{eq:ss}
@@ -1291,7 +1439,7 @@ is bounded by $\epsilon\int^T dt/t$ for arbitrary $\epsilon>0$.
 \end{proof}
 
 \subsection{CM reductions}
-We recall the slope calculation for use twice. Work after defining
+We recall the orbit formula of Blake \cite[Theorem 1.2]{Blake}. Work after defining
 the CM action and away from the conductor and discriminant. The
 crystal splits over Witt vectors by embeddings of $M$ into rank-one
 lines, since the generic homology has rank one over $M$ and the
@@ -1308,7 +1456,8 @@ case of \cite[Theorem 1.1]{Sugiyama}. Passing to a maximal-order
 isogenous model, if needed, preserves the slopes.
 
 \begin{proof}[Proof of Theorem~\ref{thm:D}(i)]
-Outside the finite exclusions let $v\mid p$ be supersingular.
+Exclude also $p\in S_q$ and primes ramified in the Galois field
+used below. Outside the finite exclusions let $v\mid p$ be supersingular.
 Then $p$ is inert, since at a split prime the two parts of height
 $n$ with slopes $1/2$ would have equal dimensions, contrary to
 the signature. Choose $w$
@@ -1404,14 +1553,32 @@ positivity of both rational constants. Enlarging $L$ pulls these
 weights back along a surjection of finite groups, preserving
 their averages.
 
-For degree two the cutoff is $p\le\sqrt x$. Chebotarev applied
-class by class with weights $\mathbf1_{\mathcal C}$ and $d_2$
-gives respectively $\delta_{A,K}$ and $\bar\delta_{A,K}$ times
-$\operatorname{Li}(\sqrt x)\sim2\sqrt x/\log x$ as main terms.
-Places of degree at least three add at most
-$[K:\Q]\pi(x^{1/3})=o(\sqrt x/\log x)$ to either count, even
-before removing repeated primes. The finitely many exclusions
-cost $O(1)$.
+For a conjugacy class $\mathcal D\subset G$, write
+$\pi_{\mathcal D}(U)$ for its unramified prime count up to $U$.
+Serre \cite[\S2.2, Th\'eor\`eme 2, (10)--(11)]{Serre} gives
+the unconditional effective Chebotarev estimate
+\[
+ \pi_{\mathcal D}(U)=\frac{|\mathcal D|}{|G|}\operatorname{Li}(U)
+ +O_L\bigl(\operatorname{Li}(U^\beta)+
+                 U\exp(-c_L\sqrt{\log U})\bigr)
+\]
+for large $U$, omitting the first error term unless $\zeta_L$
+has an exceptional real zero $\beta$. For fixed $L$ and $\beta<1$,
+$U^{\beta-1}\exp(c_L\sqrt{\log U})\to0$, so this possible Siegel
+zero term is absorbed. For an explicit effective threshold one
+should retain it unless the gap $1-\beta$ is bounded explicitly.
+
+Take $U=\sqrt x$ and sum over classes with the two weights
+$\mathbf1_{\mathcal C}$ and $d_2$. The main terms are as in
+Theorem~\ref{thm:D}(i) by \eqref{eq:cheb}. Even counting repeated
+primes, the additional places of degree at least three cost at
+most $[K:\Q]\pi(x^{1/3})$. This and the $O(1)$ exclusions are
+$o(\sqrt x\exp(-c\sqrt{\log x}))$ for any fixed $c>0$.
+Taking $0<c<c_L/\sqrt2$ proves both formulas. In particular
+$\operatorname{Li}(\sqrt x)\sim2\sqrt x/\log x$, and discarding
+$p\le c'Y\log Y$ for fixed $c'>0$, $Y=c_0\LL(x)$, costs only
+$O(Y)$ primes. This proves Theorems~\ref{thm:A} and \ref{thm:B}
+in the CM case with \eqref{eq:largep}.
 \end{proof}
 
 \subsection{A warning on ordinarity over the original field}
@@ -1464,15 +1631,17 @@ subcollection has no repeated occurrence beyond those already
 indexed by the depth. We may exclude any fixed finite set of
 places containing those over $S$.
 
-\begin{proposition}\label{prop:count}
-Suppose a subcollection has weight at least $cY^{r+1}\log Y$
-for a fixed $c>0$ and all sufficiently large $Y$. After deleting
-the fixed places, one can retain weight at least
-$(c/2)Y^{r+1}\log Y$ at places over $p>2Y$, with weight
-$O_{F,c}(Y^r\log Y)$ at any one place and $O_F(Y^r\log Y)$
-at any one norm. Every occurring place satisfies
-$\log Nw\ll_F Y^r\log Y$.
-\end{proposition}
+\subsection{The cost of deletions}
+Put $W_Y=Y^{r+1}\log Y$. For fixed $B_0\ge2$ delete the fixed
+places, full-span layers, layers of least norm at most $Y/B_0$
+and finally all remaining places above $p\le P_0$. The cost is
+\begin{equation}\label{eq:loss}
+ o_F(W_Y)+O_F(B_0^{-1}W_Y)
+          +O_F(B_0^r\pi(P_0)Y^r\log Y),
+\end{equation}
+where the first error may depend on the fixed exclusions.
+Every retained rational prime carries $O_F(B_0^rY^r\log Y)$ weight.
+
 \begin{proof}
 The fixed places cost $o(Y^{r+1}\log Y)$ by Lemma~\ref{lem:fixed}.
 Classify layers as in the proof of Lemma~\ref{lem:ball}, using
@@ -1504,8 +1673,7 @@ For fixed $B_0\ge2$ the layers with $a\le Y/B_0$ therefore cost
  &\ll_F B_0^{-1}Y^{r+1}\log Y .
 \end{align*}
 This applies the height estimate once for each minimum across
-all places. Fix $B_0$ large enough to make this at most
-$(c/4)Y^{r+1}\log Y$ and delete these layers.
+all places. Delete these layers.
 
 Each remaining layer has $O_F(B_0^r)$ vectors. At the deepest
 active layer $s_w$ both signs of a shortest vector occur in
@@ -1514,33 +1682,59 @@ every earlier layer of the original lattice chain. Thus
  2s_w\log Nw\le I(A_{w,s_w})\ll_F Y^r\log Y
 \]
 since $A_{w,s_w}\le2Y$. Existence of a last layer follows already
-from finiteness in \eqref{eq:I}. This gives the asserted bound
-per place. At this stage the places over $p\le2Y$ cost
-\[
- O_{F,c}\bigl(\pi(2Y)Y^r\log Y\bigr)=O_{F,c}(Y^{r+1}),
-\]
-by the prime number theorem and bounded multiplicity. The order of
-the deletions matters for this estimate. Finally every norm
-contributes at most $I(m)\ll_F Y^r\log Y$ by \eqref{eq:h1}, and
-a single occurrence at $w$ contributes $\log Nw$. Combining the
-losses proves the proposition.
+from finiteness in \eqref{eq:I}. Thus the remaining weight at $w$
+is $O_F(B_0^rY^r\log Y)$. At most $d_F$ places lie above a given
+prime, proving the last term of \eqref{eq:loss}. Independently
+of the deletions, \eqref{eq:h1} bounds the weight at each norm
+by $O_F(Y^r\log Y)$, and one occurrence already contributes
+$\log Nw$. In particular every occurring place satisfies
+$\log Nw\ll_{A,K}Y^r\log Y$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:A} and the inert
-valuation-one case of Theorem~\ref{thm:B}]
-Take $S_q$ empty or entirely inert with all $k_q=1$. Use every
-occurrence with $m\in\cA(Y)$ from \eqref{eq:h3}. Exclude also
-the primes in $S_q$. Proposition~\ref{prop:count} gives $\gg Y$
-distinct places by division by the per-place bound. At each choose
-one vector $u$ and set $f=h\mathcal T(u)$. This is an actual
-homomorphism by Proposition~\ref{prop:comparison}, with
+\subsection{Two supporting-prime cutoffs}
+\begin{lemma}[Positive mass]\label{prop:count}
+If the incoming weight is at least $\gamma W_Y$ for a fixed
+$\gamma>0$, we may retain at least $\gamma W_Y/2$ over primes
+$p>cY\log Y$ for some $c=c(A,K,\gamma)>0$, with incident weight
+$O_{F,\gamma}(Y^r\log Y)$ at each prime and each norm.
+\end{lemma}
+\begin{proof}
+Choose $B_0$ to make the second term of \eqref{eq:loss} at most
+$\gamma W_Y/8$. For fixed $c>0$, $\pi(cY\log Y)\sim cY$.
+Choose $c$ so small in terms of this $B_0$ and $\gamma$ that
+the last term is at most $\gamma W_Y/4$ for large $Y$.
+The first term is then at most $\gamma W_Y/8$.
+\end{proof}
+
+\begin{lemma}[Density one]\label{lem:density}
+For any $\psi(Y)>0$ tending to zero, occurrences at fixed places
+or above $p\le P(Y)=\max\{2Y,\psi(Y)Y\log Y\}$ cost $o(W_Y)$.
+\end{lemma}
+\begin{proof}
+The prime number theorem gives $\pi(P(Y))\ll P(Y)/\log Y=o(Y)$.
+The stated loss is bounded by \eqref{eq:loss} for every fixed
+$B_0$. Divide by $W_Y$, take the limsup in $Y$ and then let
+$B_0\to\infty$. With $P_0=cY\log Y$ the last normalized bound
+would instead be $O_F(B_0^r c)$, allowing $c$ to depend on a
+desired exceptional proportion. Appendix~\ref{sec:model} explains
+why the order of these quantifiers matters.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} and the inert case $k_q=1$
+of Theorem~\ref{thm:B}]
+Let $S_q$ be empty or consist of inert primes with $k_q=1$.
+In \eqref{eq:h3} use every occurrence with $m\in\cA(Y)$ and exclude
+the primes in $S_q$. Dividing by the bound per prime in
+Lemma~\ref{prop:count} gives $\gg Y$ distinct primes $p>cY\log Y$.
+At each prime choose a vector $u$. Proposition~\ref{prop:comparison}
+gives an actual homomorphism $f=h\mathcal T(u)$ satisfying
 \[
  h^2m=Q(f)=d_f a(C).
 \]
 For every prescribed prime $q$ we have $q\nmid h$, $v_q(m)=1$
 and $v_q(d_f)\in2\Z_{\ge0}$ by Lemma~\ref{lem:kernel}. Hence
 $v_q(a(C))=1$ simultaneously. This proves the local assertion
-without any comparison of scaled lattices.
+without a kernel sieve.
 
 Choose $Y=c_0\LL(x)$ with a sufficiently small fixed $c_0>0$.
 Since $Y^r\log Y\sim(c_0^r/r)\log x$, the bound on $\log Nw$
@@ -1548,384 +1742,710 @@ gives $Nw\le x$. At $v=w|_K$ we have $Nv\le Nw$, and good
 reduction and geometric base change identify the pairs and the
 polarizations. There are at most $d_F$ places over each rational
 prime. Keeping one gives $\gg Y$ distinct supporting primes and
-at least as many places. The stated logarithmic corollary follows
-from $(\log x)^{1/r-c}/(\log\log x)^{1/r}\to\infty$.
+at least as many places. Since $Y\log Y\sim(c_0/r)(\log x)^{1/r}(\log\log x)^{1-1/r}$,
+we get \eqref{eq:largep}. The stated logarithmic corollary follows
+from $(\log x)^{1/r-\alpha}/(\log\log x)^{1/r}\to\infty$.
 \end{proof}
 
 \section{The primitive ideal sieve and distinct degrees}\label{sec:sieve}
 
-\subsection{Quadratic similarities}
-Fix now arbitrary $S_q,\bk$. For each ideal $\fa\mid P\OrderE$
-put $d=N\fa$ and, on $V$, define
-\begin{equation}\label{eq:scaled}
- Q_d=Q/d,\qquad
+\subsection{A finite family for arbitrary ideals}
+The congruence problem here differs from fixing a residue class as
+in \cite[Theorem 2.5]{MT}. We must exclude kernels at all unramified
+prime ideals on the actual map, with the modulus varying with the index. We first give
+two comparisons valid also in the CM case.
+
+For any nonzero integral ideal $\fa$ prime to $D_E$ put $d=N\fa$.
+In the complex ideal description the quotient by $A_0[\fa]$ has
+lattice $\fa^{-1}P_0$. Identify it with a representative $C_j$
+and fix the resulting $\OrderE$-linear isogeny
+$\pi_\fa:A_0\to C_j$. Its degree is $d$ by the index of the
+lattices. All these isogenies are defined over $F$ by
+Section~\ref{sec:spin}. Write $H_j,Q_j,B_j$ for the forms of
+Section~\ref{sec:herm} with source $C_j$, $V_j=L_{B,j}\otimes\Q$,
+and $T_\fa(y)=y\circ\pi_\fa$ on $V_j$ and on rational maps.
+Principal duality gives $\pi_\fa^\dagger\pi_\fa=[d]$, whence
+\[
+ H(T_\fa y,T_\fa z)=dH_j(y,z),\qquad Q(T_\fa y)=dQ_j(y)
+\]
+since $z^\dagger y$ is an $E$-scalar. Define
+\[
  L(\fa)_\ell=
  \begin{cases}
- \fa L_{B,\ell}&\ell\mid d,\\
- L_\ell&\ell\nmid d .
+ \fa_\ell L_{B,\ell}&\ell\mid d,\\
+ L_\ell&\ell\nmid d,
  \end{cases}
-\end{equation}
-The global module is the intersection of these conditions in $V$.
-At $q\mid d$ the following table gives the change of coordinates
-from $L_{B,q}$ and the factor by which $Q$ changes before division
-by $d$. In the split rows label $\fq$ by the first component.
-\[
-\begin{array}{c|c|c|c}
- q&\fa_q&\text{coordinates in }L(\fa)_q&q^{v_q(d)}\\ \hline
- \text{inert}&(q)&qz&q^2\\
- \text{split}&\fq&(qx,y)&q\\
- \text{split}&\bar\fq&(x,qy)&q\\
- \text{split}&(q)&(qx,qy)&q^2
-\end{array}
+ \qquad M_\fa=T_\fa^{-1}L(\fa)\subset V_j ,
 \]
-The last column follows from $Q(z)=H(z,z)$ or $Q(x,y)=x^{\mathrm T}y$.
-The remaining factor after division is a unit, so the new lattice
-is unimodular there. Elsewhere scaling by a unit preserves
-maximality. Local maximality of the original lattice follows
-from global maximality by patching a putative larger completion
-with the unchanged ones. Thus the new lattice is maximal and
+where $L(\fa)$ is the intersection of these local conditions in $V$.
+
+\begin{lemma}[Finite auxiliary lattices]\label{lem:aux}
+Each $M_\fa$ is maximal integral for $Q_j$ and
 \begin{equation}\label{eq:disc}
- [L:L(\fa)]=d^n,\qquad
- |\disc(L(\fa),Q_d)|=d^{2n}d^{-2n}|\disc L|=|\disc L|.
+ \begin{gathered}
+ L_{B,j}\subseteq M_\fa\subseteq L_{B,j}^\vee,\qquad
+ [M_\fa:L_{B,j}]=h,\\
+ |\disc M_\fa|=D_E^n/h^2=|\disc L|.
+ \end{gathered}
 \end{equation}
-This argument does not require a generator of $\fa$.
-
-Let $C_d=C(V,Q_d)$. There is a parity-preserving linear
-isomorphism $\psi:C\to C_d$ given on words by
-\begin{align*}
- \psi(v_1\cdots v_{2j})&=d^j(v_1\cdots v_{2j})_d,\\
- \psi(v_1\cdots v_{2j+1})&=d^j(v_1\cdots v_{2j+1})_d.
-\end{align*}
-Indeed replacing an adjacent $vv$ by $Q(v)$ loses one factor
-$d$ on shortening the word, precisely compensated by
-$v^2=Q(v)/d$ in the target. This works with arbitrary words on
-both sides of $vv$, hence respects the defining ideal. The
-inverse uses $1/d$. Concatenation with an even word is
-multiplicative in these factors on either side, so $\psi$ is an
-algebra isomorphism on $C^+$ and intertwines its two module
-actions. For left multiplication one obtains
-\begin{equation}\label{eq:psi}
- c_{Q_d}(v)\psi=
- \begin{cases}
- \psi c_Q(v)&\text{on }C^+,\\
- d^{-1}\psi c_Q(v)&\text{on }C^- .
- \end{cases}
-\end{equation}
-Indeed on length $2j$ both words have coefficient $d^j$,
-and on length $2j+1$ the right composition before division has
-coefficient $d^{j+1}$. In particular the images of $1,v,vv$
-are $1,v,d(vv)_d=Q(v)$. This is generally not an algebra map on
-the full Clifford algebra.
-
-The oriented orthonormal pair becomes $\sqrt d\,e_1,\sqrt d\,e_2$
-and its product is $\psi(J)$. Thus $\psi$ gives a Hodge
-isomorphism of regular modules and a quasi-isogeny of the spin
-varieties. To extract $v$ from the new standard endomorphism,
-project the input to even parity and the output to odd parity,
-conjugate back by $\psi$, and add $d$ times the conjugated other
-block. In formulas, for $U=\psi^{-1}u_d\psi$ use
-\[
- \mathcal T_d(u_d)=
- \mathcal T(\operatorname{pr}_- U\operatorname{pr}_+
-                +d\operatorname{pr}_+ U\operatorname{pr}_-).
-\]
-Parity projectors commute with $J$. Formula \eqref{eq:psi} gives
-exactly $\mathcal T_d(c_{Q_d}(v))=v$ in the original Hom marking,
-of norm $Q(v)=dQ_d(v)$. This corrects the odd-to-even factor
-before applying the exterior block.
-
-\subsection{Comparison of the sieved branches}
-There are only finitely many ideals in \eqref{eq:scaled}.
-Take one finite extension defining the new levels, points and
-quasi-isogenies and use it for \emph{every} degree, including the
-original one. Existence follows also by descent of the spin
-isogenies and the finite fibers of the map to Siegel moduli.
-Good reduction passes by isogeny. For the remainder of this
-section denote the common extension again by $F$ and let $S^*$
-contain $S\cup S_q$ and the extra primes of ramification, level
-and comparison denominators. This enlargement applies to residue
-characteristics only. In particular it imposes no new restriction
-on the already selected $q$. All $C_j$ and their comparisons are
-still defined over this one field.
-
-For a common omission of places over $S^*$ write $I_{L'}^\circ$
-for \eqref{eq:I} restricted to the remaining places. The
-unadorned $I_{L'}$ always includes the fixed places. Take either
-quantity to be zero at nonintegral arguments. Put
-$\Lambda_{w,s}(\fa)$ in the original rational Hom space via
-$\mathcal T_d$.
-
-\begin{proposition}\label{prop:scaled}
-For $p\notin S^*$ one has
-\begin{align}
- \Lambda_{w,s}(\fa)
- &=\{f\in\Lambda_{w,s}:hf\in\fa D_{w,s}\},\label{eq:primtest}\\
- I^{\rm prim}_{S_q}(m)
- &=\sum_{\fa\mid P\OrderE}\mu_E(\fa)
-                  I_{L(\fa)}^\circ(m/N\fa),\label{eq:ie}\\
- 0\le I^{\rm prim}_{S_q}(m)&\le I(m)\ll_F m^r\log(2m).\notag
-\end{align}
-Here $I^{\rm prim}_{S_q}$ counts the original occurrences outside
-$S^*$ for which $hf$ is primitive at every prime ideal above $P$.
-\end{proposition}
-\begin{proof}
-The regular-module calculation identifies the rational standard
-spaces on each realization, with the norm change just computed.
-At $w$ the same Tate comparison as in
-Proposition~\ref{prop:comparison} applies, since the rational
-representation is unchanged. For $\ell\ne p$ evaluation at the
-unit of $C(L(\fa)_\ell)$ tests integrality by
-$v\in L(\fa)_\ell$ in the original coordinates. This test uses
-the target unit even at $\ell\mid d$ where $\psi$ need not be an
-integral isomorphism. At $p$ the integral standard crystals and
-their filtered tests agree in these coordinates by \eqref{eq:psi}
-and the choice of $S^*$. Equivalently the two Clifford lattices
-are identified by $\psi$ at $p\nmid d$ in the marking, and the
-two blocks differ by units. The de Rham comparison on the good
-lift makes this true for the filtered lattices as well.
-
-It remains to translate column divisibility to divisibility in
-the global Hom lattice. For $q\in S_q$ the first-layer
-$D_{w,1}\otimes\Z_q$ is saturated in the ambient integral Hom
-module by Tate's theorem, since it is the intersection with the
-eventual fixed space. Equivalently one can divide a map killing
-the $q$-torsion through $[q]$. Also $D_{w,s}\otimes\Z_q=D_{w,1}\otimes\Z_q$ by
-\eqref{eq:obs}, which gives a $p$-power index. Saturation holds
-separately in each split idempotent. Therefore for
-$f\in\Lambda_{w,s}$, membership in $\fa L_{B,q}$ is equivalent
-to $hf\in\fa(D_{w,s}\otimes\Z_q)$ since $q\nmid h$. At all other
-primes the new test is the original one. Local membership in
-$\fa D_{w,s}$ at the primes over $P$, together with the known
-integrality of $hf$ elsewhere, is global membership, proving
-\eqref{eq:primtest}. Here the original lattice condition is essential. A vector of
-$h^{-1}D_{w,s}$ need not satisfy the $L_\ell$ test at a prime
-dividing $h$, and the auxiliary congruences do not test such
-primes.
-
-At each occurrence apply the expansion of
-$\prod_{\fq\mid P}(1-\mathbf1_{hf\in\fq D_{w,s}})$.
-Intersections give products of the distinct ideals by coprimality.
-The norm on the resulting lattice is $m/d$, necessarily integral
-if the occurrence exists. Summation proves \eqref{eq:ie},
-including depths and both signs. Nonnegativity and the upper
-bound follow from this interpretation and \eqref{eq:h1}.
-\end{proof}
-
-For complete finite degrees put
-\[
- J(m)=\sum_{\fa\mid P\OrderE}\mu_E(\fa)I_{L(\fa)}(m/N\fa).
-\]
-The difference from \eqref{eq:ie} consists of the omitted lengths.
-Lemma~\ref{lem:fixed}
-applied to each of the finitely many lattices gives
-\begin{equation}\label{eq:omit}
- \sum_{Y<m\le2Y}|J(m)-I^{\rm prim}_{S_q}(m)|
- \ll_{F,S^*}Y^{r+1}+Y^r\log^2(2Y).
-\end{equation}
-This avoids any integral pullback assertion at ramified primes
-or in residue characteristic $q$.
-
-\subsection{The local main terms}
-If $\ell\nmid d$, multiplication of a congruence by the unit $d$
-shows directly that
-\[
- \alpha_\ell((L_\ell,Q/d),m/d)=\alpha_\ell(L_\ell,m).
-\]
-For $\ell\mid d$ the table and \eqref{eq:R} give the density for
-valuation $v_\ell(m)-v_\ell(d)$, independent of the remaining
-unit. By \eqref{eq:disc} the archimedean denominator in
-\eqref{eq:coeff} stays fixed. At $m/d$ the power of the index
-contributes $d^{-r}$ and $\log(m/d)=\log m+O_{S_q}(1)$.
-The factor $\kappa d_F$ in \eqref{eq:h2} is common to all terms,
-because all degrees are taken on the same extended base. In
-particular this argument does not compare normalized heights
-over different fields.
-
-For $q\in S_q$ set $k=k_q$, $t=\epsilon_q q^{-r}$. Removing
-the unit-density factor $1-\epsilon_q q^{-n}$, the local signed
-sums define $R^{\rm prim}_k$. For $k=0$ both sums equal
-$R_0=1$ since $R_j=0$ for $j<0$. Indeed $q\nmid m$ excludes
-every kernel above $q$ by \eqref{eq:degree}, since $q\nmid h$.
-For $k\ge1$ we get
-\begin{align}
- R_k-q^{-2r}R_{k-2}&=1+\epsilon_q q^{-r}
-                                  &&(q\text{ inert}),\notag\\
- R_k-2q^{-r}R_{k-1}+q^{-2r}R_{k-2}&=1-q^{-r}
-                                  &&(q\text{ split}).\label{eq:localIE}
-\end{align}
-Indeed $R_k-tR_{k-1}=1$ for $k\ge0$ with the negative-index
-convention. In the inert case subtracting $t^2R_{k-2}$ leaves
-$1+t$ for $k\ge1$. In the split case apply the first difference
-twice, since the two single ideals have norm $q$ and their product
-has norm $q^2$. Directly in split coordinates there are
-$(q^n-1)(q^{n-1}-1)$ orthogonal nonzero pairs modulo $q$.
-Dividing by $q^{2n-1}$ recovers the split primitive density.
-Both factors in \eqref{eq:localIE} are positive for all $k\ge1$.
-
-Take the union of exceptional sets in Proposition~\ref{prop:height}
-with the dilations specified there. On $\cA(Y)$, \eqref{eq:h2}
-for $J(m)$ now gives
-\[
- J(m)=\kappa d_F(-c_L(m))\log m
-       \prod_{q\in S_q}\frac{R^{\rm prim}_{k_q}}{R_{k_q}}
-        +o_{F,S_q}(m^r\log m),
-\]
-where the ratio is one at every zero prescription.
-The error is uniform on this sample for fixed local data. Equations
-\eqref{eq:sample} and \eqref{eq:omit} give
-\begin{equation}\label{eq:primMass}
- \sum_{m\in\cA(Y)} I^{\rm prim}_{S_q}(m)
-       \gg_{F,S_q,\bk,D_0}Y^{r+1}\log Y.
-\end{equation}
-
-\begin{proof}[Completion of Theorem~\ref{thm:B}]
-Apply Proposition~\ref{prop:count} to \eqref{eq:primMass}. For
-each surviving $f$ take the actual map $hf$ of norm $h^2m$.
-By Proposition~\ref{prop:scaled} and the saturated column test,
-$hf$ kills no $A_0[\fq]$ over any $q\in S_q$. Lemma~\ref{lem:kernel}
-gives $v_q(d_{hf})=0$ (automatic for $k_q=0$), whence
-$v_q(a(C))=v_q(h^2m)=k_q$ by \eqref{eq:degree}. Division by the
-per-place bound, truncation and descent as in Section~\ref{sec:count}
-prove the result.
-\end{proof}
-
-\subsection{Removing the remaining large kernels}
-The extension $F$ of this section is now fixed. It depends on the
-finite ideal sieve and the $h_E$ sources, independently of the
-cutoff $T$ below. In particular Proposition~\ref{prop:comparison}
-and \eqref{eq:h1} hold for each source away from the same fixed
-exclusions, with the maximum of finitely many constants.
-
-\begin{lemma}[Rigidity of the quotient]\label{lem:quot}
-Let $p\notin S^*$, let $q\ne p$ split and let $\fq\mid q$.
-There is a fixed choice, for
-each $\fq$, of an $\OrderE$-linear isogeny $\pi_\fq:A_0\to C_j$ of
-kernel $A_0[\fq]$ over the common field. If an actual map
-$f\in D_{w,s}$ kills $A_{0,\bar w}[\fq]$, it factors uniquely
-as $g\pi_\fq$ at that depth, with
-\[
- g\in D^{(j)}_{w,s}:=\Hom_{\OrderE}(\mathcal C_j,\cA)_{R_w/(p^s)},
- \qquad Q_j(g)=Q(f)/q .
-\]
-The two maps on the special fiber have exactly
-the same lifting depths.
+Only finitely many marked lattices $(j,M_\fa)$ occur.
 \end{lemma}
 \begin{proof}
-The complex quotient has lattice $\varphi(\fq^{-1})$ in the chosen
-description of $A_0$, hence is isomorphic as a CM curve to some
-$C_j$. The resulting isogeny belongs to the Hom group already
-defined over $F$ in Section~\ref{sec:spin}. Its extension over
-$R_w$ is the quotient by the finite \'etale subgroup because the
-quotient is an abelian scheme and the generic isomorphism extends
-in both directions by the N\'eron mapping property.
+Locally the restriction of a map on $\fa^{-1}P_0$ to $P_0$
+identifies $T_\fa L_{B,j,\ell}$ with $\fa_\ell L_{B,\ell}$.
+Indeed trivialize $P_0$ and write $\fa_\ell=(\alpha)$.
+An integral map on the larger module may take its generator
+$\alpha^{-1}$ to any target vector, so takes $1$ to $\alpha$
+times that vector. At inert $\ell$ the ideal $(\ell)^e$ thus
+gives $\ell^e z$ with norm multiplier $\ell^{2e}$. At split
+$\ell$, $\fq^a\bar\fq^{\,b}$ gives $(\ell^a x,\ell^b y)$ with
+norm $\ell^{a+b}x^{\mathrm T}y$ for all $a,b\ge0$. Hence at
+$\ell\mid d$, $M_{\fa,\ell}=L_{B,j,\ell}$, unimodular for $B_j$
+even at unramified two. An integral enlargement would lie in
+its dual, so it is maximal.
 
-Over $R_w/(p^s)$ the restriction of the lifted $f$ lands in
-$\cA[q]$. A map of finite \'etale schemes over this henselian base
-is determined by its special fiber. Thus the restriction is zero,
-giving unique descent to the quotient, and the descended map is
-$\OrderE$-linear by surjectivity. Conversely any lift of $g$ composes
-to one of $f$. Equivalently the prime-to-$p$ isogeny induces an
-isomorphism of Dieudonn\'e modules respecting the lifted first
-filtration, with inverse given by the dual divided by $q$.
-Finally $\pi_\fq^*\lambda_{C_j}=q\lambda_0$ gives the norm formula.
+At $\ell\nmid d$, $T_\fa$ identifies the Betti lattices integrally,
+and $M_{\fa,\ell}=T_\fa^{-1}L_\ell$. Thus it contains $L_{B,j,\ell}$.
+For $y$ in this preimage and $z\in L_{B,j,\ell}$,
+\[
+ Q_j(y)=d^{-1}Q(T_\fa y)\in\Z_\ell,\qquad
+ B_j(y,z)=d^{-1}B(T_\fa y,T_\fa z)\in\Z_\ell .
+\]
+This proves dual membership even at $\ell\mid h$. A proper integral
+enlargement would transport to one of $L_\ell$, contradicting
+maximality by patching with $L$ at every other prime. No action
+of $\OrderE$ on $L$ is needed. The local enlargement indices
+agree with those of $L$ everywhere, both being one at $\ell\mid d$.
+Multiplication gives $h$, and the determinant changes by $h^{-2}$
+from $|\disc L_{B,j}|=D_E^n$. The finite groups
+$L_{B,j}^\vee/L_{B,j}$ have only finitely many subgroups.
 \end{proof}
 
-Take $T\ge2$ larger than every prime in $S^*\cup S_q$ and set
-\[
- D_0=\prod_{\substack{\ell\le T\\\ell\notin S_q}}\ell.
-\]
-Since $PD_0$ is the product of primes up to $T$, its totient
-ratio is at least $\prod_{j=2}^{\lfloor T\rfloor}(1-1/j)
-=1/\lfloor T\rfloor$. The other product in \eqref{eq:sample} is
-at least $1/\zeta(2)$. The coefficient in the lower bound for
-$J(m)$ is independent of $T$. Thus for some $c_*>0$ independent
-of $T$, and all $Y$ sufficiently large depending on $T$,
-\begin{equation}\label{eq:Tmass}
- \sum_{m\in\cA(Y)}I^{\rm prim}_{S_q}(m)
- \ge (c_*/T)Y^{r+1}\log Y .
+In particular the simultaneous choices of $F,S$ in
+Section~\ref{sec:spin} cover this entire family once and for all,
+independently of $m,Y,T$ and of the kernel primes. All finite
+intersections below use this same base.
+
+\subsection{Comparison at every depth}
+\begin{lemma}[Quotients and lifting]\label{lem:quot}
+Let $p\notin S$, $p\nmid d$ and $s\ge1$. With $D^{(j)}_{w,s}$
+the actual Hom lattice from $\mathcal C_j$ at depth $s$,
+\begin{equation}\tag{E.2}\label{eq:quot}
+ T_\fa D^{(j)}_{w,s}=\fa D_{w,s}.
 \end{equation}
-Apply Proposition~\ref{prop:count} with $c=c_*/T$. In particular
-the cost of $p\le2Y$ after the layer deletions is $O_{F,T}(Y^{r+1})$.
-We are left with at least half the right side of \eqref{eq:Tmass}
-and with $p\nmid h^2m$ for large $Y$.
+Under the two rational extractions one has
+\begin{equation}\label{eq:primtest}
+ T_\fa\Lambda_{w,s}(M_\fa)=
+ \{x_0\in\Lambda_{w,s}(L):hx_0\in\fa D_{w,s}\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The subgroup $\cA_0[\fa]\subset\cA_0[d]$ is finite \'etale.
+The quotient over $R_w$ identifies with $\mathcal C_j$ since the
+generic isomorphism and its inverse extend by the N\'eron property.
+A map at depth $s$ killing the special-fiber subgroup kills its
+whole lift, since its restriction lands in $\cA[d]$ and finite
+\'etale maps over this henselian base are determined on the
+special fiber. It descends uniquely to the quotient. Surjectivity
+of $\pi_\fa$ gives $\OrderE$-linearity by uniqueness. Conversely
+any lift of the descended map composes to a lift of the original. At $p$ the inverse on
+divisible groups is $d^{-1}\pi_\fa^\dagger$ and preserves the
+lifted filtrations.
 
-Write $f$ now for the actual extracted map of norm $h^2m$.
-If $q>T$ divides $d_f$, it divides the squarefree factor $t$
-of $m$, so it cannot be inert by Lemma~\ref{lem:kernel}. In the
-split case choose one of the two ideals over $q$ whose kernel
-is killed. For fixed $q,\fq,m$ and each $(w,s)$, the map from
-such occurrences to descended $g$ is injective since composition
-recovers $f$ and rational extraction is injective. By
-Lemma~\ref{lem:quot} their norms are $h^2m/q$, and their weights
-and depths are unchanged. Since
-$D^{(j)}_{w,s}\subseteq\Lambda^{(j)}_{w,s}$ directly, the sum for
-these occurrences over $w,s$ is at most
-$I^{(j)}(h^2m/q)$. There is no denominator depending on $q$.
-Including both ideals and using \eqref{eq:h1}, the total cost is
-\begin{align}
- &\ll_{A,F}\sum_{T<q\le2Y}
-       \sum_{\substack{Y<m\le2Y\\q\mid m}}
-           (h^2m/q)^r\log(2h^2m/q)\notag\\
- &\ll_{A,F} Y^{r+1}\log(2Y)\sum_{q>T}q^{-r-1}
- \ll_{A,F} T^{-r}Y^{r+1}\log(2Y).\label{eq:tail}
-\end{align}
-The inner count is at most $2Y/q$. This bound uses all norms in
-the interval, so its constants are independent of $T$ and of the
-layer cutoff. Fix $T$ sufficiently large using $r\ge2$, then let
-$Y$ grow. A positive multiple of $Y^{r+1}\log Y$ remains.
+To identify this vanishing condition, at $\ell\mid d$ the
+completion of $D_{w,1}$ is saturated in the integral Tate Hom
+module. Indeed a map zero modulo $\ell$ kills $A_0[\ell]$ and
+divides through $[\ell]$, giving injectivity modulo $\ell$.
+By \eqref{eq:obs}, $p^sD_{w,1}\subset D_{w,s}$, so the completions
+at $\ell$ agree. Saturation holds in each split component by
+applying its idempotent. On a component of ideal exponent $a$
+the kernel test is divisibility of the column by $\ell^a$,
+since the Tate source has rank one there. Saturation iterated
+$a$ times gives exactly membership in $\fa_\ell(D_{w,s}\otimes
+\Z_\ell)$. Away from $d$ there is no condition. Membership in
+the finite-index subgroup $\fa D_{w,s}$ is detected by these
+completions, proving \eqref{eq:quot}.
 
-\subsection{A matching of degrees with rational primes}
-\begin{proof}[Proof of Theorem~\ref{thm:C}]
-At a remaining occurrence the kernel degree has no prime factor
-above $T$ by \eqref{eq:tail} and none in $S_q$ by primitivity.
-At every other prime $\ell\le T$ we have $\ell\nmid m$, so
-$v_\ell(d_f)\le v_\ell(h^2)$. Consequently
-\[
- d_f\mid h^2,\qquad a(C)=u m,\quad u=h^2/d_f\mid h^2,\qquad
- Y<a(C)\le2h^2Y .
-\]
-Write $x$ locally for the rational extracted vector, so $f=hx$
-and $Q(x)=m$. At each $\ell\ne p$ the original test gives
-$x_\ell\in L_\ell\subseteq\delta^{-1}L_{B,\ell}$ by trace
-duality. Thus $\delta x$ passes all prime-to-$p$ integral Hom
-tests. At $p$ the comparison and $p\nmid h$ make $x$ integral
-there, hence also $\delta x$. The torsion criterion in the proof
-of Proposition~\ref{prop:comparison} now gives an actual
-$\OrderE$-linear map $\delta x$. Its image is $C$, since
-$[h](\delta x)=f\circ[\delta]$ and both scalar isogenies preserve
-the respective images. By \eqref{eq:degree},
-\[
- um=a(C)\mid Q(\delta x)=D_E m,\qquad u\mid\gcd(h^2,D_E).
-\]
-The sample has $(m,h)=1$, $m=P_{\bk}t$ and $(t,PD_E)=1$.
-Thus $v_q(a(C))=k_q$ even for $k_q=0$. Every odd prime occurs
-at most once in the fundamental discriminant, and for even
-$D_E$ one has $v_2(D_E)\in\{2,3\}$. Since $t$ is squarefree
-and coprime to $u$, the stated bounds follow.
-
-Form a bipartite graph of norms $m$ and places $w$. Give an edge
-the sum of the weights of all remaining occurrences at its two
-endpoints. The total is at least $c_1Y^{r+1}\log Y$. The incident
-weight at an $m$ is at most $C_1Y^r\log Y$ by \eqref{eq:h1},
-and at a $w$ at most $C_2Y^r\log Y$ by
-Proposition~\ref{prop:count}, with all parameters now fixed.
-Choose any positive edge, record one occurrence, and erase both
-endpoints and all their incident edges. Each choice removes at
-most $(C_1+C_2)Y^r\log Y$. Iteration until no edge remains gives
-at least $c_1Y/(C_1+C_2)$ disjoint pairs. Keep one per rational
-prime, losing a factor at most $d_F$. Removing all prime powers
-supported on $h$ from $a(C)$ recovers $m$ uniquely. Hence all
-$\gg Y$ retained pairs already have distinct degrees. If desired,
-one value of $u$ occurs on at least a proportion
-$1/\tau(\gcd(h^2,D_E))$, where $\tau$ counts positive divisors.
-The same choice $Y=c_0\LL(x)$ and descent as in
-Section~\ref{sec:count} finish the proof.
+For $y\in\Lambda_{w,s}(M_\fa)$ we have $hy\in D^{(j)}_{w,s}$
+by \eqref{eq:exact}. Hence $hT_\fa y\in\fa D_{w,s}$. At
+$\ell\mid h$ we have $T_\fa M_{\fa,\ell}=L_\ell$ since $(d,h)=1$,
+so \eqref{eq:exact} places $T_\fa y$ in $\Lambda_{w,s}(L)$.
+Conversely for $x_0$ on the right of \eqref{eq:primtest},
+$y=T_\fa^{-1}x_0$ has $hy\in D^{(j)}_{w,s}$ by \eqref{eq:quot}
+and passes the transported tests at every $\ell\mid h$. Apply
+\eqref{eq:exact} again. In particular $Q_j(y)=Q(x_0)/d$ is
+integral. This compares branches with both signs at each good
+depth, without comparing intersections at excluded places.
 \end{proof}
 
-\section{A Hermitian countermodel for the estimates}\label{sec:model}
+\subsection{A pointwise bound for all unramified kernels}
+Take $Y<m\le2Y$, $(m,D_E)=1$. Among occurrences with $p>2Y$
+outside $S$ call one bad if $f=h x_0$ has a kernel above any
+unramified $q$, where $x_0$ is the extracted vector of norm $m$.
+Since $p\nmid h^2m$, \eqref{eq:degree} excludes the characteristic.
+For each such $q$ the kernel contains $A_0[\fq]$ for some
+$\fq\mid q$ by Lemma~\ref{lem:kernel}. By Lemma~\ref{lem:quot}
+the weight for this ideal is at most $I_{M_\fq}(m/d)$,
+$d=N\fq$, and is zero unless $d\mid m$. The auxiliary intersection
+includes all places and has nonnegative contributions.
 
-We prove Theorem~\ref{thm:D}(ii). It is useful to distinguish
-two versions of the height information. For the two-sided order
+For $d=q^e\mid m$ put $k=v_q(m)$ and $t=\epsilon_q q^{-r}$.
+At $\ell\nmid d$, $T_\fq$ identifies the lattices and multiplying
+the norm congruence by the unit $d$ gives
+$\alpha_\ell(M_\fq,m/d)=\alpha_\ell(L,m)$, even at $\ell\mid D_E$
+and without a square condition on $d$. At $q$ use \eqref{eq:R},
+writing $R_k(t)=1+t+\cdots+t^k$. By \eqref{eq:disc} and
+\eqref{eq:coeff} the exact ratio is
+\begin{equation}\tag{E.4}\label{eq:ratio}
+ \frac{\mathcal M_{M_\fq}(m/d)}{\mathcal M_L(m)}
+ =d^{-r}\frac{R_{k-e}(t)}{R_k(t)}
+             \frac{\log(m/d)}{\log m}.
+\end{equation}
+The last factor lies in $[0,1]$. Put $u=q^{-r}\le1/4$.
+For split $q$, $t=u$ and the sum for the two ideals is at most
+$2uR_{k-1}(u)/R_k(u)\le2u$ if $k\ge1$. For inert $q$ there is
+no term when $k<2$. For $k\ge2$ and even $n$, monotonicity again
+gives a bound $u^2$. For odd $n$, the alternating sums lie in
+$[1-u,1]$, so
+\[
+ u^2\frac{R_{k-2}(-u)}{R_k(-u)}
+ \le\frac{u^2}{1-u}\le\tfrac43u^2\le2u .
+\]
+The bound $u^2$ for this coefficient fails at $n=3,q=2,k=2$,
+where $R_2(-1/4)=13/16$ and the ratio is $1/13>1/16$.
+At split two the polar form of $x^{\mathrm T}y$ is perfect modulo
+two. At inert two the character count over $\F_4/\F_2$ in
+Lemma~\ref{lem:coeff} gives the same recurrence. These are
+prime-to-characteristic tests.
+
+Let $\rho$ be the supremum of the sum of the ratios
+\eqref{eq:ratio} over unramified prime ideals of norm dividing
+$m$, as $m>1$ varies prime to $D_E$. Then
+\[
+ \rho\le2\sum_{q\ {\rm prime}}q^{-r}
+ \le2\left(\frac14+\sum_{\substack{j\ge3\\j\ {\rm odd}}}j^{-2}\right)
+ =\frac{\pi^2}{4}-\frac32<0.968<1 .
+\]
+In fact $1-\rho>0.0325$ by $\pi<355/113$.
+
+Let $K_{>T}(m)$ count bad weight involving some $q>T$.
+Uniformly by \eqref{eq:h1} and Lemma~\ref{lem:aux},
+\begin{equation}\tag{E.5}\label{eq:tail}
+ \begin{aligned}
+ K_{>T}(m)&\le
+ \sum_{\substack{q>T,\ \fq\mid q\\q\nmid D_E,\ N\fq\mid m}}
+                  I_{M_\fq}(m/N\fq)\\
+ &\ll m^r\log(2m)\sum_{q>T}(2q^{-r}+q^{-2r})
+ \ll T^{1-r}m^r\log(2m).
+ \end{aligned}
+\end{equation}
+Keeping $N\fq\mid m$ in the sum gives
+$\sum_m K_{>T}(m)\ll T^{-r}Y^{r+1}\log(2Y)$ over these indices,
+since there are at most $2Y/N\fq$ multiples.
+For $q\le T$ fixed, \eqref{eq:upper} and \eqref{eq:ratio} give
+a union bound $\rho\mathcal M_L(m)+o_T(m^r\log m)$ even when
+$m/d$ is exceptional. For total bad weight $K_{\rm bad}(m)$,
+take the limsup of the excess over $\rho\mathcal M_L(m)$ divided
+by $m^r\log m$, then send $T$ to infinity in \eqref{eq:tail}.
+This gives uniformly
+\begin{equation}\tag{E.6}\label{eq:bad}
+ K_{\rm bad}(m)\le\rho\mathcal M_L(m)+o(m^r\log m).
+\end{equation}
+
+\subsection{Passage to actual degrees}
+For any good occurrence left after the kernel deletion,
+$Q(f)=h^2m=d_f a(C)$ by \eqref{eq:degree}. All prime factors
+of $d_f$ divide $D_E$, and $(m,D_E)=1$. Therefore
+\[
+ d_f\mid h^2,\qquad a(C)=um,\qquad u=h^2/d_f .
+\]
+At $\ell\ne p$, $x_{0,\ell}\in L_\ell\subseteq\delta^{-1}L_{B,\ell}$
+by trace duality. At $p$ the map $x_0$ is integral since $p\nmid h$.
+Thus $\delta x_0$ is an actual morphism by the torsion test of
+Proposition~\ref{prop:comparison}. Its image is $C$ since
+$[h](\delta x_0)=f\circ[\delta]$ and the scalar isogenies preserve
+the respective images. Consequently
+\begin{equation}\label{eq:actual}
+ um\mid Q(\delta x_0)=D_E m,\qquad u\mid\gcd(h^2,D_E).
+\end{equation}
+This argument does not require squarefreeness.
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Write $R_Y(m)$ for the loss at fixed places or $p\le P(Y)$ in
+Lemma~\ref{lem:density}. For any fixed $\varepsilon>0$ at most
+$o(Y)$ indices have $R_Y(m)>\varepsilon Y^r\log Y$, by summing
+over the interval. Remove these and $\mathcal E$. By
+\eqref{eq:h2} and \eqref{eq:bad} the remaining primitive weight
+at each admissible $m$ is at least
+\[
+ I_L(m)-R_Y(m)-K_{\rm bad}(m)
+ \ge (1-\rho)\mathcal M_L(m)-o(m^r\log m)-\varepsilon Y^r\log Y .
+\]
+By \eqref{eq:coeff} this is $\gg Y^r\log Y$ on choosing
+$\varepsilon$ smaller than half the uniform main-term lower
+constant times $1-\rho$. Select an occurrence and use
+\eqref{eq:actual}. Descent to $v=w|_K$ as in Section~\ref{sec:count}
+preserves the geometric image and gives $\log Nv\le\log Nw
+\ll_{A,K}Y^r\log Y$. The fixed family contains
+\[
+ Y\prod_{\ell\mid D_E}(1-\ell^{-1})
+   \prod_{q\in S_q}(1-q^{-1})q^{-k_q}+O_{D_E,S_q,\bk}(1)
+\]
+indices by counting residue classes modulo the product of the
+ramified primes and the $q^{k_q+1}$. Thus the exceptional set
+has relative density zero there too. Take
+$\psi(Y)=(\log Y)^{-\delta}$ and then $Y=c_0\LL(x)$.
+The norm bound follows as before, and $\log Y\sim(\log\log x)/r$
+gives the claimed prime bound.
+\end{proof}
+
+\subsection{Matching primes and degrees}
+\begin{proof}[Proof of Theorems~\ref{thm:B} and \ref{thm:C} in the non-CM case]
+Take $\cA(Y)$ of \eqref{eq:sample} with $D_0=D_E$.
+Keep only occurrences outside $S\cup S_q$ with $p>2Y$ and
+no unramified kernel. The density-one argument just given with
+$\psi(Y)=1/\log Y$ leaves $\gg Y^r\log Y$ weight for each of
+$\gg_{A,K,S_q,\bk}Y$ sample indices. Apply Lemma~\ref{prop:count}
+to this subcollection. We obtain $\gg_{A,K,S_q,\bk}W_Y$ weight
+above $p>c_{S_q,\bk}Y\log Y$.
+
+Join rational primes $p$ to norms $m$ with edge weight the sum
+over all retained occurrences at these endpoints. Each endpoint
+has incident weight $O_{A,K,S_q,\bk}(Y^r\log Y)$. Select any
+positive edge, record one occurrence and erase both endpoints
+and all incident edges. Each selection removes at most twice
+this bound, so iteration yields $\gg_{A,K,S_q,\bk}Y$ disjoint
+pairs. By \eqref{eq:actual}, stripping the prime powers supported
+on $h$ from $a(C)$ recovers $m$ uniquely. The degrees are already
+distinct, with no loss of a factor $\tau(h^2)$.
+They lie in $(Y,2h^2Y]$ and satisfy \eqref{eq:target} also at
+$k_q=0$. Since $m=P_{\bk}t$, $(t,PD_E)=1$ and $t$ is squarefree,
+the remaining assertions follow from the odd part of a fundamental
+discriminant being squarefree and $v_2(D_E)\le3$.
+Use $Y=c_0\LL(x)$ and descend as in Section~\ref{sec:count}.
+\end{proof}
+
+\section{Exact degrees at CM primes}\label{sec:cm}
+
+We prove Theorem~\ref{thm:F}. Assume $A$ has CM by $M$, and
+write $\cO=\End(A_{\bar K})$ for its actual order. Here and
+throughout this section put $Y=\sqrt{x}/4$.
+
+\subsection{Complex-conjugation primes}
+Use the fixed Galois extension $L/\Q$ of Section~\ref{sec:mono},
+with all endomorphisms and comparison data defined over $L$.
+Let $\mathcal C_c$ be the conjugacy class of complex conjugation.
+Select the unramified primes
+\[
+ 3Y<p\le4Y,\qquad \operatorname{Frob}_p\in\mathcal C_c
+\]
+outside the fixed exclusions, including divisors of the conductor
+of $\cO$ and the discriminant of $M$. Chebotarev gives
+$\asymp_{A,K}Y/\log Y$ such primes by subtraction at the two
+endpoints. Choose one $w$ of $F$ over each $p$ and put $v=w|_K$.
+Every conjugate of complex conjugation fixes all embeddings of
+$M^+$ and exchanges the two extensions of each to $M$. Thus $p$
+splits completely in $M^+$, every prime there stays inert in $M$,
+and $p$ is inert in $E$. On embeddings of $K$ or $F$ the action
+has order two without fixed points since both contain $E$. Hence
+$Nv=Nw=p^2$. Every orbit on the embeddings of $M$ meets every
+transported type exactly once, giving supersingularity by
+\cite[Theorem 1.2]{Blake}. We compute the integral lattice directly
+without assuming a globally maximal CM order.
+
+\subsection{The geometric Hom lattice}
+Put $\mathcal D=D_{w,1}$, $O=\OrderE\otimes\Z_p$ and
+$W=W(\overline{\F}_p)$. Write $G_B$ for the trace Gram matrix
+in a $\Z$-basis of $\mathcal D$.
+
+\begin{lemma}\label{lem:volume}
+The Hermitian lattice $\mathcal D\otimes\Z_p$ has Gram matrix
+$\operatorname{diag}(u_1,\ldots,u_{n-1},pu_n)$ in a suitable
+$O$-basis, with $u_i\in\Z_p^\times$. At every other prime the
+Hermitian lattice is self-dual. In particular
+\[
+ |\det G_B|=D_E^n p^2,\qquad
+ \operatorname{covol}_B(\mathcal D)=D_E^{n/2}p,\quad
+ \operatorname{covol}_{\sqrt Q}(\mathcal D)=2^{-n}D_E^{n/2}p .
+\]
+\end{lemma}
+\begin{proof}
+The action specializes geometrically, and
+$\cO\otimes\Z_p=\cO_M\otimes\Z_p\simeq O^n$.
+Rosati on $M$ is complex conjugation by positivity, so the
+idempotents of $\cO_{M^+}\otimes\Z_p$ are self-adjoint. They
+split $A_{\bar w}[p^\infty]$ orthogonally into $n$ factors $G_i$.
+Each has height two by the rank-one CM realization and dimension
+one since the type selects one of each pair of embeddings.
+The perfect pairing restricts perfectly to each summand.
+By the signature, $n-1$ factors have the orientation of the
+source and one has the opposite orientation.
+
+Use the contravariant convention of Section~\ref{sec:local},
+ordering the two characters with the source Hodge step first.
+The two Frobenius arrows between free rank-one character components
+have valuations $(1,0)$ on the source and same-type factors,
+$(0,1)$ on the opposite factor, by the Hodge kernel modulo $p$.
+In suitable bases their operators are respectively $A_0\sigma$
+and $A_1\sigma$, where locally the symbols $A_i$ denote matrices
+\[
+ A_0=\begin{pmatrix}0&-1\\p&0\end{pmatrix},\qquad
+ A_1=\begin{pmatrix}0&-p\\1&0\end{pmatrix}.
+\]
+Indeed if $F^2 e=pv e$ on a first generator, $v\in W^\times$,
+rescale it by $t$ satisfying $\sigma^2(t)/t=-v^{-1}$.
+Modulo $p$ this is a power equation over an algebraically closed
+field. Correcting $t$ by $1+p^j b$ at step $j\ge1$ requires
+solving $b^{p^2}-b$ equal to a prescribed residue, again possible.
+Completeness gives $t$, and the second generator is $F(te)/p$
+or $F(te)$ according to the first valuation. Thus
+$A_i\sigma(A_i)=-pI$ over the geometric Witt ring. This choice
+of bases does not determine the $\F_{p^2}$-Frobenius endomorphism.
+
+The alternating matrices are unit multiples of
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+The units are in $\Z_p^\times$ since $A_i^{\mathrm T}JA_i=pJ$
+and $\langle Fx,Fy\rangle=p\sigma\langle x,y\rangle$.
+Represent a forward map by $X=(f^\dagger)^*$.
+It is diagonal $\operatorname{diag}(a,b)$ by the characters,
+and $XA_0=A_i\sigma(X)$. For the same type this reads
+$a=\sigma(b)$, $b=\sigma(a)$, giving
+\[
+ X=\operatorname{diag}(z,\bar z),\qquad Q(X)=u_i z\bar z,
+ \qquad z\in W^{\sigma^2=1}=O .
+\]
+For the opposite type $a=p\sigma(b)$, $pb=\sigma(a)$, giving
+\[
+ X=\operatorname{diag}(pz,\bar z),\qquad Q(X)=pu_n z\bar z,
+ \qquad z\in O .
+\]
+Indeed $X^{\mathrm T}JX=abJ$ and $u_i$ is the ratio of the target
+and source pairing units. In the opposite case take $b=\bar z$,
+since substitution gives $b=\sigma^2(b)$ after cancelling $p$. Compatibility with Verschiebung follows
+from $V=pF^{-1}$ rationally and torsion-freeness integrally.
+Each solution module is an $O$-line (conjugating its parameter
+if necessary for the scalar convention). Orthogonality yields the
+claimed Gram matrix for geometric divisible-group maps.
+
+For the finite-field Dieudonn\'e Hom theorem see
+\cite[Part II, Theorem 1]{WM}. To check integral passage to the
+geometric fiber directly, consider
+\[
+ \mathcal D\otimes\Z_p\longrightarrow
+ \Hom_O(A_{0,\bar w}[p^\infty],A_{\bar w}[p^\infty]).
+\]
+Both sides have $\Z_p$-rank $2n$ by Section~\ref{sec:local}
+and the computation above. The map is injective modulo $p$.
+Indeed represent a residue class by an actual map. Divisibility
+on the right forces it to kill the group scheme $A_0[p]$ and
+hence factor through $[p]$ on the source. The quotient map
+remains $\OrderE$-linear by uniqueness. This proves saturation,
+and equal ranks and Nakayama give the integral isomorphism.
+
+Over $\F_{p^2}$ the supersingular eigenvalues on both varieties
+are $p$ times roots of unity by Section~\ref{sec:mono}. Their
+degrees are bounded by $2n$, so a common bounded power kills
+the roots of unity. Semisimplicity gives the same scalar after
+that residue extension, without requiring Frobenius to be $[-p]$
+over $\F_{p^2}$. For every $\ell\ne p$, Tate's theorem
+\cite{Tate} and saturation by division through $[\ell]$ now give
+\[
+ \mathcal D\otimes\Z_\ell=
+ \Hom_{\OrderE\otimes\Z_\ell}(T_\ell A_{0,\bar w},T_\ell A_{\bar w}).
+\]
+This lattice is Hermitian self-dual by the principal pairings
+and the different calculation of Section~\ref{sec:herm}, also
+at ramified primes and two. Using local bases of the projective
+$\OrderE$-module, the trace determinant formula of
+Section~\ref{sec:local} gives valuation $n v_\ell(D_E)$ plus
+twice the local Hermitian determinant valuation, which is one
+at $p$ and zero elsewhere. This proves the determinant without
+choosing a global $\OrderE$-basis. Take the square root for $B$,
+then replace $B$ by $B/2$ in real dimension $2n$ for $\sqrt Q$.
+\end{proof}
+
+\subsection{Uniform minima and congruence counts}
+Postcomposition makes $\mathcal D\otimes\Q$ a vector space over
+$M$ since the specialized action is unital and commutes with $E$.
+Its rational dimension $2n$ makes it an $M$-line. Fix a $\Z$-basis
+$\beta_1,\ldots,\beta_{2n}$ of $\cO$, without assuming freeness
+over $\OrderE$. For any nonzero $f\in\mathcal D$, the vectors
+$\beta_i f$ are independent over $\Q$, and
+\[
+ Q(\beta_i f)\le\max_{\tau:M\hookrightarrow\C}|\tau(\beta_i)|^2 Q(f).
+\]
+Indeed the adjoint for $B$ of postcomposition by $\beta_i$ is
+postcomposition by $\bar\beta_i$. The positive self-adjoint
+product acts with eigenvalues $|\tau(\beta_i)|^2$ on the
+complexified line. Taking $f$ shortest gives
+$\lambda_{2n}\ll_A\lambda_1$. Minkowski's second theorem and
+Lemma~\ref{lem:volume} give $\prod_i\lambda_i\asymp_A p$,
+hence $\lambda_i\asymp_A p^{1/(2n)}$ uniformly.
+
+Put $R=\sqrt Y$, $\beta=(n-1)/(2n)$ and
+$V_{2n}=\pi^n/\Gamma(n+1)$. For $b\ge1$ integral and any
+translate we claim
+\begin{equation}\tag{F.1}\label{eq:annulus}
+ \begin{aligned}
+ &\#\{f\in z+b\mathcal D:Y<Q(f)\le2Y\}\\
+ &\quad=\frac{V_{2n}(2^n-1)Y^n}
+ {b^{2n}\operatorname{covol}_{\sqrt Q}(\mathcal D)}
+ +O_A\left(\left(\frac{R}{bp^{1/(2n)}}\right)^{2n-1}+1\right).
+ \end{aligned}
+\end{equation}
+Rounding coordinates in a full independent family at the last
+minimum gives covering radius $O_A(H)$, where $H=bp^{1/(2n)}$.
+The union of Voronoi cells centered in
+the annulus differs from it only within $O_A(H)$ of the two
+spheres. Subtracting ball volumes with radii enlarged and
+contracted by this thickness, truncating negative radii at zero,
+bounds the difference by $O_A(R^{2n-1}H+H^{2n})$.
+Divide by the cell volume $\asymp_A H^{2n}$ to get
+\eqref{eq:annulus}. Since $R/p^{1/(2n)}\asymp Y^\beta$, the
+whole annulus has $\asymp_A Y^{n-1}$ vectors with error
+$O_A(Y^{n-1-\beta})$ from its volume term.
+
+\subsection{Small primes, including ramified two}
+Choose $T$ above all fixed exclusions and prescribed primes.
+Take $Y$ sufficiently large that $p>T$. For $q\in S_q$ require
+$v_q(Q(f))=k_q$ and primitivity in every component. The
+constructions in Section~\ref{sec:mono} give at least one class
+modulo $q^{k_q+1}$, thus a uniform positive fraction for each
+fixed prescription. At every other unramified $q\le T$ require
+unit norm, of density $(1-q^{-1})(1-\epsilon_q q^{-n})$ by the
+finite-field count of Lemma~\ref{lem:coeff}. This forces
+primitivity.
+
+At a ramified $q$, self-duality gives vectors $v,w$ with
+$H(v,w)=1$ by rescaling a unit entry in a local Gram matrix.
+Since $Q(v+w)-Q(v)-Q(w)=2$, a unit norm exists at odd $q$.
+Require unit norm there and also at ramified two if possible.
+The alternative at two is genuine. The self-dual hyperbolic
+plane over $\Z_2[i]$ has only even norms
+$\Tr(x\bar y)$. If all norms are even, the same identity shows
+that one of $v,w,v+w$ has norm $2\bmod4$. Impose this condition
+on $f$. For a local uniformizer $\pi$, $v_2(N\pi)=1$ and
+$Q(\pi g)=N(\pi)Q(g)\in4\Z_2$. Thus the condition guarantees
+both primitivity and squarefreeness at two. Each ramified
+condition contains a full residue class modulo $q$ or $4$,
+giving a uniform lower bound. At ramified primes primitivity
+also excludes a kernel, since the rank-one Tate source over
+the local discrete valuation ring has a unique simple torsion
+submodule killed by the maximal ideal.
+
+The Chinese remainder theorem gives a fraction $\delta_T$ of
+allowed classes modulo the product of the indicated prime powers.
+Uniformly in $w$,
+\[
+ \delta_T\gg_{A,S_q,\bk}\prod_{q\le T}(1-q^{-1})\gg T^{-1/2}.
+\]
+Indeed the additional factors are bounded below in product by
+$\prod_q(1-q^{-n})>0$ apart from fixed local conditions. Include
+the factor $1/2$ and all odd integers up to $T$ in the first
+product to get a lower bound, since
+\[
+ \prod_{j=1}^J\frac{2j}{2j+1}\ge(2J+1)^{-1/2}
+\]
+by squaring and telescoping against $(2j-1)/(2j+1)$.
+For fixed $T$ the sum of errors in \eqref{eq:annulus} over these
+classes is $O_{A,T,S_q,\bk}(Y^{n-1-\beta}+1)$. Hence for $Y$
+large depending on $T$ we retain
+$\gg_{A,S_q,\bk} T^{-1/2}Y^{n-1}$ vectors at each prime.
+
+\subsection{Medium primes}
+Set $\eta=1/(8n)$. For $T<q\le Y^\eta$ the square condition
+$q^2\mid Q(f)$ occupies $O_n(q^{4n-2})$ classes modulo $q^2$.
+There are $O_n(q^{2n-1})$ nonzero isotropic reductions, each
+with $q^{2n-1}$ lifts by nonsingularity, and $q^{2n}$ lifts
+of zero. At inert $q$ a kernel forces this square condition.
+At split $q$ include also the two loci of one zero column modulo
+$q$, each occupying $q^{3n}$ classes modulo $q^2$ since it
+imposes $n$ independent linear conditions modulo $q$.
+As $3n\le4n-2$, summing \eqref{eq:annulus} with $b=q^2$ gives
+\begin{equation}\tag{F.2}\label{eq:medium}
+ \#\{\text{bad vectors at }q\}
+ \ll_A Y^{n-1}/q^2+Y^{n-1-\beta}+q^{4n-2}.
+\end{equation}
+Indeed $q^{4n-2}(q^{-2})^{2n-1}=1$ exactly in the boundary term.
+This upper bound counts the whole annulus before the small-prime
+conditions. Summing over $q$ costs at most a constant times
+\[
+ T^{-1}Y^{n-1}+Y^{n-1-\beta+\eta}+Y^{(4n-1)\eta}.
+\]
+Here $\beta-\eta=(4n-5)/(8n)>0$ and $(4n-1)\eta<1/2<n-1$.
+Thus the loss is $O_A(T^{-1}Y^{n-1})+o_A(Y^{n-1})$. Choose $T$
+large enough that the first term consumes less than half the
+small-prime lower bound, then take $Y$ sufficiently large.
+There remain $\gg_{A,S_q,\bk}Y^{n-1}$ vectors per selected prime.
+
+\subsection{Large primes and matching}
+Give each remaining vector weight $\log Nw=2\log p$. Summing
+over the chosen primes yields total weight $\gg Y^n$.
+The following losses are global. Since every actual map already
+lies in $D_{w,1}\subseteq\Lambda_{w,1}$, its full weight occurs
+in $I_L(Q(f))$, with no factor $h^2$ in the argument.
+Apply \eqref{eq:h1}, valid here by the weak Hodge-genericity
+condition in \cite[footnote 3]{SSTT}. For $q>Y^\eta$ there are
+at most $2Y/q^2$ possible norms divisible by $q^2$, so
+\[
+ W_{\rm sq}\ll\sum_{Y^\eta<q\le\sqrt{2Y}}
+       \frac{Y}{q^2}Y^{n-1}\log Y
+       \ll Y^{n-\eta}\log Y=o(Y^n).
+\]
+This covers inert kernels. For a split kernel at $q\ne p$,
+choose one of the two ideals $\fq$ killed on the source.
+Lemma~\ref{lem:quot} gives $f=g\pi_\fq$ uniquely, with
+$Q_j(g)=m/q$ for $m=Q(f)$. For a fixed ideal and norm this
+descent is injective, retaining the label $w$. The actual maps
+$g$ occur directly in the first special layer for a fixed maximal
+enlargement for $C_j$. Bound their weight by \eqref{eq:h1}
+uniformly over the finitely many sources. Allowing both ideals,
+\[
+ W_{\rm ker}\ll
+ \sum_{Y^\eta<q\le2Y}\frac{Y}{q}
+                \left(\frac Yq\right)^{n-1}\log Y
+ \ll Y^{n-(n-1)\eta}\log Y=o(Y^n).
+\]
+Finally $Q(f)\le2Y<3Y<p$ rules out a characteristic-$p$ kernel
+by \eqref{eq:degree}. All other kernel primes have been removed.
+Hence $d_f=1$, $f$ is an isomorphism onto its image, and
+$a(C)=m$ exactly. The polarization morphism has degree $m^2$.
+
+Join $p$ to $m$ with edge weight the sum over the surviving maps
+of norm $m$ at the selected $w$. Total weight is $\gg Y^n$.
+The incident weight at a prime is $O(Y^{n-1}\log Y)$ by
+\eqref{eq:annulus}, and the same bound at a norm follows from
+\eqref{eq:h1}. Selecting a positive edge and deleting all edges
+at either endpoint therefore gives by iteration
+$\gg Y/\log Y\asymp\sqrt x/\log x$ disjoint pairs. Choose one
+map on each edge. We have $Nv=p^2\le16Y^2=x$, and the geometric
+fibers at $w$ and $v$ identify after choosing a common algebraic
+closure. No descent of the individual map to the finite residue
+field is needed. The two intervals and all local conditions are
+those of Theorem~\ref{thm:F}, completing its proof.
+
+\subsection*{Software Verification}
+In version 2.0.0 the 22 Python suites pass 12805 assertions and
+detect all 31 mutations. The script \texttt{scripts/verify\_certificates.py}
+uses only the standard library. It checks finite examples of lattice
+transport, local densities, Frobenius identities, sieve bounds and
+degree matching. It also tests the Green function normalization and
+the two abstract models. These arithmetic checks and numerical examples
+do not establish the geometric comparisons or asymptotic estimates.
+
+\appendix
+\section{Standing classical inputs and normalization concordance}
+\label{sec:inputs}
+
+\subsection{Realizations}
+The classical inputs on abelian varieties are the Riemann form
+criterion, complex multiplication for elliptic curves, good
+reduction and semistable reduction, and full faithfulness up to
+isogeny on rational Hodge structures of abelian type. We use
+homology for actual maps, and contravariant first cohomology of
+the Rosati transpose for the Hodge obstruction. These choices
+give the same direction. At a good unramified prime the Tate
+theorems used in Section~\ref{sec:spin} concern, respectively,
+the standard summand of the spin endomorphisms \cite{MPK3} and
+prime-to-characteristic realizations of homomorphisms between
+the two abelian varieties \cite{Tate}.
+For \cite{MPK3}, Assumption 5.2 and Theorem 5.4 in arXiv v3
+are Assumption 6.2 and Theorem 6.4 in \emph{Invent. Math.}
+Global maximality supplies the lattice condition of arXiv
+\S3.5 at all odd primes. Section~\ref{sec:spin} checks the
+independence of dimensions. In characteristic zero the semisimplicity and
+commutant input is Faltings' theorem \cite{Faltings}. We use
+neither a Mumford--Tate conjecture nor independence of conjugates.
+
+More precisely the realization at $p$ uses contravariant
+$H^1_{\rm cris}$, Witt Frobenius $\sigma$, and $\sigma$-linear
+operators $F_i$ with $F_iV_i=V_iF_i=p$. Under principal duality
+the forward action is $X=(f^\dagger)^*$ and multiplication by
+$\alpha$ on $f$ acts by $\bar\alpha$ on $X$. On the internal
+Hom isocrystal Frobenius is $X\mapsto F_A X F_0^{-1}$, or
+$X\mapsto U_A\sigma(X)U_0^{-1}$ for $F_i=U_i\sigma$.
+The integral lattice in Lemma~\ref{lem:cris} consists of
+$\OrderE\otimes W$-linear maps of the underlying modules.
+Only the rational operator is asserted to act on the isocrystal.
+Integral fixed maps satisfy $X F_0=F_A X$ and hence commute
+also with Verschiebung. The finite-field comparison at $p$ is
+\cite[Part II, Theorem 1]{WM}.
+
+\subsection{Normalization concordance}
+\begin{center}
+\begin{tabular}{@{}p{.32\textwidth}p{.64\textwidth}@{}}
+\hline
+Input & Convention used here\\
+\hline
+\cite[\S2.1]{BHKRY1} &
+$H(x,y)=y^\dagger x$, $B=\Tr H$, $Q=B(x,x)/2$.
+The different intervenes in the alternating form.\\
+\cite[\S9.5]{HMP} &
+Maximal integral lattice, zero coset, principal part
+$\mathbf e_0q^{-m}$ and Hodge constant $-\widehat\omega$.\\
+\cite[Theorem 2.3]{BruDiv},\newline \cite[(3.4)]{SSTT} &
+Weight $n$, negative index of the real quadratic space two,
+Eisenstein constant doubled to $2\mathbf e_0$ in \eqref{eq:coeff}.\\
+\cite[Theorems 5.7, 6.1]{SSTT} &
+Equation (3.1) there uses doubled input at zero coset.
+Halving it and taking squared-norm degree gives $\kappa=1/4$.\\
+\cite[Lemma 7.2, Proposition 7.3]{SSTT} &
+Length starts at $s=1$ with both signs. Fixed places use
+$\varpi_w$ and blocks of $e_w$ layers.\\
+\cite{Messing,Mazur,MPSpin} &
+$\Fil^1$ is the kernel of Frobenius modulo $p$ on first
+cohomology. The standard weight-zero test is $\Fil^0$.\\
+\hline
+\end{tabular}
+\end{center}
+
+The orthogonal integral models include the small primes
+\cite{MPSpin,KM,Err,HMP}. In this paper only fixed-place estimates
+use them at the excluded residue characteristics. Everywhere
+potential good reduction keeps the section in the interior.
+The boundary estimates of Tayou \cite{TayBad} concern a different
+extension problem. No boundary term is discarded in \eqref{eq:I}.
+The uniformity in \eqref{eq:tail} comes from
+Lemma~\ref{lem:aux}, before the choice of $T$.
+
+\subsection{Local logarithmic check of the Green normalization}
+The symmetrized principal part of \cite[\S9.5]{HMP} is
+$(\phi_\mu+\phi_{-\mu})q^{-m}/2$, giving $\phi_0 q^{-m}$
+at zero. The comparison of inputs and regularized integrals in
+Section~\ref{sec:mass} fixes the smooth normalization as well.
+We check the multiplicative constant independently.
+
+On a local uniformizing chart choose a generic point of the
+orthogonal divisor of $u$ with $Q(u)=m$, and a transverse
+parameter $t$. Only the proportional vectors $u,-u$ of this
+norm cut out that same divisor. Both occur, so the local equation
+of the cycle is $t^2$ up to a unit and its squared-norm Green
+singularity is $-2\log|t|^2$. In \cite[(5.3)]{SSTT} at $s=k/2$
+the singular summand per vector is
+\[
+ \frac{2}{k-1}z^{k-1}{}_2F_1(k-1,1;k;z).
+\]
+Here $z=m/(m+|Q(u_{\rm neg})|)$ with $u_{\rm neg}$ the negative
+projection. Its squared length is a smooth positive multiple of
+the squared modulus of the transverse linear period equation,
+so $1-z\asymp|t|^2$. By the power series,
+\[
+ z^{k-1}{}_2F_1(k-1,1;k;z)
+ =(k-1)\sum_{j\ge k-1}\frac{z^j}{j}
+ =-(k-1)\log(1-z)+O(1).
+\]
+The same asymptotic holds without $z^{k-1}$. Each sign thus
+contributes $-2\log|t|^2+O(1)$ and the pair contributes
+$-4\log|t|^2+O(1)$. This confirms the factor $1/2$ for $g_m$
+relative to $\Phi_m$. Taking half the sum over embeddings for
+arithmetic degree gives the further factor $1/2$, hence
+$\kappa=1/4$ in \eqref{eq:kappa}.
+
+\section{Two limitations of the height and lifting estimates}\label{sec:model}
+
+We prove Theorem~\ref{thm:D}(ii). All places below are formal,
+and an index is supported where its norm occurs in the chain.
+We distinguish two versions of the height information. For the two-sided order
 alone there is a simple example over any $E$. For the precise
 leading coefficient in \eqref{eq:h2} we give an additional
 construction. This distinction matters because multiples of a
@@ -2104,7 +2624,7 @@ sum over $j$. By \eqref{eq:weights},
 \[
  \#\{p_{a,j}:N_{a,j}\le x\}\sim r^{1/r}\LL(x).
 \]
-This proves Theorem~\ref{thm:D}(ii) with the norm cutoff and the
+This proves the first assertion of Theorem~\ref{thm:D}(ii) with the norm cutoff and the
 precise main coefficient. The constant $r^{1/r}$ is attained by
 tuning the weights. No universal optimal constant is asserted.
 If counting by the rational prime alone,
@@ -2112,85 +2632,75 @@ replace $2^{1/r}$ in \eqref{eq:weights} by $4^{1/r}$ and make
 the same choice with $d_F$ large. The model places no restriction
 on improvements using further geometric or distributional input.
 
-\subsection*{Software Verification}
-The 12 Python suites pass 13547 assertions and detect all 16 mutations.
-Counts refer to finite cases or grouped identities before mutation
-reruns. Exact checks include congruence histograms, Clifford products,
-semilinear examples, lifting indices, determinant and sieve identities,
-degree recovery, CM orbits and weighted matching. In the abstract
-model we check generator depths, the extra weight bound and the
-leading convolution through norm 350. Integer logarithmic bounds
-bracket counts for a finite periodic surrogate. Weight tuning,
-limiting ratios and the split-kernel tail use numerical sanity
-checks. These computations establish neither the geometric
-comparisons nor the asymptotic results.
+\subsection{Long initial plateaus and the fixed-constant barrier}
+Keep $E=\Q(\sqrt{-7})$, $B(a)$ and \eqref{eq:deconv}.
+The prime three is inert since $-7$ is a nonsquare modulo three.
+Let $P_i$ be the $i$th inert prime after omitting any fixed finite
+set. For $a=3^k b$ with $3\nmid b$ assign
+\[
+ p_a=P_{\nu(a)},\qquad N_a=p_a^2,\qquad
+ \nu(a)=
+ \begin{cases}
+ 3^{j+1}b& k=2j,\\
+ 3a+1& k\ \text{odd}.
+ \end{cases}
+\]
+The first indices are divisible by three and recover $j,b$ uniquely.
+The others are $1\bmod3$ and recover $a$ directly. Thus the assignment
+is injective. Since $\nu(a)\le 3a+1$, the prime number theorem
+for the quadratic character gives $p_a\ll a\log(2a)$.
+Round to a positive integer
+\[
+ L_a=\frac{B(a)a^r\log(2a)}{2\log N_a}+O(1)
+\]
+and give each layer weight $\log N_a$ per vector. Put
+\[
+ D_{a,s}=\Lambda_{a,s}=p_a^{\max(0,s-L_a)}\OrderE,
+ \qquad Q_a(z)=aN(z).
+\]
+These are the kernels modulo $p_a^s$ of the rank-one obstruction
+$z\mapsto p_a^{L_a}\bar z$ in the unramified quadratic completion.
+Their intersection is zero and the full-rank conditions are vacuous.
 
-\appendix
-\section{Standing classical inputs and normalization concordance}
-\label{sec:inputs}
+The first $L_a$ identical layers contribute in total at $m$
+\[
+ \sum_{ad=m}2\rho(d)L_a\log N_a
+            =C(m)m^r\log m+O(m^r).
+\]
+Indeed the rounding costs
+$\ll\sum_{ad=m}\tau(d)\log(2a)\ll m^r\sum_d\tau(d)d^{-r}$
+since $\log(2a)\ll a^r$. Replacing $\log(2a)$ by $\log m$
+has the same convergent logarithmic error as before. Beyond the
+plateau a generator of norm $d$ contributes at most $\log d$
+in extra weight since $p_a^{2(s-L_a)}\mid d$. Summing as in the
+preceding subsection costs $O(m^r)$. Thus even \eqref{eq:h2}
+with no exceptions and error $O(m^r)$ holds.
 
-\subsection{Realizations}
-The classical inputs on abelian varieties are the Riemann form
-criterion, complex multiplication for elliptic curves, good
-reduction and semistable reduction, and full faithfulness up to
-isogeny on rational Hodge structures of abelian type. We use
-homology for actual maps, and contravariant first cohomology of
-the Rosati transpose for the Hodge obstruction. These choices
-give the same direction. At a good unramified prime the Tate
-theorems used in Section~\ref{sec:spin} concern, respectively,
-the standard summand of the spin endomorphisms \cite{MPK3} and
-all homomorphisms between the two abelian varieties \cite{Tate}.
-For \cite{MPK3}, Assumption 5.2 and Theorem 5.4 in arXiv v3
-are Assumption 6.2 and Theorem 6.4 in \emph{Invent. Math.}
-Global maximality supplies the lattice condition of arXiv
-\S3.5 at all odd primes. Section~\ref{sec:spin} checks the
-independence of dimensions. In characteristic zero the semisimplicity and
-commutant input is Faltings' theorem \cite{Faltings}. We use
-neither a Mumford--Tate conjecture nor independence of conjugates.
-
-\subsection{Normalization concordance}
-\begin{center}
-\begin{tabular}{@{}p{.32\textwidth}p{.64\textwidth}@{}}
-\hline
-Input & Convention used here\\
-\hline
-\cite[\S2.1]{BHKRY1} &
-$H(x,y)=y^\dagger x$, $B=\Tr H$, $Q=B(x,x)/2$.
-The different intervenes in the alternating form.\\
-\cite[\S9.5]{HMP} &
-Maximal integral lattice, zero coset, principal part
-$\mathbf e_0q^{-m}$ and Hodge constant $-\widehat\omega$.\\
-\raggedright\cite[Theorem 2.3]{BruDiv} and \cite[(3.4)]{SSTT} &
-Weight $n$, negative index of the real quadratic space two,
-Eisenstein constant doubled to $2\mathbf e_0$ in \eqref{eq:coeff}.\\
-\cite[Theorems 5.7, 6.1]{SSTT} &
-Equation (3.1) there uses doubled input at zero coset.
-Halving it and taking squared-norm degree gives $\kappa=1/4$.\\
-\cite[Lemma 7.2, Proposition 7.3]{SSTT} &
-Length starts at $s=1$ with both signs. Fixed places use
-$\varpi_w$ and blocks of $e_w$ layers.\\
-\cite{Messing,Mazur,MPSpin} &
-$\Fil^1$ is the kernel of Frobenius modulo $p$ on first
-cohomology. The standard weight-zero test is $\Fil^0$.\\
-\hline
-\end{tabular}
-\end{center}
-
-The orthogonal integral models include the small primes
-\cite{MPSpin,KM,Err,HMP}. In this paper only fixed-place estimates
-use them at the excluded residue characteristics. Everywhere
-potential good reduction keeps the section in the interior.
-The boundary estimates of Tayou \cite{TayBad} concern a different
-extension problem. No boundary term is discarded in \eqref{eq:I}.
-All limiting arguments with the auxiliary cutoff first fix $T$,
-then let $Y$ grow. The only estimate needed uniformly in the
-varying split prime in Section~\ref{sec:sieve} is \eqref{eq:tail},
-obtained from finitely many fixed source curves.
+Fix $j$ and take $v_3(m)=2j$. Every representation $m=aN(z)$
+has $v_3(a)=2i$ with $i\le j$ by inertness. Since
+$3^{2(j-i)}\mid N(z)$,
+\[
+ \nu(a)=3^{1-i}a\le3^{1+i-2j}m\le3^{1-j}m,\qquad
+ p_a\ll 3^{1-j}m\log(2m).
+\]
+The constant is independent of $j$. Given $c>0$, choose $j$ so
+large that every supporting prime for these $m\in(Y,2Y]$ lies
+below $cY\log Y$ for large $Y$. The additional condition $7\nmid m$
+still leaves density $(1-1/7)(1-1/3)3^{-2j}>0$. The same argument
+applies to all bounded multiples $um$ with $u\mid7$, increasing
+the constant uniformly since $3\nmid u$. This proves the second
+assertion of Theorem~\ref{thm:D}(ii). A geometric fixed-constant
+result would require further information, for example on long
+initial lifting plateaus at varying primes.
 
 \begin{thebibliography}{99}
 \bibitem{AGHMP} F. Andreatta, E. Z. Goren, B. Howard and K. Madapusi Pera,
 Faltings heights of abelian varieties with complex multiplication,
-\emph{Ann. of Math.} (2) \textbf{187} (2018), 391--531.
+\emph{Ann. of Math.} (2) \textbf{187} (2018), 391--531,
+\href{https://arxiv.org/abs/1508.00178}{arXiv:1508.00178}.
+\bibitem{Blake} C. Blake, A Deuring criterion for abelian varieties,
+\emph{Bull. London Math. Soc.} \textbf{46} (2014), 1256--1263,
+\href{https://arxiv.org/abs/1311.5454}{arXiv:1311.5454}.
 \bibitem{Bru} J. H. Bruinier, \emph{Borcherds Products on $O(2,l)$ and Chern
 Classes of Heegner Divisors}, Lecture Notes in Math. \textbf{1780},
 Springer, 2002.
@@ -2218,8 +2728,25 @@ Variet\"aten \"uber Zahlk\"orpern, \emph{Invent. Math.}
 \bibitem{HMP} B. Howard and K. Madapusi Pera, Arithmetic of Borcherds
 products, \emph{Ast\'erisque} \textbf{421} (2020), 187--297,
 \href{https://arxiv.org/abs/1710.00347v2}{arXiv:1710.00347v2}.
+\bibitem{Huang} R. Huang, Densities of Picard rank jumps for K3
+surfaces over global fields,
+\href{https://arxiv.org/abs/2610.06888}{arXiv:2610.06888}.
+\bibitem{Hui} {\raggedright C.-Y. Hui, On distribution of supersingular primes of
+abelian varieties and K3 surfaces,
+\href{https://arxiv.org/abs/2504.08088v2}{arXiv:2504.08088v2}.\par}
+\bibitem{JS} R. Jiang and A. N. Shankar, $S$-integrality for families
+of ordinary K3 surfaces and algebraicity theorems,
+\href{https://arxiv.org/abs/2609.25703}{arXiv:2609.25703}.
 \bibitem{KM} W. Kim and K. Madapusi Pera, 2-adic integral canonical models,
 \emph{Forum Math. Sigma} \textbf{4} (2016), e28.
+\bibitem{KRI} S. Kudla and M. Rapoport, Special cycles on unitary
+Shimura varieties I. Unramified local theory,
+\emph{Invent. Math.} \textbf{184} (2011), 629--682,
+\href{https://arxiv.org/abs/0804.0600}{arXiv:0804.0600}.
+\bibitem{KRII} S. Kudla and M. Rapoport, Special cycles on unitary
+Shimura varieties II: Global theory,
+\emph{J. Reine Angew. Math.} \textbf{697} (2014), 91--157,
+\href{https://arxiv.org/abs/0912.3758}{arXiv:0912.3758}.
 \bibitem{MPK3} K. Madapusi Pera, The Tate conjecture for K3 surfaces in odd
 characteristic, \emph{Invent. Math.} \textbf{201} (2015), 625--668,
 \href{https://arxiv.org/abs/1301.6326v3}{arXiv:1301.6326v3}.
@@ -2229,6 +2756,10 @@ Shimura varieties, \emph{Compos. Math.} \textbf{152} (2016), 769--824,
 \bibitem{Err} K. Madapusi Pera, Erratum to appendix to
 \emph{2-adic integral canonical models}, \emph{Forum Math. Sigma}
 \textbf{8} (2020), e14.
+\bibitem{MT} D. Maulik and S. Tayou, Vanishing of Brauer classes on
+K3 surfaces under reduction, \emph{J. London Math. Soc.} (2)
+\textbf{111} (2025), e70051,
+\href{https://arxiv.org/abs/2303.16401v2}{arXiv:2303.16401v2}.
 \bibitem{Mazur} B. Mazur, Frobenius and the Hodge filtration,
 \emph{Bull. Amer. Math. Soc.} \textbf{78} (1972), 653--667.
 \bibitem{Messing} W. Messing, \emph{The Crystals Associated to
@@ -2256,6 +2787,10 @@ reduction, \href{https://doi.org/10.2140/ant.2025.19.77}
 \bibitem{VW} I. Vollaard and T. Wedhorn, The supersingular locus of
 the Shimura variety of $\mathrm{GU}(1,n-1)$ II,
 \emph{Invent. Math.} \textbf{184} (2011), 591--627.
+\bibitem{WM} W. C. Waterhouse and J. S. Milne,
+\href{https://www.jmilne.org/math/articles/1971a.pdf}{Abelian
+varieties over finite fields}, in \emph{1969 Number Theory Institute},
+Proc. Sympos. Pure Math. \textbf{20} (1971), 53--64.
 \bibitem{Zywina} D. Zywina, The splitting of reductions of an abelian
 variety, \emph{Int. Math. Res. Not.} (2014), no.~18, 5042--5083,
 \href{https://arxiv.org/abs/1111.0624}{arXiv:1111.0624}.

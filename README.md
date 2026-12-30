@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)
 
-Preprint by omoriray, version 1.0.0, December 30, 2026.
+Preprint by omoriray, version 2.0.0, December 30, 2026.
 
 [Main PDF](paper/main.pdf) | [TLMS submission](paper/tlms-submission.pdf) | [Citation](CITATION.cff)
 
@@ -16,26 +16,34 @@ Count distinct rational primes p admitting a good place v of K above p
 with Nv <= x where the geometric reduction contains an O_E-stable
 elliptic curve C. Write L(x) = (log x / log log x)^(1/r).
 
-- **Theorem A** gives at least a positive constant times L(x) primes.
+- **Theorem A** gives at least a constant times L(x) primes and places,
+  even with p larger than a fixed positive multiple of L(x) log L(x).
 - **Theorem B** retains this bound for fixed v_q(a(C)) = k_q >= 0 at
-  finitely many inert or split primes q outside the fixed exclusions S
-  (in particular, odd and unramified). Here a(C) is the restricted
-  line-bundle degree. The polarization morphism has degree a(C)^2.
-- **Theorem C** gives as many pairwise distinct degrees comparable to
-  L(x) on distinct primes for non-CM A. Each is u m with u | gcd(h^2, D_E),
-  where h is the lattice enlargement index and D_E the absolute field
-  discriminant. Removing factors supported on h recovers m. Outside
-  the prescribed set these degrees are squarefree for odd D_E. For
-  even D_E only 2 can be exceptional and v_2(a(C)) <= v_2(D_E) <= 3.
-- **Theorem D(i)** gives N_(A,k)(x) ~ 2 delta_(A,K) sqrt(x)/log x for CM A.
-  The positive rational density counts Frobenius elements admitting
-  a supersingular degree-two place. Weighting by the number of such
-  places gives the place-count constant in place of delta_(A,K).
-  The density is 1/2 for Jac(y^2 = x^7 - 1) over Q(sqrt(-7)).
-- **Theorem D(ii)** constructs an abstract Hermitian model with
-  I(m) = C(m) m^r log m + O_(r,d_F)(m^r) and supporting prime count
-  asymptotic to r^(1/r) L(x) under the stated estimates. Its constant
-  is tuned. Sharpness for geometric non-CM reductions remains open.
+  finitely many unramified primes, including 2 when D_E is odd. Here
+  D_E is the absolute discriminant of E, a(C) is the restricted
+  line-bundle degree and the polarization morphism has degree a(C)^2.
+- **Theorem C** gives non-CM A as many distinct degrees of order L(x)
+  on distinct primes. Each degree is u times a prescribed prime power
+  product times a squarefree integer coprime to D_E and the prescribed
+  primes. Here u divides gcd(h^2,D_E) for the lattice enlargement index h.
+  Outside the prescribed set only ramified 2 can violate squarefreeness,
+  with v_2(a(C)) <= v_2(D_E) <= 3 in that case.
+- **Theorem D** gives CM prime and place counts with main terms equal
+  to positive rational multiples of Li(sqrt(x)) and errors bounded by
+  O(sqrt(x) exp(-c sqrt(log x))) for some c > 0. The constants are
+  independent of the prescriptions. Two abstract Hermitian models show
+  what the height and lifting estimates alone allow. One attains prime
+  count asymptotic to r^(1/r) L(x). In the other, no fixed positive
+  constant can replace the vanishing factor in Theorem E.
+- **Theorem E** realizes all but o(Y) indices Y < m <= 2Y coprime to
+  D_E for non-CM A, including within fixed valuation families. The
+  degree is u m with u as in Theorem C. No squarefreeness is required.
+  For any positive psi(Y) tending to zero, p exceeds both 2Y and
+  psi(Y) Y log Y, with log Nv = O(Y^r log Y).
+- **Theorem F** matches at least a constant times sqrt(x)/log x distinct
+  CM supporting primes with distinct exact degrees a(C) = m, squarefree
+  outside the prescribed set even at 2. With Y = sqrt(x)/4 the intervals
+  are 3Y < p <= 4Y and Y < m <= 2Y.
 
 ## Reproduction
 
@@ -47,13 +55,22 @@ python -B scripts/verify_certificates.py
 node .github/check.mjs
 ```
 
-The 12 verification suites pass 13547 assertions and detect all 16 mutations.
+The 22 verification suites pass 12805 assertions and detect all 31 mutations.
 The Python script uses only the standard library. Counts include one
 assertion per tested case or grouped identity, excluding mutation reruns.
 The squarefree samples isolate prescriptions at 3 and 7, including
 a zero valuation at 3. Direct counts modulo 7, 49 and 343 test the
-ramified density. Section 9 checks include generator depths, extra
+ramified density. The abstract models test generator depths, extra
 log weight bounds and the leading convolution through norm 350.
+Additional checks cover ideal powers and gluing, signed density ratios,
+Dieudonne blocks, trace covolumes, ramified 2, square sieving, CRT tails,
+CM matching, plateau indexing through 100000 and Green function factors.
+Independent checks track ordered ideal actions, enumerate diagonal CM
+solutions modulo p and at p=3 modulo 9, and compare square-sieve counts
+with finite-field zero counts and both split column loci. For r=2 the
+plateau weights through 24 are recovered by deconvolution from direct
+norm counts and densities modulo 49. Mutations restore the incorrect
+denominator 9 and the incorrect odd-n character factor separately.
 Integer bounds bracket counts for a finite periodic surrogate obtained
 by repeating the initial sample of B. No uniform error is inferred.
 Weight tuning, limiting ratios and the split-kernel tail are numerical
