@@ -49,7 +49,7 @@
 \hypersetup{pdftitle={\papertitle},pdfauthor={omoriray}}
 \title[Exceptional elliptic factors and polarization degrees]{\papertitle}
 \author{omoriray}
-\date{December 30, 2026 (v3.0.0)}
+\date{Working draft based on v3.0.0 (December 30, 2026)}
 \subjclass[2020]{Primary 11G10, 11G18; Secondary 11F27, 14G35, 14K22}
 \keywords{Exceptional splitting, unitary Shimura varieties, special
 divisors, Hermitian lattices, polarizations, complex multiplication}
@@ -67,13 +67,14 @@ fiber. We may prescribe finitely many nonnegative valuations of the
 restricted line-bundle degree at unramified primes. In the non-CM
 case almost every integer in a suitable dyadic interval of scale $Y$
 coprime to the field discriminant occurs up to a factor dividing that
-discriminant. The proof uses a finite family of integral Hom lattices
-to control kernels pointwise. A projective
-Frobenius estimate quantifies the exceptional set. In the CM case
+discriminant. Projective Frobenius bounds control the exceptional
+set. For CM varieties
 we give Chebotarev asymptotics with unconditional errors, sharpen
 both errors under a fixed Dedekind zeta hypothesis, and obtain
 $\gg\sqrt x/\log x$ pairs with distinct primes and distinct degrees
 of order $\sqrt x$, squarefree outside the prescribed set.
+The lower bound and non-CM degree matching extend to bad
+reduction for coprime prescriptions.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -243,6 +244,23 @@ $2\notin S_q$ even if $2\mid D_E$. Each curve is the image of an
 injective $\OrderE$-linear map from $A_{0,\bar w}$ for some $w\mid v$,
 of norm $m_v=a(C_v)$.
 \end{theorem}
+
+\begin{theorem}[Coprime indices at bad reduction]\label{thm:G}
+Retain the initial hypotheses except for everywhere potential
+good reduction. Fix a positive integer $N$ divisible by the
+residue characteristics of all places where $A$ lacks
+potentially good reduction. If
+$(P_{\bk},N)=1$, the conclusions of Theorems~\ref{thm:A},
+\ref{thm:B} and, for non-CM $A$, \ref{thm:C} hold. In
+Theorem~\ref{thm:C} one may require $(t,N)=1$. Constants
+may also depend on $N$.
+\end{theorem}
+
+The proof is in Section~\ref{sec:bad}. The CM case already
+has potential good reduction everywhere. For $q\mid N$ the
+only prescription covered here is $k_q=0$ at unramified $q$.
+In particular the coprimality condition concerns the sampled
+index, since $u$ can have ramified prime factors.
 
 Shankar and Tang \cite{ST} studied exceptional splitting of abelian
 surfaces. Shankar, Shankar, Tang and Tayou
@@ -2496,9 +2514,580 @@ closure. No descent of the individual map to the finite residue
 field is needed. The two intervals and all local conditions are
 those of Theorem~\ref{thm:F}, completing its proof.
 
+\section{Places of bad reduction}\label{sec:bad}
+We prove Theorem~\ref{thm:G}. In this section drop the assumption
+of everywhere potential good reduction. We need a height bound for
+\emph{every} positive index, but an upper estimate for intersections
+at the boundary only on the coprime sample. The distinction matters
+even if all sampled indices are squarefree. We give the details
+because the fixed square class in \cite[Proposition 4.7]{TayBad}
+cannot simply be summed over varying square classes.
+
+\subsection{Sections and levels}
+Take all the markings of Lemma~\ref{lem:aux}, including the original
+one. We write $L$ for any one of them locally in this argument.
+The construction through \eqref{eq:ell} is on the generic fiber.
+Take the common field of Section~\ref{sec:spin} with semistable
+reduction for all the abelian varieties, and good reduction wherever
+potentially good. For the latter assertion one can equally use
+unipotence and finiteness of inertia. The CM sources have good
+reduction throughout. At any place of good reduction of $A$ the
+commutant argument of Section~\ref{sec:spin} gives good reduction of
+each spin variety. Conversely trivial inertia on spin homology
+implies trivial inertia on its standard summand, hence on $A$ by
+\eqref{eq:ell} since the source is free of rank one over
+$E\otimes\Q_\ell$ for $\ell$ away from the residue characteristic.
+Thus the boundary primes lie over $N$. At interior places use the
+full level model and extension as before. No homomorphism of
+abelian schemes at a place of bad reduction will be needed.
+
+Here and below we use \cite[Theorem 4.1.5, Remark 4.1.6 and
+Proposition 4.1.13]{MPTor} locally at each boundary characteristic
+$p$, with the Hodge embedding of \cite[\S8.1]{HMP}. This avoids
+asking for a single small level good at every prime. We explain
+the choices. Use a larger quadratic lattice self-dual at $p$ of
+sufficiently large even rank as in \cite[\S\S6.1--6.3]{HMP}
+and the polarized regular Clifford module there. Only local
+self-duality is necessary. For instance one can append a positive
+rational space locally isometric to the negative of our space at
+$p$ by approximation of a diagonal form, and enlarge the lattice
+locally to a maximal one in the split space. Maximality of $L_p$
+makes its inclusion saturated. In Clifford bases adapted to it,
+intersection with the larger integral Clifford algebra recovers
+$C(L_p)$. Testing left multiplication and its inverse on $1$
+therefore gives precisely $K^{\rm max}(L)_p$ as intersection
+with the Siegel lattice stabilizer. In particular the full level
+condition in part (1) of that theorem holds with level one at $p$,
+also at two.
+
+Shrink away from $p$ to neat principal Clifford level $a\ge3$,
+$p\nmid a$, small enough for the ambient levels of
+\cite[(8.1.1)]{HMP}. Here principal means congruent to $1$
+modulo $a$ in the Clifford order. For clarity, a Siegel level
+giving a closed immersion can be arranged while keeping this
+$p$-part. Choose integral symplectic lattices standard away from
+finitely many primes and a fixed sufficiently small prime-to-$p$
+ambient level, then increase $a$ so the subgroup lies in it.
+One may shrink the ambient level around this subgroup to have
+exactly that intersection away from $p$ by compactness. To see
+separation, choose finitely many rational defining tensors for
+the subgroup in the symplectic representation (including duals
+and Tate twists). At a common polarized point the two sets of
+transported tensors are Hodge tensors of type $(0,0)$, with fixed
+norms for the tensor polarizations. Their pairings have bounded
+denominators by compactness of the initial ambient level acting on
+the finite adelic tensors. At one further good prime impose
+sufficiently deep congruence to the identity before choosing $a$.
+The squared lengths of the differences are then bounded rational
+numbers with bounded denominators and arbitrarily high
+valuation at that prime, hence zero. Positivity on Hodge tensors
+identifies the tensors, so the rational identification belongs to
+the subgroup and the levels identify the two points. This gives
+a closed immersion by finiteness and unramifiedness. The same
+argument works for the intermediate group, choosing levels from
+the outside in. One can use a self-dual symplectic lattice globally
+by choosing it independently away from $p$ and shrinking there.
+
+The resulting open model is the normalization of
+\cite[(6.3.2), Proposition 6.3.2]{HMP}. The level change on the
+open is finite \'etale since the prime-to-$p$ level on the regular module
+is read on the torsion of the extended spin abelian scheme.
+Indeed the frame cover modulo $a$ has the desired generic cover
+as a union of components by faithfulness modulo $a$ (evaluate on
+$1$), and normalization extends these components. Pull back the
+full-level divisors here. Use a complete fan as in
+\cite[\S8.1]{HMP}, with smooth refinement, and pull back the
+extension of $\omega$ there. Properness supplies the local sections
+after adjoining the finitely many level lifts. Take a common finite
+Galois field $F/\Q$ throughout, enlarging $S$ as in
+Section~\ref{sec:spin} after these choices. All local choices for
+places above a given prime can be made for this finite list of
+points and their conjugates. Further field extensions repeat
+intersection lengths with ramification index and logarithmic
+residue weights with residue degree. Hence unnormalized degrees
+scale by the extension degree, as does the sum over embeddings.
+
+As in \cite[Proposition 4.2]{TayBad}, make the specializations lie
+on open boundary divisors. In a torus chart the orders of the
+characters of the section give an integral cocharacter in the
+relative interior of its cone, since precisely the monomials
+positive there vanish. Use the actual valuation ring, allowing
+ramification. Subdivide at its ray and all translates, then
+desingularize retaining the rays. These are admissible subdivisions
+(one may first take fans without self-intersection and subdivide
+the finitely many cone orbits). Base extension scales the vector.
+For a plane cusp the cone already has dimension one.
+
+\subsection{Integral coordinates on an open boundary divisor}
+We record the coordinates needed for both signs and all depths.
+Use the component lattice $L'=V\cap g\widehat L$ in the cusp
+marking, transporting discriminant classes by $g$. Its local
+maximality is unchanged. Every primitive isotropic summand $J$
+of rank one or two pairs onto $J^\vee$ since failure modulo a prime
+would give a primitive vector of $J$ divisible in the dual,
+whose division enlarges the integral lattice. Choose dual vectors,
+subtract their quadratic values times the corresponding basis
+vectors of $J$ and kill the remaining cross pairing by a triangular
+change. This splits off integral hyperbolic planes, including at
+two. Write $D=J^\perp/J$ for the remaining lattice.
+
+Here is more detail on the passage from complex to integral
+coordinates in \cite[\S\S2.2--2.4]{TayBad}. At a line cusp
+the translation lattice is $aD$. At a plane cusp the lattice
+modulo the center is $aD\oplus aD$ and the central lattice has
+width $a$ in full-level coordinates. Indeed for a basis $e_i$
+of $J$ the Clifford elements $1+e_i v$ for $v\in D$, and
+$1+c e_1e_2$ in rank two, give the translations and center.
+Conjugating the dual basis vectors reads off the $D$-components
+up to sign. Having removed them in order, the remaining central
+coefficient is read off in the Clifford basis. Thus integrality
+and the congruence condition are exactly those stated. This uses
+ordered products and needs no evenness of all cross pairings in
+$D$ as in the simplifying hypothesis of \cite[Hypothesis 3.14]{BZ}.
+The splitting also gives the Levi section. On the split Clifford
+factor $\End(\bigwedge J)$ use exterior powers of the change of
+basis on $J$, with multiplier its determinant. The projection
+to the pure group has full integral level at $p$ and principal
+level away from $p$ as above, by restriction to $J$ and this
+section. These statements apply to each representative, since
+conjugation transports the entire order and its congruence ideal.
+Indeed the boundary group is the kernel on the degree-zero
+graded piece of spin homology, as in \cite[(4.4.1)--(4.4.2),
+Lemma 4.5.1]{HMP}. Exterior powers fix that piece, and the
+kernel of the action on $J$ inside this group is the unipotent
+radical. Thus for a plane we get the whole pure group
+$\operatorname{GL}(J_\Q)$, with determinant giving the
+similitude. Its derived group alone would miss the components.
+
+For a line the pure base is zero dimensional. The complementary
+isotropic line gives the torus origin after the unramified
+base change of \cite[Proposition 8.2.3]{HMP} since the splitting
+carries $\Z_p^\times$ into the level by the integral hyperbolic
+pair. To pass from a top-dimensional cone in that proposition
+to the torsor itself, trivialize the split torus torsor over the
+unramified local base by any integral origin. The generic
+change of origin multiplies each character by a scalar.
+For each character in the dual cone that scalar is integral
+by the formal map of the proposition, comparing monomial
+coefficients. It must be a unit by faithful flatness on local
+rings modulo $p$, since a monomial is nonzero there. The dual
+monoid generates the character lattice, so translation is
+integral on the whole torsor. We can therefore use any ray
+chart as in \cite[Proposition 2.2]{TayBad}, also after refinement.
+For a plane the base is a modular
+curve. The abelian torsor in \cite[(2.1.10), Theorem 4.1.5]{MPTor}
+in characteristic zero has origin given by the split Levi modulo
+the center. Its abelian scheme is $(aD)\otimes\mathcal E_0$ for
+the universal elliptic curve $\mathcal E_0$, by the two translation
+coordinates and the standard action on $J$. Indeed the split
+pure datum maps to the mixed datum modulo the center by setting
+the middle period coordinate to zero. The section and the
+identification induced by the lattice are algebraic by the
+mixed Shimura construction of \cite[\S2.1]{MPTor}. We use the origin
+on the component with the chosen finite coordinate, transporting
+both the splitting and lattice on changing representatives.
+
+To verify good integral coordinates here, apply
+\cite[Theorem 4.3.3]{MPTor} to the \emph{pure} group
+$\operatorname{GL}(J)$ in the boundary tower. In the induced
+Siegel embedding the abelian graded piece is copies of the
+standard representation. On $\bigwedge J$ the central nilpotent
+takes degree zero to degree two and leaves degree one as the
+middle graded piece. Left multiplication on the Clifford algebra
+repeats this calculation. At $p$ the pair of hyperbolic planes
+splits also in the larger lattice, so this calculation is integral.
+The middle lattice is self-dual for the induced pairing by taking
+the orthogonal of the saturated image space modulo that space.
+Thus the embedding is a closed immersion over $\Z_p$ (diagonal
+standard copies), and the level is hyperspecial. This verifies
+the smoothness hypothesis for the normalized pure base even at
+two. The universal elliptic curve extends there by using
+the canonical model of the modular curve, with the same
+hyperspecial and fine prime-to-$p$ level. The generic
+identification of the abelian schemes and the origin extend by
+Weil extension over this smooth base, working \'etale locally to
+trivialize the torsor, as in \cite[Corollary 4.2.3]{MPTor}.
+In particular one cannot replace the chosen origin by an
+arbitrary lift of the residue point. The formal charts are now
+regular, with one normal parameter $q$ locally on the base of
+the torus embedding. All these computations can be made on
+strict \'etale charts, so a section lifted there has the same
+lengths, without division by the degree of a cover.
+
+\subsection{The two directions of the local comparison}
+Let $Z_m$ be the horizontal closure of the pulled-back zero-coset
+cycle. For a plane take $D_*=D$ of rank $b-2$ and for a line take
+$D_*=D\cap\omega^\perp$ of rank $b-1$, where $\omega$ generates
+the negative ray in $D_{\R}$. Both are positive definite. For
+$0\ne\lambda\in D_*$ define $K_\lambda$ by the following equations
+independent of $q$ as follows.
+\[
+ \begin{array}{ll}
+ ((\lambda,\cdot)\otimes1)(z)=0\ \text{in }\mathcal E_0,
+       &z\in(aD)\otimes\mathcal E_0\quad\text{(plane)},\\
+ \chi^{(\lambda,\cdot)}(z)=1,
+       &z\in T_{aD}/T_{\R\omega}\quad\text{(line)} .
+ \end{array}
+\]
+Here the tori are specified by cocharacters, using the saturated
+ray sublattice for the subtorus. In bases of $D$ one evaluates
+the pairing on $a$ times the basis vectors. This includes the
+entire kernel even when the row has content divisible by $p$.
+Unimodular column operations reduce it to one nonzero integer.
+Multiplication by that integer on an elliptic curve or a torus
+is finite flat, so these are relative effective Cartier divisors,
+flat over $\Z_{(p)}$.
+
+In the completion along the open ray we claim
+\begin{equation}\label{eq:branchesbad}
+ Z_m\ \ge\ \sum_{\substack{\lambda\in D_*\\Q(\lambda)=m}} K_\lambda
+ \quad(m\ge1),\qquad
+ \text{with equality for }p\nmid m .
+\end{equation}
+First work over characteristic zero. In the line chart normalize
+the period to $e^*+Z-Q(Z)e$ for the hyperbolic pair $e,e^*$,
+with $Z=X+iY'$ in the tube. Along the ray $Y'=t\omega+O(1)$
+with $t\to\infty$ and $X$ locally bounded modulo translations.
+If a norm $m$ vector is perpendicular to the negative plane,
+Cauchy--Schwarz on its positive complement bounds the pairing
+with $e$ by $\sqrt{2m}$ times the length of the negative
+projection of $e$ (the two projections have equal length).
+This length is $O(1/t)$ by the period formula. Hence the integral
+pairing vanishes. For the projected vector $\lambda$ we have
+$(\lambda,Y')=0$, so only finitely many $\lambda$ occur by
+uniform positivity on the complements of $Y'/t$ near $\omega$.
+They must pair trivially with $\omega$. The lifts $\lambda+c e$
+give $(\lambda,Z)+c=0$ for all integers $c$, exactly the character
+equation above.
+
+For a plane use dual coordinates $(1,\tau)$ and middle coordinate
+$Z$ of the period, with $\tau$ in the upper half-plane. Here
+$\tau,Z$ stay locally bounded, $\Im\tau$ bounded below, and
+the negative squared length in absolute value tends to infinity since
+the two remaining coordinates can be taken as
+$-Q(Z)-\tau u,u$ with $\Im u$ tending to infinity up to sign.
+The same projection test on both $e_i$ forces orthogonality
+to $J$. The lifts now give
+$(\lambda,Z)+c_1+c_2\tau=0$ for all integral $c_i$.
+This is precisely the elliptic equation. In both charts for each
+$\lambda$ there is one lift at a given period satisfying the
+equation, with simple transverse vanishing. Distinct signed
+vectors count separately by the interior definition of the cycle.
+These analytic identities identify the characteristic-zero
+formal divisors since the uniformizing charts are those of
+\cite[\S2.1]{MPTor}, and one can check the restrictions to each
+finite normal thickening on complex analytic stalks by faithful
+flatness, then descend in characteristic zero.
+
+Locally put $P_m$ equal to the product of the kernel equations,
+taking units for empty germs. Take a local equation $f$ of $Z_m$,
+which exists by regularity near the ray and by the interior
+Cartier property elsewhere. Modulo every $q^j$, $f$ vanishes
+modulo $P_m$ after inverting $p$. The quotient by $(P_m,q^j)$
+is $p$-torsion free by filtering by $q$ and then by the successive
+factors of $P_m$, using their flatness and the nonzerodivisor
+property. Thus $f=P_m H$ integrally by completeness. This proves
+the required direction for \emph{all} shortest vectors.
+
+For $p\nmid m$ we justify that $H$ is a unit. In characteristic
+zero $H|_{q=0}$ is a unit, but this alone would allow a factor
+like $q-p$. The support of the generic special divisor is covered
+by finitely many translates of Shimura varieties of the
+orthogonal complements of positive vectors, as in
+\cite[\S2.4]{TayBad}. Indeed the orbit of a vector gives the
+map from its stabilizer $\GSpin(\lambda^\perp)$ at the intersected
+level, and the vector labels are locally constant on the finite
+unramified moduli of special vectors in the sense of its complex
+uniformization. Each connected component there comes from one
+orbit, and the moduli are of finite type. For a sampled index
+the vector is primitive at $p$ and its rank-one lattice maximal
+there since its norm is a unit.
+
+Use the same Siegel embedding restricted to each such subgroup,
+with the level and finite translate as in
+\cite[\S4.1.12, Proposition 4.1.13]{MPTor}. Take a complete
+refinement of the pulled-back fan and shrink the source level
+if necessary. This is an embedding of Hodge type data, and the
+translate carries the source level into the target level.
+One may take its $p$-part to be trivial by changing the rational
+representative and right multiplying by the level. Indeed
+$\GSpin(V)(\Q)$ is dense locally at $p$ by writing the orthogonal
+image as an even product of reflections, approximating their
+nonisotropic vectors and then the central scalar. This transports
+the vector too. The restricted Siegel representation can thus
+use the same self-dual ambient lattice at $p$.
+The resulting integral maps are proper since the sources are
+proper and the target separated. Their images therefore cover
+the horizontal closure. Interior maps to interior, and each
+source boundary stratum is flat over $\Z_{(p)}$ by the tower in
+\cite[Theorem 4.1.5(4)--(5)]{MPTor} since the base of the twisted
+torus embedding is a normalization in characteristic zero,
+and the orbit is a torus torsor. Its relative dimension is at
+most $(b-1)-1$. Consequently the closed fiber of the target
+open boundary divisor, of dimension $b-1$, has no component
+contained in $Z_m$. If $H|_{q=0}$ vanished anywhere, its zero
+set on the regular boundary would have a codimension-one
+component supported in characteristic $p$, contradicting this
+dimension bound. This proves \eqref{eq:branchesbad} on the
+sample. The argument concerns the horizontal closure and does
+not require a chosen presentation of the smaller integral
+models by special endomorphisms at the boundary.
+
+\subsection{The scalar height relation}
+At interior places use the original finite intersection, and at
+boundary places the length for $Z_m$, always weighted by $\log Nw$.
+Denote their sum by $I^*(m)$. For the latter places write
+$e_w^\partial$ for the order of the reduced boundary parameter
+and $\beta_w(m)$ for the boundary multiplicity from
+\cite[Definition 4.18]{BZ} multiplied by the cusp width relative
+to the discriminant kernel. Put
+\[
+ B(m)=\sum_{w\ {\rm on\ boundary}}
+          e_w^\partial\,\beta_w(m)\log Nw .
+\]
+The width is the index on the one-dimensional ray lattice since
+the monomial of order one downstairs has that order upstairs.
+In particular it is fixed independently of $m$. Work on the
+domain before finite stabilizer quotients, as in the growth
+calculation of \cite[Definition 4.18, Theorem 4.19]{BZ}.
+The component group acting on the domain preserves the marking
+modulo the discriminant since Clifford units act trivially
+there. Passing to the neat chart thus uses the same theta sum.
+For a line the full translation lattice is $D$ by the splitting
+above, and for a plane the full center has width one, also
+directly by its action on the dual basis vectors.
+
+We claim that
+\begin{equation}\label{eq:torheight}
+ I^*(m)+B(m)+\tfrac14\sum_\sigma\Phi_m(z_\sigma)=O_F(m^r).
+\end{equation}
+Here is a degree-level proof of integral modularity, keeping the
+metric normalization explicit. For every discriminant class and
+positive allowed rational index use the horizontal closure of
+its interior cycle and the corresponding real boundary
+coefficients exactly as above. These closures are Cartier near
+the sections by regularity at the boundary. The interior cycles
+are flat at every prime by \cite[Proposition 7.2.2]{HMP} since
+$b\ge4$. The archimedean Green function is the regularized
+lift of the input with principal coefficient
+$(\mathbf e_\mu+\mathbf e_{-\mu})/2$ in \cite[\S9.5]{HMP}.
+At index zero take the negative degree of the extended weight
+one line with the metric of \cite[(4.2.3)]{HMP} in class zero,
+and zero elsewhere. These local lattices in the generic line
+define a single degree over $F$, since only finitely many finite
+places use a modified extension.
+
+Indeed take an integral weakly holomorphic test form $f$ of
+weight $1-r$ for the dual representation. After a common
+multiple, \cite[Theorem 9.1.1]{HMP} for the full stabilizer
+gives a rational section of $\omega^{c_f(0,0)}$ with the
+required divisor on the open over $\Z$. On each compactification
+its divisor there still agrees on the open. No vertical prime
+can be hidden in the boundary since every boundary stratum is
+flat. At horizontal boundary primes its orders are the sums
+of the specified multiplicities against $c_f(-m,\mu)$. Indeed,
+by negative weight and symmetry the test form is the sum of
+these coefficients times the symmetrized inputs, as in
+\cite[Theorem 9.5.1]{HMP}. By \cite[Proposition 4.2, (4.7),
+Theorem 4.19]{BZ} the inputs there are twice these inputs and
+half their lifts have exactly the asserted logarithmic growth,
+with log-log remainder. Here $b$ exceeds the Witt rank.
+Evaluating transversally at a generic point reads off the
+order, since the extended automorphic frame has log-log metric
+growth. Indeed untwisting the normalized period by the inverse
+unipotent translation in the logarithmic coordinate gives a
+nonvanishing frame in the canonical extension of
+\cite[Theorem 3.4.1, Proposition 8.1.2]{HMP}. In the tube
+formula this removes the multiple of $\omega$ from $Z$, and
+in the plane formula it removes the divergent part of $u$.
+Before untwisting the squared norm grows quadratically or
+linearly in $-\log|q|$, respectively. Equivalently this is
+the divisor computation of \cite[Theorem 5.5]{BZ} pulled to
+the given ray. Equality of divisors follows in codimension one
+on the normal models, hence for the Cartier combinations near
+the sections.
+
+For the smooth part, use the Borcherds regularization in
+\cite[(4.7)]{BZ} throughout. The other regularization mentioned
+there can change a constant. In the notation of
+\cite[(4.2.3), (5.2.1), (9.1.1)]{HMP},
+\[
+ \|z\|^2=-[z,\bar z]/(4\pi e^\gamma),\qquad
+ -\log\|\psi(f)\|^2=\Theta^{\rm reg}(f).
+\]
+In particular relative to the naive squared norm the left side
+includes $c_f(0,0)\log(4\pi e^\gamma)$. This identity fixes
+the entire function for each test combination. At zero coset
+the individual lift is $\Phi_m/2$ by \eqref{eq:kappa}, including
+the derivative in \cite[Proposition 5.1]{SSTT}. The degree gives
+another half over all embeddings. Thus the product formula
+annihilates the coefficient pairing including the constant
+term. The integral tests suffice by \cite[\S9.4]{HMP}, and the
+Borcherds criterion there yields scalar-degree modularity of the
+vector series, with no rationality assumption on the boundary
+multiplicities. Now the Eisenstein subtraction in
+\eqref{eq:arith} proves \eqref{eq:torheight}. This derives the
+needed normalization independently of \cite[(4.1.3),
+Proposition 4.5]{TayBad}.
+
+\subsection{Bounds for all indices}
+We include the estimates needed from
+\cite[Proposition 4.13]{TayBad}, to make uniformity in the index
+explicit. At a plane \cite[Proposition 4.21]{BZ} gives, before
+the width factor, $2m/(b-2)$ times the number of vectors in $D$
+of norm $m$. A fixed positive lattice of rank $d\ge2$ has
+$O_\epsilon(M^{d/2-1+\epsilon})$ representations of $M\ge1$. To see this,
+diagonalize rationally, clear fixed denominators, fix $d-2$
+coordinates of size $O(\sqrt M)$, and bound the remaining binary
+count by the divisor bound for ideals of given norm in a fixed
+imaginary quadratic field, with boundedly many units. Zero
+remainder contributes at most one. Thus the plane bound is
+$O_\epsilon(m^{r-1+\epsilon})$.
+
+For a line put $v=\omega/|\omega|$, $|\omega|^2=-(\omega,\omega)$.
+The lift of \cite[(4.8)]{BZ} at $v$ is bounded by
+\[
+ \ll \sqrt m\sum_{\substack{\lambda\in D\\Q(\lambda)=m}}
+       (1+(\lambda,\omega)^2/m)^{1/2-r}.
+\]
+Indeed the hyperbolic splitting identifies the discriminant
+modules. Unfold the weight $1-r$ series of
+\cite[Definition 1.8]{Bru} against the Lorentzian theta kernel
+with factor $y^{1/2}$ for $\tau=x+iy$. At the harmonic parameter
+its seed up to a fixed factor is
+\[
+ e^{-2\pi i m\tau}
+ \left(1-e^{-4\pi my}\sum_{j=0}^{r-1}(4\pi my)^j/j!\right)
+\]
+by the incomplete gamma integral. The bracket is
+$O(\min(1,(my)^r))$. To justify unfolding, separate the
+identity cusp term on $y>1$. The absolute sum of the other
+translates there is
+$\ll_m y^r\sum_{c\ne0,d\in\Z}|c\tau+d|^{-r-1}\ll_m1$
+by summing first in $d$. It is locally bounded on the compact
+part also, and $y^{1/2}dy/y^2$ is integrable at infinity.
+Thus the unfolded strip below height one is absolutely integrable.
+Above it integrate first in $x$ as in the truncation.
+This selects the indicated shell and leaves per vector at most
+\[
+ \int_0^\infty y^{-3/2}\min(1,(my)^r)
+       e^{-c_\omega(\lambda,\omega)^2y}\,dy
+ \ll_\omega \sqrt m(1+(\lambda,\omega)^2/m)^{1/2-r}
+\]
+by scaling, with $c_\omega>0$. At fixed $t=(\lambda,\omega)$
+the orthogonal projection after clearing fixed denominators has
+positive norm $\asymp m+t^2$ in rank $2r-1$. Hence summation
+costs at most
+\[
+ \ll_\epsilon m^r\sum_{t\in\Z}(m+t^2)^{-1+\epsilon}
+ \ll_\epsilon m^{r-1/2+\epsilon}\qquad(0<\epsilon<1/2).
+\]
+This also proves convergence at the chosen ray. In particular the
+sum of absolute corrections with their fixed weights is $o(m^r)$.
+
+By \eqref{eq:torheight}, \eqref{eq:green} (first line) and
+Lemma~\ref{lem:coeff},
+\[
+ I^*(m)+\tfrac14\sum_\sigma A(m,z_\sigma)
+   =\mathcal M_L(m)+o_F(m^r\log m).
+\]
+Each summand on the left is nonnegative. This supplies both
+\eqref{eq:h1}, \eqref{eq:upper} for $I^*$ and the all-index
+bound on each $A$ used in \cite[\S6]{SSTT}. More precisely,
+the archimedean calculation in their Theorem 5.7 uses only
+avoidance and representation here. The proof of their Theorem
+6.1 uses the global input in Proposition 6.4 through Theorem
+5.8(i), applied to the norm of a difference vector. We just
+proved that input even for indices divisible by $N$. The remaining
+circle method and packing estimates there are on the fixed real
+period and lattice. Thus \eqref{eq:h2} holds for $I^*$ off a
+union of dyadic size $Y^{o(1)}$. Take maxima and unions over
+all the finitely many markings and embeddings. In particular
+each leading term uses the same $[F:\Q]/4$.
+
+\subsection{Packing and the sieve}
+At a fixed boundary place write $L_s^\partial$ for those
+$\lambda\in D_*$ whose elliptic or toric equation holds on the
+section modulo $\varpi_w^s$, including zero. These are nested
+subgroups by the group law. For every nonzero member,
+\eqref{eq:branchesbad} and the all-index bound give
+\[
+ s\log Nw\le I^*(Q(\lambda))
+       \ll Q(\lambda)^r\log(2Q(\lambda)).
+\]
+This also excludes an infinite depth by generic avoidance.
+A restriction to vectors of unit norm at $p$ would lose the
+separation estimate. For example, in $M\Z\oplus\Z$ with
+$Q(x,y)=x^2+py^2$, $p\nmid M$, the least unit norm is $M^2$
+but $(M,0)$ and $(M,1)$ are only $\sqrt p$ apart. Restricting
+to vectors outside $pD_*$ also allows nonunit norms.
+With the full inequality,
+nonzero vectors in the ball $Q\le2Y$ require
+$s\ll Y^r\log(2Y)$ and their mutual distances are at least
+$\gg(s/\log(2Y))^{1/(2r)}$. By disjoint balls in dimension
+$d=\rk D_*\le2r-1$ and the equality on the sample,
+\[
+ \sum_{\substack{m\le2Y\\(m,N)=1}}
+    \log Nw\,\operatorname{ord}_w Z_m
+ \ll_w\sum_{s\ll Y^r\log(2Y)}
+    \left(1+\sqrt Y(\log(2Y)/s)^{1/(2r)}\right)^d
+ \ll_w Y^r\log(2Y).
+\]
+The last sum uses $d/(2r)<1$. This counts all indices at once.
+
+Use \eqref{eq:sample} with $D_0$ the product of the primes of
+$D_E N$ outside $S_q$. Since $(P_{\bk},N)=1$, the sample is
+coprime to $D_E N$ and has positive linear size, including when
+some $q\mid N$ has $k_q=0$. Thus its sum of $\mathcal M_L(m)$
+is $\gg W_Y$ and its $I^*$ sum differs by $o(W_Y)$.
+Discard the boundary terms at the cost just proved and the
+remaining fixed interior places above $S\cup S_q$ by
+Lemma~\ref{lem:fixed}, whose local proof uses only the interior
+lift and \eqref{eq:h1}. The cost is $O(Y^{r+1}+Y^r\log^2(2Y))$.
+
+For clarity the other losses use only good occurrences.
+Off $S$ the common realizations, integral filtered comparison
+and the finite-field Tate argument of Section~\ref{sec:spin}
+apply verbatim since all maps extend at these places, their fixed
+denominators are units, and the self-dual crystalline test and
+the tests at $\ell\mid h$ give exactly \eqref{eq:exact}.
+Sections~\ref{sec:local} and \ref{sec:mono} use good fibers
+there and the same generic representation, omitting the finite
+ramification set. Thus on these occurrences the full-span loss
+is $O(W_Y\eta(Y))$. The two minimum estimates of
+Section~\ref{sec:count} use the two signs in $I^*(a)$ at
+\emph{any} minimum $a$. Consequently \eqref{eq:loss} with
+$B_0=\log Y$, $P_0=2Y$ discards only $o(W_Y)$, including all
+small primes.
+
+At the remaining places Lemma~\ref{lem:quot} counts each
+unramified kernel by an auxiliary occurrence at $m/d$ with the
+same depth and weight. Here $d=N\fq$ in the ideal norm notation
+of Section~\ref{sec:sieve}. The common field is essential.
+The entire auxiliary $I^*(m/d)$ is an upper bound by positivity.
+Equation~\eqref{eq:ratio} is unchanged, and
+\eqref{eq:tail} uses the uniform all-index upper bound, so
+\eqref{eq:bad} costs at most
+$\rho\sum_m\mathcal M_L(m)+o(W_Y)$ on the sample, with
+$\rho\le\pi^2/4-3/2<1$. No exceptional-set estimate at $m/d$
+is needed. This leaves $\gamma W_Y$ for some fixed $\gamma>0$.
+Apply Lemma~\ref{prop:count} to this subcollection (the same
+loss bound holds after any deletions). Both endpoint weights
+are $O(Y^r\log Y)$, so greedy removal of incident edges gives
+$\gg Y$ disjoint pairs above $cY\log Y$.
+
+Finally $f=h x_0$ is integral by \eqref{eq:exact} and
+$h^2m=d_f a(C)$ with $d_f$ supported on $D_E$. The trace-dual
+test \eqref{eq:actual} gives $a(C)=um$, $u\mid\gcd(h^2,D_E)$.
+Removing the $h$-part recovers $m$, preserving distinctness and
+all prescribed valuations. Each selected place satisfies
+$\log Nv\le\log Nw\ll Y^r\log(2Y)$ by its positive occurrence.
+Taking $Y=c_0\LL(x)$ with $c_0$ sufficiently small gives $Nv\le x$.
+This proves Theorem~\ref{thm:G}.
+
 \subsection*{Software Verification}
-The 25 Python
-suites pass 15151 assertions and detect all 44 mutations.
+The 27 Python
+suites pass 15850 assertions and detect all 50 mutations.
 The script \texttt{scripts/verify\_certificates.py} uses only
 the standard library. It checks finite examples of lattice
 transport, local densities, Frobenius identities, sieve bounds and
@@ -2507,6 +3096,9 @@ the two abstract models. The additional suites test projective
 cycle powers and averaging on both product and diagonal Lie
 algebras, even residue degrees and the two CM weights, partial
 summation, fixed-place normalization and dyadic deletion costs.
+Finite torus examples compare direct valuations with signed
+layer counts. We also test nonunit minima, coprime sampling
+and degree scaling under field extension.
 These arithmetic checks and numerical examples
 do not establish the geometric comparisons or asymptotic estimates.
 
@@ -2577,11 +3169,11 @@ cohomology. The standard weight-zero test is $\Fil^0$.\\
 \end{center}
 
 The orthogonal integral models include the small primes
-\cite{MPSpin,KM,Err,HMP}. In this paper only fixed-place estimates
-use them at the excluded residue characteristics. Everywhere
+\cite{MPSpin,KM,Err,HMP}. In Theorems~\ref{thm:A}--\ref{thm:F}
+everywhere
 potential good reduction keeps the section in the interior.
-The boundary estimates of Tayou \cite{TayBad} concern a different
-extension problem. No boundary term is discarded in \eqref{eq:I}.
+Section~\ref{sec:bad} treats the boundary separately in
+\eqref{eq:torheight}, following the approach of \cite{TayBad}.
 The uniformity in \eqref{eq:tail} comes from
 Lemma~\ref{lem:aux}, before the choice of $T$.
 
@@ -2906,6 +3498,9 @@ Faltings heights of abelian varieties with complex multiplication,
 \bibitem{Bru} J. H. Bruinier, \emph{Borcherds Products on $O(2,l)$ and Chern
 Classes of Heegner Divisors}, Lecture Notes in Math. \textbf{1780},
 Springer, 2002.
+\bibitem{BZ} J. H. Bruinier and S. Zemel, Special cycles on toroidal
+compactifications of orthogonal Shimura varieties,
+\href{https://arxiv.org/abs/1912.11825}{arXiv:1912.11825}.
 \bibitem{BruDiv} J. H. Bruinier, Borcherds products with prescribed
 divisor, \emph{Bull. London Math. Soc.} \textbf{49} (2017), 979--987,
 \href{https://arxiv.org/abs/1607.08713}{arXiv:1607.08713}.
@@ -2952,6 +3547,9 @@ Shimura varieties II: Global theory,
 \bibitem{MPK3} K. Madapusi Pera, The Tate conjecture for K3 surfaces in odd
 characteristic, \emph{Invent. Math.} \textbf{201} (2015), 625--668,
 \href{https://arxiv.org/abs/1301.6326v3}{arXiv:1301.6326v3}.
+\bibitem{MPTor} K. Madapusi Pera, Toroidal compactifications of
+integral models of Shimura varieties of Hodge type,
+\href{https://arxiv.org/abs/1211.1731}{arXiv:1211.1731}.
 \bibitem{MPSpin} K. Madapusi Pera, Integral canonical models for spin
 Shimura varieties, \emph{Compos. Math.} \textbf{152} (2016), 769--824,
 \href{https://arxiv.org/abs/1212.1243v6}{arXiv:1212.1243v6}.

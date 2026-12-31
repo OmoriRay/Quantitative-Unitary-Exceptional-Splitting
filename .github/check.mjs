@@ -100,9 +100,9 @@ const summary = run(python, ['-B', 'scripts/verify_certificates.py']);
 process.stdout.write(summary);
 const [, checks, mutations, suites] =
   /PASS: (\d+) assertions, (\d+) mutations caught, (\d+) suites/.exec(summary);
-assert.equal(Number(checks), 15151);
-assert.equal(Number(mutations), 44);
-assert.equal(Number(suites), 25);
+assert.equal(Number(checks), 15850);
+assert.equal(Number(mutations), 50);
+assert.equal(Number(suites), 27);
 assert.deepEqual([...summary.matchAll(/^Rejected mutation (\d+):/gm)].map(m => Number(m[1])),
   Array.from({ length: Number(mutations) }, (_, i) => i + 1));
 for (const path of [...bases.map(b => b + '.tex'), 'README.md', '.zenodo.json', 'CITATION.cff']) {
@@ -110,7 +110,10 @@ for (const path of [...bases.map(b => b + '.tex'), 'README.md', '.zenodo.json', 
   const kind = path.endsWith('.tex') ? 'Python' : 'verification';
   const counts = (n, a, m) => n + ' ' + kind + ' suites pass ' + a +
     ' assertions and detect all ' + m + ' mutations';
-  assert(doc.includes(counts(suites, checks, mutations)), 'Stale verification counts in ' + path);
+  // The DOI and citation files still describe the archived v3 release.
+  const expected = path === '.zenodo.json' || path === 'CITATION.cff'
+    ? counts(25, 15151, 44) : counts(suites, checks, mutations);
+  assert(doc.includes(expected), 'Stale verification counts in ' + path);
 }
 
 const version = run('tectonic', ['--version']).trim();

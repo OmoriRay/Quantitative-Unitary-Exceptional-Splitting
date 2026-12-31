@@ -1161,13 +1161,79 @@ def deletion_losses():
                   "dyadic optimum", b)
 
 
+def boundary_depths():
+    # Q=x^2+p*y^2. At some depths the shortest vector can have nonunit
+    # norm even though a longer unit-norm vector occurs in the same layer.
+    for p, width, unit in ((2, 3, 3), (3, 5, 2), (5, 3, 2), (7, 3, 3)):
+        bound = 100
+        vectors = [(x, y) for x, y in product(range(-10, 11), repeat=2)
+                   if 0 < x*x+p*y*y <= bound]
+        # The torus point is (unit, unit^31), with no exact kernel here.
+        # Direct valuations versus independent congruence layers.
+        lengths = Counter()
+        for x, y in vectors:
+            m = x*x+p*y*y
+            exponent = width*(2*x+2*p*31*y)
+            check(exponent != 0, "infinite depth", p, x, y)
+            lengths[m] += vp(pow(unit, abs(exponent))-1, p)
+        layers = Counter()
+        s = 1
+        while True:
+            modulus = p**s
+            a = 1 if mutant == 45 else width
+            base = pow(unit, a, modulus)
+            layer = [(x, y) for x, y in vectors
+                     if pow(base, 2*x, modulus)*pow(base, 62*p*y, modulus)
+                     % modulus == 1]
+            if not layer:
+                break
+            norms = [x*x+p*y*y for x, y in layer]
+            eligible = [m for m in norms if mutant != 46 or m % p]
+            check(eligible and min(eligible) == min(norms), "full minimum", p, s)
+            if mutant == 47:
+                norms = [x*x+p*y*y for x, y in layer if (x, y) > (0, 0)]
+            layers.update(norms)
+            s += 1
+        check(lengths == layers, "signed depth sum", p)
+        check(sum(v for m, v in lengths.items() if m % p)
+              == sum(v for m, v in layers.items() if m % p), "coprime loss", p)
+
+
+def boundary_sample():
+    for n, discriminant, prescribed, scale in ((10, 7, 6, 9), (21, 8, 15, 5)):
+        # A prescribed zero may share a prime with the bad modulus.
+        mask = prescribed*discriminant*(1 if mutant == 48 else n)
+        sample = {scale*t for t in range(1, 201) if gcd(t, mask) == 1
+                  and all(t % (d*d) for d in range(2, isqrt(t)+1))}
+        expected = set()
+        for m in range(1, 201*scale):
+            if gcd(m, n*discriminant) != 1:
+                continue
+            if any(vp(m, q) != vp(scale, q) for q in (2, 3, 5) if prescribed % q == 0):
+                continue
+            if all(m % (d*d) for d in range(2, isqrt(m)+1) if gcd(d, prescribed) == 1):
+                expected.add(m)
+        check(sample == expected and sample, "sample with prescribed zero", n)
+    # A toy height with one boundary point over a prime of residue degree
+    # two, then two places of relative ramification three and degree two.
+    for width, order in ((1, 3), (5, 2)):
+        beta = F(7, 3)
+        local = 2*(11+order*width*beta)
+        arch = sum(F(phi, 4) for phi in (7, 13, 7, 13))
+        e = 1 if mutant == 49 else 3
+        upstairs = 2*4*(3*11+e*order*width*beta)
+        upstairs += 12*sum(F(phi, 2 if mutant == 50 else 4) for phi in (7, 13, 7, 13))
+        check(upstairs == 12*(local+arch), "base change and metric", width)
+
+
 NEW_SUITES = (auxiliary_ideal_powers, auxiliary_ramified_gluing, primitive_union_bound,
               cm_dieudonne_blocks, cm_trace_covolume, ramified_two, medium_square_sieve,
               crt_tail_balance, cm_matching, long_plateau_barrier, green_branch_normalization)
 SUITES = (hermitian_density, clifford_extraction, inert_crystal,
           split_crystal, gram_trace, ideal_sieve, degree_normalization, cm_types,
           height_barrier, weighted_matching, divided_powers) + NEW_SUITES + (
-          projective_cycles, cm_residue_tail, deletion_losses)
+          projective_cycles, cm_residue_tail, deletion_losses,
+          boundary_depths, boundary_sample)
 MUTATIONS = (inert_crystal, clifford_extraction, gram_trace,
              degree_normalization, degree_normalization, ideal_sieve, gram_trace,
              divided_powers, height_barrier, gram_trace, cm_types,
@@ -1177,7 +1243,9 @@ MUTATIONS = (inert_crystal, clifford_extraction, gram_trace,
              projective_cycles, projective_cycles, projective_cycles,
              projective_cycles, projective_cycles, cm_residue_tail,
              cm_residue_tail, cm_residue_tail, deletion_losses,
-             deletion_losses, deletion_losses, deletion_losses, cm_residue_tail)
+             deletion_losses, deletion_losses, deletion_losses, cm_residue_tail,
+             boundary_depths, boundary_depths, boundary_depths,
+             boundary_sample, boundary_sample, boundary_sample)
 
 if __name__ == "__main__":
     start = perf_counter()

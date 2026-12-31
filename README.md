@@ -2,11 +2,25 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)
 
-Preprint by omoriray, version 3.0.0, December 30, 2026.
+Working draft based on the preprint by omoriray, version 3.0.0, December 30, 2026.
+
+**Theorem G is pending independent review.** The DOI and citation
+metadata describe the archived v3 release. The linked local PDFs
+include the proposed extension.
 
 [Main PDF](paper/main.pdf) | [TLMS submission](paper/tlms-submission.pdf) | [Citation](CITATION.cff)
 
 ## Results
+
+Theorem G drops everywhere potentially good reduction from the
+quantitative conclusions of A and B and the non-CM matching in C.
+Fix N divisible by the rational primes below all places where A lacks
+potentially good reduction. Every positive prescribed valuation must
+be away from N. Zero prescriptions at unramified primes dividing N
+are allowed. The sampled index is coprime to N. The actual degree
+can still include a factor supported on the discriminant of E.
+The boundary argument uses all indices to bound shortest vectors
+and coprime indices to count intersections.
 
 Let A be a geometrically simple principally polarized abelian variety
 over a number field K with everywhere potentially good reduction. Assume
@@ -83,7 +97,10 @@ python -B scripts/verify_certificates.py
 node .github/check.mjs
 ```
 
-The 25 verification suites pass 15151 assertions and detect all 44 mutations.
+The 27 verification suites pass 15850 assertions and detect all 50 mutations.
+The boundary examples compare torus valuations with signed depth
+counts and test cusp widths, nonunit minima, the coprime sample,
+ramification and the archimedean degree factor.
 The new checks compare ordered cycle products with block powers,
 test averaging on product and diagonal Lie algebras, distinguish CM
 prime and place weights at the fourth-power boundary, and test
