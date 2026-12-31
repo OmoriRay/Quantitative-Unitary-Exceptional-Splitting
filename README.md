@@ -2,11 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)
 
-Working draft based on the preprint by omoriray, version 3.0.0, December 30, 2026.
+Preprint by omoriray, version 4.0.0, January 1, 2027.
 
-**Theorem G is pending independent review.** The DOI and citation
-metadata describe the archived v3 release. The linked local PDFs
-include the proposed extension.
+**Theorem G is pending independent review.**
 
 [Main PDF](paper/main.pdf) | [TLMS submission](paper/tlms-submission.pdf) | [Citation](CITATION.cff)
 

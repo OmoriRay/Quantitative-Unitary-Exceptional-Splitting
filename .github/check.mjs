@@ -68,11 +68,11 @@ for (const src of sources) {
 const meta = JSON.parse(read('.zenodo.json'));
 assert.deepEqual(meta.creators, [{ name: 'omoriray' }]);
 assert(meta.description.includes('OpenAI Codex') && read('README.md').startsWith('# ' + meta.title));
-assert.equal(meta.version, '3.0.0');
+assert.equal(meta.version, '4.0.0');
 assert.equal(read('README.md').split(/\r?\n/)[2],
   '[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25775447.svg)](https://doi.org/10.5281/zenodo.25775447)');
 assert(read('README.md').includes('version ' + meta.version + ','));
-assert.equal(meta.publication_date, '2026-12-30');
+assert.equal(meta.publication_date, '2027-01-01');
 assert(meta.description.includes('Google Gemini'));
 // JSON is a YAML subset. Check the parsed CFF 1.2.0 record and the
 // preferred work separately. "preprint" is a status in this schema.
@@ -110,9 +110,7 @@ for (const path of [...bases.map(b => b + '.tex'), 'README.md', '.zenodo.json', 
   const kind = path.endsWith('.tex') ? 'Python' : 'verification';
   const counts = (n, a, m) => n + ' ' + kind + ' suites pass ' + a +
     ' assertions and detect all ' + m + ' mutations';
-  // The DOI and citation files still describe the archived v3 release.
-  const expected = path === '.zenodo.json' || path === 'CITATION.cff'
-    ? counts(25, 15151, 44) : counts(suites, checks, mutations);
+  const expected = counts(suites, checks, mutations);
   assert(doc.includes(expected), 'Stale verification counts in ' + path);
 }
 

@@ -8,10 +8,10 @@
       "family-names": "omoriray"
     }
   ],
-  "version": "3.0.0",
-  "date-released": "2026-12-30",
+  "version": "4.0.0",
+  "date-released": "2027-01-01",
   "license": "MIT",
-  "abstract": "For a geometrically simple principally polarized abelian variety over a number field K with everywhere potentially good reduction, assume an action over K of the full ring of integers O_E of an imaginary quadratic field E, of signature (r,1), r >= 2, with Rosati acting by conjugation. We count distinct rational primes p supporting a good place v above p with Nv <= x where the geometric reduction contains an O_E-stable elliptic curve C. Write L = (log x/log log x)^(1/r). Theorems A and B give a lower bound of order L with p larger than a constant times L log L, allowing fixed nonnegative valuations of the restricted line-bundle degree at finitely many unramified primes. For non-CM A, Theorem C supplies distinct degrees of order L on distinct primes. Theorem D gives CM prime and place asymptotics with Chebotarev error terms and two abstract models showing limitations of the height and lifting estimates. Theorem E realizes almost every non-CM index m in (Y,2Y] coprime to the absolute discriminant D_E as a degree u m with u dividing gcd(h^2,D_E), where h is the enlargement index. For CM A, Theorem F matches at least a constant times sqrt(x)/log x distinct primes with distinct exact degrees of order sqrt(x), squarefree outside the prescribed set. Theorem E quantifies the exceptional indices using the induced projective image, with a sharper estimate under tower GRH. Under Dedekind GRH for the fixed CM test field, both Theorem D errors are O(x^(1/4) log x). The 25 verification suites pass 15151 assertions and detect all 44 mutations. Finite arithmetic checks and numerical examples do not prove geometric comparisons or asymptotic estimates. The sole human author omoriray acknowledges assistance from OpenAI Codex and Google Gemini in research, drafting and verification.",
+  "abstract": "For a geometrically simple principally polarized abelian variety over a number field K with everywhere potentially good reduction, assume an action over K of the full ring of integers O_E of an imaginary quadratic field E, of signature (r,1), r >= 2, with Rosati acting by conjugation. We count distinct rational primes p supporting a good place v above p with Nv <= x where the geometric reduction contains an O_E-stable elliptic curve C. Write L = (log x/log log x)^(1/r). Theorems A and B give a lower bound of order L with p larger than a constant times L log L, allowing fixed nonnegative valuations of the restricted line-bundle degree at finitely many unramified primes. For non-CM A, Theorem C supplies distinct degrees of order L on distinct primes. Theorem D gives CM prime and place asymptotics with Chebotarev error terms and two abstract models showing limitations of the height and lifting estimates. Theorem E realizes almost every non-CM index m in (Y,2Y] coprime to the absolute discriminant D_E as a degree u m with u dividing gcd(h^2,D_E), where h is the enlargement index. For CM A, Theorem F matches at least a constant times sqrt(x)/log x distinct primes with distinct exact degrees of order sqrt(x), squarefree outside the prescribed set. Theorem E quantifies the exceptional indices using the induced projective image, with a sharper estimate under tower GRH. Under Dedekind GRH for the fixed CM test field, both Theorem D errors are O(x^(1/4) log x). Theorem G extends A, B and non-CM C to bad reduction with coprime indices. Positive prescribed valuations must avoid the bad modulus. Independent review of this extension is pending. The 27 verification suites pass 15850 assertions and detect all 50 mutations. Finite arithmetic checks and numerical examples do not prove geometric comparisons or asymptotic estimates. The sole human author omoriray acknowledges assistance from OpenAI Codex and Google Gemini in research, drafting and verification.",
   "preferred-citation": {
     "type": "unpublished",
     "status": "preprint",
@@ -21,7 +21,7 @@
         "family-names": "omoriray"
       }
     ],
-    "version": "3.0.0",
-    "date-published": "2026-12-30"
+    "version": "4.0.0",
+    "date-published": "2027-01-01"
   }
 }
